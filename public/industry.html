@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SkillSetupIndia · Industry Recruitment Portal</title>
+<meta name="description" content="Industry Recruiter Portal — Post jobs, create internships, review candidates and download resumes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Mukta:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<script src="shared.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;font-family:'Mukta',sans-serif;color:#141430;background:#faf8f2}
+.welcome-banner{background:linear-gradient(135deg,#141430 0%,#FF9933 100%);border-radius:18px;padding:28px 32px;color:#fff;margin-bottom:28px;}
+.welcome-banner h2{font:700 1.6rem 'Baloo 2',sans-serif;margin-bottom:4px}
+.tab-btns{display:flex;gap:10px;margin-bottom:24px;border-bottom:1px solid #e7e4da;padding-bottom:12px}
+.tab-btn{padding:9px 20px;border-radius:999px;font:600 .92rem 'Mukta',sans-serif;border:1.5px solid #e7e4da;background:#fff;cursor:pointer;transition:.2s}
+.tab-btn.active{background:#FF9933;color:#33200a;border-color:#FF9933}
+.post-item{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border:1px solid #e7e4da;border-radius:14px;background:#fff;margin-bottom:12px;transition:.2s}
+.post-item:hover{border-color:#FF9933;box-shadow:0 4px 18px -4px rgba(20,20,48,.1)}
+.candidate-item{display:flex;align-items:center;justify-content:space-between;padding:16px;border-bottom:1px solid #e7e4da}
+.candidate-item:last-child{border-bottom:none}
+</style>
+</head>
+<body>
+<div class="portal-layout">
+  <div id="navMount"></div>
+  <main class="portal-main">
+    <header class="portal-header">
+      <div>
+        <h1 id="welcomeHead">Industry Recruiter Portal</h1>
+        <div class="sub">Post internships, jobs, and review candidate pipeline</div>
+      </div>
+      <button class="btn btn-primary btn-sm" onclick="openModal('postModal')"><i class="fa-solid fa-plus"></i> Create New Posting</button>
+    </header>
+    <div class="portal-body">
+      <!-- Welcome Banner -->
+      <div class="welcome-banner">
+        <h2>Recruitment & Talent Center</h2>
+        <p>Post Live Internships & Jobs · Review Assessment-Matched Student Applications · Access Verified Resumes</p>
+      </div>
+
+      <!-- Stats -->
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="st-icon st-saffron"><i class="fa-solid fa-briefcase"></i></div>
+          <div class="st-val" id="activePostingsCount">0</div>
+          <div class="st-lab">Active Postings</div>
+        </div>
+        <div class="stat-card">
+          <div class="st-icon st-green"><i class="fa-solid fa-users"></i></div>
+          <div class="st-val" id="applicantsCount">0</div>
+          <div class="st-lab">Candidate Applications</div>
+        </div>
+        <div class="stat-card">
+          <div class="st-icon st-navy"><i class="fa-solid fa-user-check"></i></div>
+          <div class="st-val" id="shortlistedCount">0</div>
+          <div class="st-lab">Shortlisted Candidates</div>
+        </div>
+        <div class="stat-card">
+          <div class="st-icon st-red"><i class="fa-solid fa-building"></i></div>
+          <div class="st-val" id="verifiedOrgBadge">Verified</div>
+          <div class="st-lab">Corporate Status</div>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="tab-btns" style="overflow-x:auto">
+        <button class="tab-btn active" data-tab="candidates" onclick="switchIndTab('candidates', this)"><i class="fa-solid fa-user-graduate"></i> Candidates Pipeline (<span id="candTabCount">0</span>)</button>
+        <button class="tab-btn" data-tab="postings" onclick="switchIndTab('postings', this)"><i class="fa-solid fa-list"></i> Active Postings (<span id="postTabCount">0</span>)</button>
+        <button class="tab-btn" data-tab="faculty" onclick="switchIndTab('faculty', this)"><i class="fa-solid fa-chalkboard-user"></i> Faculty Applications (<span id="acadTabCount">0</span>)</button>
+      </div>
+
+      <!-- Tab 1: Candidates Pipeline -->
+      <div id="tabCandidates">
+        <div class="portal-card">
+          <div class="section-title"><i class="fa-solid fa-users" style="color:#06038D"></i> Received Student Applications</div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Candidate Name</th>
+                  <th>Email</th>
+                  <th>Position Applied</th>
+                  <th>Assessment Match %</th>
+                  <th>CGPA</th>
+                  <th>Submitted Document</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="candidatesTableBody">
+                <tr><td colspan="8" style="text-align:center;padding:30px">Loading candidate applications...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 2: Postings -->
+      <div id="tabPostings" style="display:none">
+        <div class="portal-card">
+          <div class="section-title"><i class="fa-solid fa-bullhorn" style="color:#FF9933"></i> Active Corporate Listings (Jobs, Internships &amp; Faculty Programs)</div>
+          <div id="postingsList"></div>
+        </div>
+      </div>
+
+      <!-- Tab 3: Faculty Collaboration Applications -->
+      <div id="tabFaculty" style="display:none">
+        <div class="portal-card">
+          <div class="section-title"><i class="fa-solid fa-chalkboard-user" style="color:#138808"></i> Academician Applications for Immersion &amp; Mentorship</div>
+          <div id="collaborationApplications"><p style="color:#5b5f73">Loading academician applications...</p></div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<!-- Modal: Create Posting -->
+<div class="modal-overlay" id="postModal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h2>Post Opportunity for Students</h2>
+      <button class="modal-close" onclick="closeModal('postModal')"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <form id="postForm" onsubmit="createPosting(event)">
+      <div class="form-group">
+        <label>Opportunity Type</label>
+        <select id="pType" required>
+          <option value="internship">Internship (Stipend-based)</option>
+          <option value="job">Full-time Job (Placement Drive)</option>
+          <option value="immersion">Industrial Immersion</option>
+          <option value="mentorship">Industry Mentorship</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Title / Role</label>
+        <input id="pTitle" required placeholder="e.g. Cloud Security Engineer / AI Intern">
+      </div>
+      <div class="form-group">
+        <label>Domain</label>
+        <select id="pDomain">
+          <option value="Web">Web & Cloud Native</option>
+          <option value="AI">AI & Machine Learning</option>
+          <option value="Cyber">Cyber Security</option>
+          <option value="Data">Data Engineering</option>
+          <option value="Core">Core Systems & Embedded</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Stipend / CTC</label>
+        <input id="pStipend" required placeholder="e.g. ₹30,000 / mo or 9.5 LPA">
+      </div>
+      <div class="form-group">
+        <label>Location</label>
+        <input id="pLoc" required placeholder="e.g. Bengaluru / Hyderabad / Remote">
+      </div>
+      <div class="form-group">
+        <label>Eligibility Criteria</label>
+        <input id="pElig" required placeholder="e.g. CGPA ≥ 7.5, BE/B.Tech">
+      </div>
+      <div class="form-group">
+        <label>Required Skills (Comma separated)</label>
+        <input id="pSkills" required placeholder="e.g. C++, Java, Docker, AWS">
+      </div>
+      <div class="form-group">
+        <label>Job Description & Responsibilities</label>
+        <textarea id="pDesc" placeholder="Describe the role responsibilities and learning outcomes..."></textarea>
+      </div>
+      <button class="btn btn-primary btn-block" type="submit"><i class="fa-solid fa-bullhorn"></i> Publish to Student Portals</button>
+    </form>
+  </div>
+</div>
+
+<script>
+let session = null;
+
+async function initIndustry() {
+  session = requireRole(['Industry']);
+  if (!session) return;
+  renderNav('navMount', 'Dashboard');
+
+  const compName = session.companyName || session.name;
+  document.getElementById('welcomeHead').textContent = `${compName} Recruiter Portal`;
+
+  handleIndHash();
+  loadApplications();
+  loadCollaborationApplications();
+  loadPostings();
+}
+
+function handleIndHash() {
+  const h = window.location.hash.replace('#', '').toLowerCase();
+  if (h === 'post-job') {
+    const sel = document.getElementById('pType');
+    if (sel) sel.value = 'job';
+    openModal('postModal');
+  } else if (h === 'post-internship') {
+    const sel = document.getElementById('pType');
+    if (sel) sel.value = 'internship';
+    openModal('postModal');
+  } else if (h === 'candidates') {
+    switchIndTab('candidates');
+  }
+}
+window.addEventListener('hashchange', handleIndHash);
+
+async function loadCollaborationApplications() {
+  try {
+    const res = await fetch(`/api/collaborations/owner/${encodeURIComponent(session.uid)}/applications`);
+    const apps = await res.json();
+    const countEl = document.getElementById('acadTabCount');
+    if (countEl) countEl.textContent = apps.length;
+    const target = document.getElementById('collaborationApplications');
+    target.innerHTML = apps.length ? `<div class="table-wrap"><table><thead><tr><th>Academician</th><th>Email</th><th>AISHE</th><th>Opportunity</th><th>Status</th><th>Action</th></tr></thead><tbody>${apps.map(a => `<tr><td><strong>${escapeHtml(a.applicant_name)}</strong></td><td>${escapeHtml(a.applicant_email)}</td><td>${escapeHtml(a.applicant_aishe_code || '—')}</td><td>${escapeHtml(a.title)}</td><td><span class="badge ${a.status === 'Approved' || a.status === 'Shortlisted' ? 'badge-green' : (a.status === 'Rejected' ? 'badge-red' : 'badge-amber')}">${escapeHtml(a.status)}</span></td><td><select onchange="updateCollabAppStatus('${escapeHtml(a.id)}', this.value)" style="padding:4px 8px;border-radius:6px;border:1px solid #e7e4da;font-size:.82rem"><option value="Submitted" ${a.status==='Submitted'?'selected':''}>Submitted</option><option value="Shortlisted" ${a.status==='Shortlisted'?'selected':''}>Shortlist</option><option value="Approved" ${a.status==='Approved'?'selected':''}>Approve</option><option value="Rejected" ${a.status==='Rejected'?'selected':''}>Reject</option></select></td></tr>`).join('')}</tbody></table></div>` : '<p style="color:#5b5f73">No academician applications received yet.</p>';
+  } catch { document.getElementById('collaborationApplications').textContent = 'Unable to load academician applications.'; }
+}
+
+async function updateCollabAppStatus(applicationId, status) {
+  try {
+    const res = await fetch('/api/collaborations/update-status', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ applicationId, status })
+    });
+    const data = await res.json();
+    if (!res.ok || !data.success) throw new Error(data.error || 'Update failed');
+    showToast(`Faculty application status updated to ${status}`, 'ok');
+    loadCollaborationApplications();
+  } catch (e) {
+    showToast(e.message || 'Failed to update status', 'warn');
+  }
+}
+
+function switchIndTab(tab, btn) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  else {
+    const match = document.querySelector(`.tab-btn[data-tab="${tab}"]`);
+    if (match) match.classList.add('active');
+  }
+  document.getElementById('tabCandidates').style.display = (tab === 'candidates') ? 'block' : 'none';
+  document.getElementById('tabPostings').style.display = (tab === 'postings') ? 'block' : 'none';
+  document.getElementById('tabFaculty').style.display = (tab === 'faculty') ? 'block' : 'none';
+}
+
+async function loadApplications() {
+  try {
+    const res = await fetch(`/api/applications/industry/${session.uid || 'ind_demo'}`);
+    const apps = await res.json();
+
+    document.getElementById('applicantsCount').textContent = apps.length;
+    document.getElementById('candTabCount').textContent = apps.length;
+
+    const shortlisted = apps.filter(a => a.status === 'Shortlisted').length;
+    document.getElementById('shortlistedCount').textContent = shortlisted;
+
+    const tbody = document.getElementById('candidatesTableBody');
+    if (apps.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;padding:30px;color:#5b5f73">No student applications received yet.</td></tr>';
+      return;
+    }
+
+    tbody.innerHTML = apps.map(a => `
+      <tr>
+        <td><strong>${a.student_name}</strong></td>
+        <td>${a.student_email}</td>
+        <td><span class="badge badge-navy">${a.job_title}</span></td>
+        <td><span class="badge badge-green">${a.match_score}% Match</span></td>
+        <td><strong>${a.cgpa || '8.0'}</strong></td>
+        <td>
+          ${a.resume_url ? `<a href="${a.resume_url}" target="_blank" class="btn btn-ghost btn-sm"><i class="fa-solid fa-file-pdf"></i> View Doc</a>` : '<span style="color:#5b5f73">No file</span>'}
+        </td>
+        <td><span class="badge ${a.status === 'Shortlisted' ? 'badge-green' : (a.status === 'Rejected' ? 'badge-red' : 'badge-amber')}">${a.status}</span></td>
+        <td>
+          <select onchange="updateAppStatus('${a.id}', this.value)" style="padding:4px 8px;border-radius:6px;border:1px solid #e7e4da;font-size:.82rem">
+            <option value="Submitted" ${a.status==='Submitted'?'selected':''}>Submitted</option>
+            <option value="Shortlisted" ${a.status==='Shortlisted'?'selected':''}>Shortlist</option>
+            <option value="Interviewing" ${a.status==='Interviewing'?'selected':''}>Interview</option>
+            <option value="Rejected" ${a.status==='Rejected'?'selected':''}>Reject</option>
+          </select>
+        </td>
+      </tr>
+    `).join('');
+  } catch (e) {
+    console.error('Error fetching applications:', e);
+  }
+}
+
+async function updateAppStatus(appId, status) {
+  try {
+    const res = await fetch('/api/applications/update-status', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ applicationId: appId, status })
+    });
+    const data = await res.json();
+    if (!res.ok || !data.success) throw new Error(data.error || 'Update failed');
+    showToast(`Status updated to ${status}`, 'ok');
+    loadApplications();
+  } catch (e) {
+    showToast(e.message || 'Failed to update status', 'warn');
+  }
+}
+
+async function loadPostings() {
+  try {
+    const uid = encodeURIComponent(session.uid || 'ind_demo');
+    const [postsRes, collabRes] = await Promise.all([
+      fetch(`/api/postings?industryUid=${uid}`),
+      fetch(`/api/collaborations?ownerUid=${uid}`)
+    ]);
+    const jobPosts = postsRes.ok ? await postsRes.json() : [];
+    const collabPosts = collabRes.ok ? await collabRes.json() : [];
+
+    const combined = [
+      ...jobPosts.map(p => ({
+        title: p.title,
+        type: p.type,
+        location: p.location,
+        comp: p.stipend_salary,
+        eligibility: p.eligibility,
+        badgeClass: p.type === 'internship' ? 'badge-saffron' : 'badge-green',
+        kind: 'Student Portal'
+      })),
+      ...collabPosts.map(c => ({
+        title: c.title,
+        type: c.type,
+        location: c.location,
+        comp: c.compensation,
+        eligibility: c.eligibility,
+        badgeClass: 'badge-navy',
+        kind: 'Faculty Portal'
+      }))
+    ];
+
+    document.getElementById('activePostingsCount').textContent = combined.length;
+    const postTabCount = document.getElementById('postTabCount');
+    if (postTabCount) postTabCount.textContent = combined.length;
+
+    const list = document.getElementById('postingsList');
+    if (combined.length === 0) {
+      list.innerHTML = '<div class="empty-state"><p>No active postings created by your organization yet. Click "Create New Posting" above to publish one.</p></div>';
+      return;
+    }
+
+    list.innerHTML = combined.map(p => `
+      <div class="post-item">
+        <div>
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:4px;flex-wrap:wrap">
+            <span class="badge ${p.badgeClass}">${escapeHtml(p.type.toUpperCase())}</span>
+            <strong style="font:700 1.1rem 'Baloo 2',sans-serif">${escapeHtml(p.title)}</strong>
+          </div>
+          <div style="font-size:.85rem;color:#5b5f73">
+            <i class="fa-solid fa-location-dot"></i> ${escapeHtml(p.location)} · <strong>${escapeHtml(p.comp)}</strong> · ${escapeHtml(p.eligibility)}
+          </div>
+        </div>
+        <span class="badge badge-navy">${escapeHtml(p.kind)}</span>
+      </div>
+    `).join('');
+  } catch (e) {
+    console.error('Error loading postings:', e);
+  }
+}
+
+async function createPosting(e) {
+  e.preventDefault();
+  const type = document.getElementById('pType').value;
+  const payload = {
+    industryUid: session.uid,
+    companyName: session.companyName || session.name,
+    title: document.getElementById('pTitle').value,
+    type,
+    domain: document.getElementById('pDomain').value,
+    stipendSalary: document.getElementById('pStipend').value,
+    location: document.getElementById('pLoc').value,
+    eligibility: document.getElementById('pElig').value,
+    skills: document.getElementById('pSkills').value,
+    description: document.getElementById('pDesc').value
+  };
+
+  try {
+    const isCollaboration = type === 'immersion' || type === 'mentorship';
+    const res = await fetch(isCollaboration ? '/api/collaborations/create' : '/api/postings/create', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(isCollaboration ? {
+        ownerUid: session.uid, ownerRole: 'Industry', ownerName: session.companyName || session.name,
+        title: payload.title, type, domain: payload.domain, compensation: payload.stipendSalary,
+        location: payload.location, eligibility: payload.eligibility, skills: payload.skills, description: payload.description
+      } : payload)
+    });
+    const data = await res.json();
+    if (!res.ok || !data.success) throw new Error(data.error || 'Posting was not published');
+    if (data.success) {
+      showToast(isCollaboration ? 'Posting published! Academicians can now view and apply.' : 'Posting published successfully! Students can now view & apply.', 'ok');
+      closeModal('postModal');
+      document.getElementById('postForm').reset();
+      loadPostings();
+    }
+  } catch (err) {
+    showToast(err.message || 'Failed to create posting', 'warn');
+  }
+}
+
+window.addEventListener('DOMContentLoaded', initIndustry);
+</script>
+</body>
+</html>

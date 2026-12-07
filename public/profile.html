@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SkillSetupIndia · Verified Digital Profile & Portfolio</title>
+<meta name="description" content="Custom User Profile — Profile photo upload, Banner, Bio, Certificate credentials, and skill gap chart.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Mukta:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<script src="shared.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{min-height:100%;font-family:'Mukta',sans-serif;color:#141430;background:#faf8f2}
+.profile-cover{height:160px;background:linear-gradient(135deg,#FF9933 0%,#06038D 100%);border-radius:18px 18px 0 0;position:relative;background-size:cover;background-position:center}
+.profile-card{background:#fff;border:1px solid #e7e4da;border-radius:18px;overflow:hidden;box-shadow:0 1px 2px rgba(20,20,48,.05);margin-bottom:24px}
+.profile-body-wrap{padding:0 32px 32px;position:relative}
+.avatar-wrap{width:110px;height:110px;border-radius:50%;border:4px solid #fff;background:#FF9933;color:#33200a;font:700 2.2rem 'Baloo 2',sans-serif;display:grid;place-items:center;margin-top:-55px;box-shadow:0 8px 24px -4px rgba(20,20,48,.2);overflow:hidden;position:relative;cursor:pointer;background-size:cover;background-position:center}
+.avatar-wrap:hover::after{content:'Change Photo';position:absolute;inset:0;background:rgba(20,20,48,.7);color:#fff;font-size:.75rem;display:grid;place-items:center;text-align:center;padding:4px}
+.banner-change-btn{position:absolute;right:20px;bottom:20px;background:rgba(20,20,48,0.7);color:#fff;border:none;border-radius:999px;padding:6px 14px;font-size:.82rem;font-weight:600;cursor:pointer;backdrop-filter:blur(4px);display:flex;align-items:center;gap:6px;transition:.2s}
+.banner-change-btn:hover{background:#06038D}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:900px){.two-col{grid-template-columns:1fr}}
+.cert-item{display:flex;align-items:center;justify-content:space-between;padding:14px;border:1px solid #e7e4da;border-radius:12px;margin-bottom:10px;background:#faf8f2;transition:.2s}
+.cert-item:hover{border-color:#FF9933;background:#fff}
+.skill-row{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.skill-row .sk-label{width:160px;font:600 .85rem 'Mukta',sans-serif;color:#5b5f73;flex:none}
+.skill-row .sk-bar-wrap{flex:1;background:#e7e4da;border-radius:999px;height:10px;overflow:hidden}
+.skill-row .sk-bar{height:100%;border-radius:999px;background:linear-gradient(90deg,#FF9933,#138808)}
+.skill-row .sk-val{width:80px;text-align:right;font:700 .85rem 'Baloo 2',sans-serif;color:#141430}
+</style>
+</head>
+<body>
+<div class="portal-layout">
+  <div id="navMount"></div>
+  <main class="portal-main">
+    <header class="portal-header">
+      <div>
+        <h1 id="pageTitle">Verified Digital Profile</h1>
+        <div class="sub">Custom banner, profile photo, bio, aspirations & verified certificates</div>
+      </div>
+    </header>
+    <div class="portal-body">
+      
+      <!-- Profile Header Card -->
+      <div class="profile-card">
+        <div class="profile-cover" id="coverBanner">
+          <button class="banner-change-btn" onclick="document.getElementById('bannerInput').click()">
+            <i class="fa-solid fa-camera"></i> Change Banner
+          </button>
+          <input type="file" id="bannerInput" accept="image/jpeg,image/png" style="display:none" onchange="uploadBanner(event)">
+        </div>
+        <div class="profile-body-wrap">
+          <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:14px">
+            <div style="display:flex;gap:20px;align-items:flex-end">
+              <div class="avatar-wrap" id="profileAvatar" onclick="document.getElementById('avatarInput').click()">A</div>
+              <input type="file" id="avatarInput" accept="image/jpeg,image/png" style="display:none" onchange="uploadAvatar(event)">
+              <div style="margin-top:14px">
+                <h2 style="font:700 1.5rem 'Baloo 2',sans-serif" id="pfName">Loading Name...</h2>
+                <p style="color:#5b5f73;font-size:.9rem" id="pfRole">Role · Organization</p>
+              </div>
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="saveProfileDetails()"><i class="fa-solid fa-save"></i> Save Profile Details</button>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:24px">
+            <div>
+              <label style="font:600 .88rem 'Mukta',sans-serif;color:#5b5f73">Personal Bio</label>
+              <textarea id="bioText" class="form-group" style="width:100%;margin-top:6px" placeholder="Write a summary about your skills, background, and passions..."></textarea>
+            </div>
+            <div>
+              <label style="font:600 .88rem 'Mukta',sans-serif;color:#5b5f73">Career Aspirations & Target Domains</label>
+              <textarea id="aspirationsText" class="form-group" style="width:100%;margin-top:6px" placeholder="e.g. Seeking Cloud Engineer or AI Research Internships in top Tech MNCs..."></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="two-col" id="profileTwoCol">
+        <!-- Certificates Upload & Management -->
+        <div class="portal-card">
+          <div class="section-title" style="display:flex;justify-content:space-between;align-items:center">
+            <span><i class="fa-solid fa-certificate" style="color:#FF9933"></i> Uploaded Documents & Certificates</span>
+            <button class="btn btn-primary btn-sm" onclick="openModal('certModal')"><i class="fa-solid fa-plus"></i> Upload Certificate</button>
+          </div>
+          <div id="certList">
+            <div class="empty-state">
+              <i class="fa-solid fa-certificate"></i>
+              <p>No certificates uploaded yet. Click upload to add yours.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Latest Assessment & Skill Badges (Hidden for Industry Portal) -->
+        <div class="portal-card" id="assessmentSectionCard">
+          <div class="section-title"><i class="fa-solid fa-award" style="color:#138808"></i> Assessment Skill Gap Snapshot</div>
+          <div id="profileSkillGap">
+            <div class="empty-state">
+              <i class="fa-solid fa-clipboard-question"></i>
+              <p>No assessment taken yet.</p>
+              <a href="assessment.html" class="btn btn-primary btn-sm" style="margin-top:10px">Take 50-Question Assessment</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<!-- Modal: Upload Certificate -->
+<div class="modal-overlay" id="certModal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h2>Upload Document / Certificate</h2>
+      <button class="modal-close" onclick="closeModal('certModal')"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <form id="certForm" onsubmit="handleCertUpload(event)">
+      <div class="form-group">
+        <label>Certificate Title</label>
+        <input id="cTitle" required placeholder="e.g. AWS Certified Cloud Practitioner / React Masterclass">
+      </div>
+      <div class="form-group">
+        <label>Issuing Organization</label>
+        <input id="cIssuer" required placeholder="e.g. Amazon Web Services / Coursera / NPTEL">
+      </div>
+      <div class="form-group">
+        <label>Upload Certificate (PDF / Image)</label>
+        <input type="file" id="cFile" accept=".pdf,image/jpeg,image/png" required style="padding:8px">
+      </div>
+      <button class="btn btn-primary btn-block" type="submit"><i class="fa-solid fa-cloud-arrow-up"></i> Upload & Verify Document</button>
+    </form>
+  </div>
+</div>
+
+<script>
+let currentSession = null;
+let currentBannerUrl = null;
+let currentAvatarUrl = null;
+
+async function initProfile() {
+  currentSession = getSession();
+  if (!currentSession) {
+    window.location.href = 'index.html';
+    return;
+  }
+  renderNav('navMount', 'Profile');
+
+  const displayName = (currentSession.name || currentSession.companyName || currentSession.institutionName || 'User').trim();
+  document.getElementById('pfName').textContent = displayName;
+  const org = currentSession.institutionName || currentSession.companyName || '';
+  document.getElementById('pfRole').textContent = `${currentSession.role} ${org ? '· ' + org : ''}`;
+
+  // Assessment and skill-gap data are private to the student portal.
+  if (currentSession.role !== 'Student') {
+    const assessCard = document.getElementById('assessmentSectionCard');
+    if (assessCard) assessCard.style.display = 'none';
+    const twoCol = document.getElementById('profileTwoCol');
+    if (twoCol) twoCol.style.gridTemplateColumns = '1fr';
+  }
+
+  await loadCustomProfile(true);
+
+  // Load Assessment Skill Gap if Student
+  if (currentSession.role === 'Student') {
+    loadAssessmentSnapshot();
+  }
+}
+
+async function loadCustomProfile(hydrateTextFields = false) {
+  const displayName = (currentSession.name || currentSession.companyName || currentSession.institutionName || 'User').trim();
+  try {
+    const res = await fetch(`/api/profile/custom/${encodeURIComponent(currentSession.uid)}`);
+    const ext = await res.json();
+
+    if (ext.banner_url) {
+      currentBannerUrl = ext.banner_url;
+      document.getElementById('coverBanner').style.backgroundImage = `url("${ext.banner_url}")`;
+    }
+    if (ext.avatar_url) {
+      currentAvatarUrl = ext.avatar_url;
+      localStorage.setItem(`ss_avatar_${currentSession.uid}`, ext.avatar_url);
+      const avEl = document.getElementById('profileAvatar');
+      avEl.style.backgroundImage = `url("${ext.avatar_url}")`;
+      avEl.textContent = '';
+      const navAv = document.getElementById('navAvatarEl');
+      if (navAv) {
+        navAv.style.background = `url("${ext.avatar_url}") center/cover`;
+        navAv.textContent = '';
+      }
+    } else {
+      const initials = displayName.split(/\s+/).map(w => w[0]).slice(0, 2).join('').toUpperCase() || 'U';
+      document.getElementById('profileAvatar').textContent = initials;
+    }
+
+    if (hydrateTextFields) {
+      if (ext.bio) document.getElementById('bioText').value = ext.bio;
+      if (ext.aspirations) document.getElementById('aspirationsText').value = ext.aspirations;
+    }
+
+    renderCertificates(ext.certificates || []);
+  } catch (e) {
+    console.error('Failed to load profile custom data:', e);
+  }
+}
+
+function renderCertificates(certs) {
+  const container = document.getElementById('certList');
+  if (certs.length === 0) {
+    container.innerHTML = `
+      <div class="empty-state">
+        <i class="fa-solid fa-certificate"></i>
+        <p>No certificates uploaded yet. Click upload to add yours.</p>
+      </div>
+    `;
+    return;
+  }
+
+  container.innerHTML = certs.map(c => `
+    <div class="cert-item">
+      <div>
+        <div style="font:700 1rem 'Baloo 2',sans-serif">${escapeHtml(c.title)}</div>
+        <div style="font-size:.82rem;color:#5b5f73"><i class="fa-solid fa-building-columns"></i> ${escapeHtml(c.issuer || 'Verified Authority')} · Issued: ${escapeHtml(c.issue_date || 'Recent')}</div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center">
+        ${c.doc_url ? `<a href="${escapeHtml(c.doc_url)}" target="_blank" class="btn btn-ghost btn-sm"><i class="fa-solid fa-eye"></i> View</a>` : ''}
+        <button class="btn btn-ghost btn-sm" onclick="deleteCert('${escapeHtml(c.id)}')" style="color:var(--red)"><i class="fa-solid fa-trash"></i></button>
+      </div>
+    </div>
+  `).join('');
+}
+
+async function handleCertUpload(e) {
+  e.preventDefault();
+  const title = document.getElementById('cTitle').value;
+  const issuer = document.getElementById('cIssuer').value;
+  const fileInput = document.getElementById('cFile');
+
+  if (!fileInput.files[0]) return;
+
+  const fd = new FormData();
+  fd.append('file', fileInput.files[0]);
+
+  try {
+    showToast('Uploading certificate...', 'info');
+    const uploadRes = await fetch('/api/uploads', { method: 'POST', body: fd });
+    const uploadData = await uploadRes.json();
+    if (!uploadRes.ok || !uploadData.url) throw new Error(uploadData.error || 'File upload failed');
+
+    const certRes = await fetch('/api/certificates/add', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        userId: currentSession.uid,
+        title,
+        issuer,
+        docUrl: uploadData.url
+      })
+    });
+
+    const certData = await certRes.json();
+    if (!certRes.ok || !certData.success) throw new Error(certData.error || 'Could not save certificate');
+    showToast('Certificate uploaded successfully!', 'ok');
+    closeModal('certModal');
+    document.getElementById('certForm').reset();
+    loadCustomProfile(false);
+  } catch (err) {
+    showToast(err.message || 'Error uploading certificate', 'warn');
+  }
+}
+
+async function deleteCert(id) {
+  if (!confirm('Are you sure you want to delete this certificate?')) return;
+  try {
+    const res = await fetch(`/api/certificates/${encodeURIComponent(id)}`, { method: 'DELETE' });
+    if (!res.ok) throw new Error('Delete failed');
+    showToast('Certificate deleted', 'ok');
+    loadCustomProfile(false);
+  } catch (e) {
+    showToast('Error deleting certificate', 'warn');
+  }
+}
+
+async function uploadAvatar(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+
+  const fd = new FormData();
+  fd.append('file', file);
+  try {
+    showToast('Uploading profile photo...', 'info');
+    const res = await fetch('/api/uploads', { method: 'POST', body: fd });
+    const data = await res.json();
+    if (!res.ok || !data.url) throw new Error(data.error || 'Upload failed');
+    currentAvatarUrl = data.url;
+    const avEl = document.getElementById('profileAvatar');
+    avEl.style.backgroundImage = `url("${data.url}")`;
+    avEl.textContent = '';
+    localStorage.setItem(`ss_avatar_${currentSession.uid}`, data.url);
+    const navAv = document.getElementById('navAvatarEl');
+    if (navAv) {
+      navAv.style.background = `url("${data.url}") center/cover`;
+      navAv.textContent = '';
+    }
+    await saveProfileDetails(true);
+    showToast('Profile photo updated!', 'ok');
+  } catch (err) {
+    showToast(err.message || 'Failed to upload photo', 'warn');
+  }
+}
+
+async function uploadBanner(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+
+  const fd = new FormData();
+  fd.append('file', file);
+  try {
+    showToast('Uploading banner...', 'info');
+    const res = await fetch('/api/uploads', { method: 'POST', body: fd });
+    const data = await res.json();
+    if (!res.ok || !data.url) throw new Error(data.error || 'Upload failed');
+    currentBannerUrl = data.url;
+    document.getElementById('coverBanner').style.backgroundImage = `url("${data.url}")`;
+    await saveProfileDetails(true);
+    showToast('Banner updated!', 'ok');
+  } catch (err) {
+    showToast(err.message || 'Failed to upload banner', 'warn');
+  }
+}
+
+async function saveProfileDetails(silent = false) {
+  const bio = document.getElementById('bioText').value;
+  const aspirations = document.getElementById('aspirationsText').value;
+
+  try {
+    const res = await fetch('/api/profile/custom/save', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        userId: currentSession.uid,
+        bannerUrl: currentBannerUrl,
+        avatarUrl: currentAvatarUrl,
+        bio,
+        aspirations
+      })
+    });
+    const data = await res.json();
+    if (!res.ok || !data.success) throw new Error(data.error || 'Save failed');
+    if (!silent) showToast('Profile updated successfully!', 'ok');
+  } catch (e) {
+    showToast(e.message || 'Error saving profile', 'warn');
+  }
+}
+
+async function loadAssessmentSnapshot() {
+  try {
+    const res = await fetch(`/api/assessment/status/${currentSession.uid}`);
+    const data = await res.json();
+    const container = document.getElementById('profileSkillGap');
+
+    if (data.completed && data.domain_breakdown) {
+      let html = `
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;background:#e9f5e9;padding:12px 16px;border-radius:10px">
+          <strong style="color:#0f6f06">Assessment Score: ${data.score} / 50 (${data.percentage}%)</strong>
+          <span class="badge badge-green">Verified</span>
+        </div>
+      `;
+      for (const [dom, stats] of Object.entries(data.domain_breakdown)) {
+        const gap = stats.skillGap !== undefined ? stats.skillGap : (100 - (stats.scorePct || 0));
+        const badgeClass = gap > 40 ? 'badge-red' : (gap > 20 ? 'badge-amber' : 'badge-green');
+        html += `
+          <div class="skill-row">
+            <div class="sk-label">${dom}</div>
+            <div class="sk-bar-wrap">
+              <div class="sk-bar" style="width:${stats.scorePct || 0}%"></div>
+            </div>
+            <div class="sk-val"><span class="badge ${badgeClass}">${gap}% Gap</span></div>
+          </div>
+        `;
+      }
+      container.innerHTML = html;
+    }
+  } catch (e) {}
+}
+
+window.addEventListener('DOMContentLoaded', initProfile);
+</script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+node_modules
+Microsoft VS Code
+.firebase
+.git
+uploads
+*.db
+*.db-shm
+*.db-wal
+*.sqlite

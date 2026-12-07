@@ -1,0 +1,9746 @@
+Problem Statement Title	
+Portal for Academia - Industry collaboration for Skill Mapping, Internships and Placement
+Description	
+Background:
+
+A significant gap exists between the skills acquired in academic institutions and the competencies expected by industries. Students often struggle to identify the skills required for their desired career paths, while industries face challenges in finding candidates with the right skill sets. Similarly, academicians have limited visibility into industry internship opportunities that could help them gain practical exposure and align teaching with current industry practices. There is a need for a unified platform that connects students, industries, and academicians, enabling seamless collaboration and skill development.
+
+Description:
+
+The proposed solution is a centralized Academiaâ€“Industry Collaboration Portal that serves as a one-stop platform for students, industries, and academicians.
+
+Key features include:
+
+• Skill Assessment: Students complete a questionnaire to evaluate their technical and soft skills shared by industry. The system generates a skill profile and identifies strengths and skill gaps based on current industry requirements.
+• Skill Mapping: Based on the assessment, the platform recommends relevant industries, job roles, and skill development programs aligned with industry requirements.
+• Industry Internship & Job Opportunities: Industries can post internships, projects, apprenticeships, and entry-level job openings with required skills. Students receive recommendations based on their skill profiles and can apply directly.
+• Industry Learning Programs: Companies can publish training programs, certification courses, workshops, and mentorship initiatives to help students acquire in-demand skills before applying.
+• Allow students to search, apply, and track internship and placement opportunities through a single platform.
+• Provide a dedicated portal for academicians to explore faculty internships, industrial training, Faculty Development Programs (FDPs), consultancy opportunities, and collaborative research projects.
+• Facilitate industryâ€“academia collaboration through mentorship programs, workshops, guest lectures, innovation challenges, and live industry projects.
+• Enable institutions to monitor student skill development, internship participation, and placement progress through dashboards and analytics.
+• Maintain a digital portfolio for students containing verified skills, certifications, projects, internships, and achievements to improve employability.
+
+Expected solution:
+
+The solution should provide:
+
+The solution should provide a secure, scalable, and intelligent platform that supports the complete lifecycle of skill development, internships, and placements.
+
+• Skill Development-
+• Skill assessment through questionnaires and aptitude tests.
+• Skill profiling and identification of technical and soft skill gaps.
+• Personalized learning recommendations, certification programs, and industry-relevant training.
+• Career guidance based on individual skills, interests, and industry demand.
+• Student digital portfolios showcasing verified skills, certifications, projects, and achievements.
+• Internship-
+• Centralized internship portal where industries can post internship opportunities with required skills.
+• Matching of students to internships based on their skill profiles and career interests.
+• Internship application and tracking system for students.
+• Internship opportunities for academicians, industrial training, and Faculty Development Programs (FDPs).
+• Progress tracking, mentor feedback, and internship completion records.
+• Placement-
+• Industry portal for posting job opportunities with required qualifications and skill sets.
+• Recommendation engine to match students with relevant placement opportunities.
+• Candidate shortlisting based on skill compatibility and eligibility.
+• Application tracking and recruitment management for students and recruiters.
+• Analytics and reporting dashboards for institutions and industries to monitor placement readiness, recruitment outcomes, and skill demand trends.
+
+Overall Platform Features-
+
+• Role-based access for students, academicians, industries, and institutions.
+• Secure document management for resumes, certificates, internship reports, and academic records.
+• Collaboration features for industry mentorship, live projects, workshops, and research partnerships.
+• Integration with learning platforms, certification providers, and institutional databases.
+• Comprehensive analytics to support data-driven decisions for institutions, industries, and policymakers                                 Identity & Users Epic - User Journey
+Epic Goal
+Enable secure onboarding, identity verification, profile creation, consent management, and role-based access for:
+
+Students
+Academicians
+Industry Users
+Institution Administrators
+System Administrators
+User Journey 1: Student Registration & Onboarding
+Actor
+Student
+
+Objective
+Create a verified account and access personalized career services.
+
+Journey Flow
+
+
+
+Plain Text
+1
+Landing Page
+2
+↓
+3
+Select "Student Registration"
+4
+↓
+5
+Enter Email / Mobile Number
+6
+↓
+7
+OTP Verification
+8
+↓
+9
+Accept Terms & Privacy Consent
+10
+↓
+11
+Create Password
+12
+↓
+13
+Complete Student Profile
+14
+↓
+15
+Upload Academic Details
+16
+↓
+17
+Skill Assessment Enrollment
+18
+↓
+19
+Dashboard Access
+Show less
+Detailed Steps
+Step	User Action	System Response
+1	Click Register	Registration form displayed
+2	Enter email/mobile	OTP generated
+3	Verify OTP	Account activated
+4	Provide consent	Consent recorded
+5	Create profile	Student profile created
+6	Upload documents	Documents validated
+7	Submit	Dashboard generated
+8	Start assessment	Skill journey begins
+Pain Points
+Invalid academic data
+Duplicate registration
+Incomplete profile
+Success Metrics
+Registration Completion Rate
+Profile Completion %
+Verification Success Rate
+User Journey 2: Industry User Onboarding
+Actor
+Industry HR / Recruiter
+
+Objective
+Register organization and start posting opportunities.
+
+Journey Flow
+
+
+
+Plain Text
+1
+Register Company
+2
+↓
+3
+Validate Company Email
+4
+↓
+5
+Company Profile Creation
+6
+↓
+7
+Upload Company Verification Documents
+8
+↓
+9
+Admin Approval
+10
+↓
+11
+Recruiter Account Activated
+12
+↓
+13
+Access Talent Dashboard
+Show more lines
+Detailed Steps
+Step	User Action	System Action
+1	Select Industry	Industry workflow starts
+2	Create account	Verification email sent
+3	Add company details	Organization record created
+4	Upload certificates	Validation initiated
+5	Await approval	Admin notified
+6	Approval granted	Access enabled
+7	Login	Recruiter dashboard displayed
+Outcome
+Industry can:
+
+Post internships
+Post jobs
+Publish learning programs
+Search candidates
+User Journey 3: Academician Registration
+Actor
+Faculty Member
+
+Objective
+Access FDPs, industrial training, research opportunities.
+
+Journey Flow
+
+
+
+Plain Text
+1
+Faculty Registration
+2
+↓
+3
+Institution Verification
+4
+↓
+5
+Faculty Profile Creation
+6
+↓
+7
+Department Mapping
+8
+↓
+9
+Approval Workflow
+10
+↓
+11
+Faculty Dashboard
+Show more lines
+Activities After Login
+Browse FDP opportunities
+Apply for industrial training
+Find industry partners
+Join research initiatives
+User Journey 4: Institution Administrator Onboarding
+Actor
+College Placement Officer / Institution Admin
+
+Objective
+Manage institution and monitor students.
+
+Journey Flow
+
+
+
+Plain Text
+1
+Institution Request
+2
+↓
+3
+Organization Validation
+4
+↓
+5
+Admin Approval
+6
+↓
+7
+Institution Profile Setup
+8
+↓
+9
+Student Data Import
+10
+↓
+11
+Dashboard Configuration
+12
+↓
+13
+Institution Portal Access
+14
+``
+Show more lines
+Key Functions
+Manage students
+Monitor placements
+Track internships
+Generate reports
+View skill analytics
+User Journey 5: Login & Authentication
+All User Types
+
+
+
+Plain Text
+1
+User Login
+2
+↓
+3
+Enter Username
+4
+↓
+5
+Enter Password
+6
+↓
+7
+MFA Validation
+8
+↓
+9
+Role Detection
+10
+↓
+11
+Role-specific Dashboard
+12
+``
+Show more lines
+Security Controls
+MFA authentication
+Account lockout
+Password policy
+Session timeout
+Audit logging
+Identity verification, SSO considerations, MFA, role visibility, access support, and account lifecycle controls are consistent with identity-management and access-governance patterns found in enterprise identity-related documents. [CommPilot_...ckoff deck | PowerPoint], [CommPilot_..._Flow_v1.3 | Word]
+
+User Journey 6: Role-Based Access Control (RBAC)
+Student
+Access:
+
+✅ Assessments
+✅ Learning Programs
+✅ Internship Search
+✅ Job Applications
+✅ Portfolio Management
+
+Cannot Access:
+
+❌ Institution Data
+❌ Recruiter Dashboard
+
+Industry User
+Access:
+
+✅ Job Posting
+✅ Internship Posting
+✅ Candidate Search
+✅ Recruitment Workflow
+
+Cannot Access:
+
+❌ Student Private Records
+❌ Institution Analytics
+
+Academician
+Access:
+
+✅ FDP Programs
+✅ Industrial Training
+✅ Research Collaboration
+
+Cannot Access:
+
+❌ Recruitment Administration
+
+Institution Admin
+Access:
+
+✅ Student Management
+✅ Placement Monitoring
+✅ Institutional Analytics
+✅ Reporting
+
+Cannot Access:
+
+❌ Other Institution Data
+
+End-to-End Identity Journey (Happy Path)
+
+
+
+Plain Text
+1
+User Registers
+2
+↓
+3
+Identity Verification
+4
+↓
+5
+Consent Capture
+6
+↓
+7
+Role Assignment
+8
+↓
+9
+Profile Completion
+10
+↓
+11
+Document Verification
+12
+↓
+13
+Dashboard Provisioning
+14
+↓
+15
+Personalized Experience Enabled
+Show more lines
+Recommended User Stories for this Epic
+EPIC: Identity & Users
+US-01: As a student, I want to register using email/mobile so that I can access the platform.
+
+US-02: As a user, I want OTP verification so that my identity is validated.
+
+US-03: As a user, I want to provide consent for data processing so that privacy regulations are met.
+
+US-04: As an admin, I want role-based access so that users see only authorized functionality.
+
+US-05: As an institution admin, I want to onboard my institution so that students can participate.
+
+US-06: As a recruiter, I want company verification so that only legitimate organizations access talent data.
+
+US-07: As a user, I want MFA login so that my account remains secure.
+
+US-08: As a system administrator, I want audit logs of all identity actions so that compliance requirements are met.
+
+This user journey can be directly converted into BPMN flow diagrams, wireframes, and Sprint-1/Sprint-2 user stories for MVP development.                                                                                                                                                                                  User Journey: Skill Assessment Epic
+Epic Goal
+Enable students to assess their technical, soft, and aptitude skills, identify skill gaps against industry requirements, and receive personalized career and learning recommendations.
+
+Primary Persona
+Student
+Objective: Understand current skill level, identify skill gaps, and receive recommendations for career paths, internships, certifications, and learning programs.
+
+End-to-End Skill Assessment Journey
+
+
+
+Plain Text
+1
+Student Login
+2
+↓
+3
+Complete Profile
+4
+↓
+5
+Select Skill Assessment
+6
+↓
+7
+Choose Career Interest / Domain
+8
+↓
+9
+System Generates Assessment
+10
+↓
+11
+Take Technical Assessment
+12
+↓
+13
+Take Aptitude Assessment
+14
+↓
+15
+Take Soft-Skill Assessment
+16
+↓
+17
+Assessment Submission
+18
+↓
+19
+Automated Evaluation
+20
+↓
+21
+Skill Scoring
+22
+↓
+23
+Skill Gap Analysis
+24
+↓
+25
+Career & Industry Mapping
+26
+↓
+27
+Learning Recommendations
+28
+↓
+29
+Student Dashboard Updated
+Show less
+Journey 1: Launch Skill Assessment
+Actor
+Student
+
+Goal
+Start a skill evaluation aligned with career aspirations.
+
+User Flow
+
+
+
+Plain Text
+1
+Dashboard
+2
+↓
+3
+Click "Assess My Skills"
+4
+↓
+5
+Select Career Interest
+6
+↓
+7
+Select Industry Domain
+8
+↓
+9
+Review Assessment Plan
+10
+↓
+11
+Begin Assessment
+Show more lines
+System Actions
+User Action	System Response
+Access assessment module	Displays available assessments
+Select career path	Maps career to competency framework
+Start assessment	Creates assessment session
+Resume later	Saves progress automatically
+Journey 2: Technical Skill Assessment
+Goal
+Evaluate domain-specific technical competencies.
+
+Example Domains
+Software Development
+Data Science
+Artificial Intelligence
+Cloud Computing
+Cyber Security
+Networking
+Mechanical Engineering
+Electronics
+Flow
+
+
+
+Plain Text
+1
+Technical Assessment
+2
+↓
+3
+MCQ Questions
+4
+↓
+5
+Coding Challenges (optional)
+6
+↓
+7
+Case-Based Questions
+8
+↓
+9
+Submission
+10
+↓
+11
+Scoring
+12
+ 
+Show more lines
+Assessment Components
+Assessment Type	Weightage
+MCQ Questions	50%
+Practical Questions	30%
+Problem Solving	20%
+Output
+Technical Skill Score
+Subject-wise Breakdown
+Benchmark Comparison
+Journey 3: Aptitude Assessment
+Goal
+Assess employability readiness.
+
+Categories
+
+
+
+Plain Text
+1
+Quantitative Ability
+2
+Verbal Ability
+3
+Logical Reasoning
+4
+Analytical Thinking
+Show more lines
+Journey
+
+
+
+Plain Text
+1
+Aptitude Assessment
+2
+↓
+3
+Timed Test
+4
+↓
+5
+Section Completion
+6
+↓
+7
+Submission
+8
+↓
+9
+Performance Analysis
+Show more lines
+Output
+Aptitude Score
+Percentile Ranking
+Hiring Readiness Indicator
+Journey 4: Soft Skill Assessment
+Goal
+Measure workplace readiness skills.
+
+Areas Assessed
+Communication
+Leadership
+Team Collaboration
+Problem Solving
+Adaptability
+Professional Ethics
+Time Management
+Assessment Method
+
+
+
+Plain Text
+1
+Scenario-Based Questions
+2
+↓
+3
+Behavioral Questionnaires
+4
+↓
+5
+Self-Evaluation
+6
+↓
+7
+Submission
+Show more lines
+Output
+Skill	Score
+Communication	82%
+Collaboration	75%
+Leadership	68%
+Problem Solving	80%
+Journey 5: Skill Profile Generation
+Goal
+Convert assessment results into a comprehensive skill profile.
+
+Flow
+
+
+
+Plain Text
+1
+Assessment Scores
+2
+↓
+3
+Skill Mapping Engine
+4
+↓
+5
+Competency Framework
+6
+↓
+7
+Skill Profile Generation
+8
+↓
+9
+Profile Published
+Show more lines
+Generated Profile
+Technical Skills
+Java
+Python
+SQL
+Cloud Fundamentals
+Soft Skills
+Communication
+Teamwork
+Leadership
+Employability Score
+Overall readiness score
+
+Journey 6: Skill Gap Analysis
+Goal
+Compare student skills against industry expectations.
+
+Example
+Desired Role: Full Stack Developer
+
+Required Skills:
+
+JavaScript
+React
+Node.js
+SQL
+API Development
+Current Skills:
+
+JavaScript
+SQL
+Gap Identified:
+
+React
+Node.js
+API Development
+User Flow
+
+
+
+Plain Text
+1
+Current Skill Profile
+2
+↓
+3
+Industry Competency Library
+4
+↓
+5
+Gap Analysis Engine
+6
+↓
+7
+Gap Report
+8
+``
+Show more lines
+Output
+Skill	Status
+React	Missing
+Node.js	Missing
+API Development	Weak
+SQL	Strong
+Journey 7: Career Recommendation
+Goal
+Recommend suitable career paths.
+
+Flow
+
+
+
+Plain Text
+1
+Skill Assessment Results
+2
+↓
+3
+Career Matching Engine
+4
+↓
+5
+Industry Demand Analysis
+6
+↓
+7
+Career Recommendations
+Show more lines
+Sample Recommendations
+Career	Match Score
+Software Engineer	90%
+Full Stack Developer	82%
+Data Analyst	75%
+Cloud Engineer	68%
+Journey 8: Learning Recommendation
+Goal
+Help students close identified skill gaps.
+
+Flow
+
+
+
+Plain Text
+1
+Skill Gap Identified
+2
+↓
+3
+Training Catalog Search
+4
+↓
+5
+Certification Programs
+6
+↓
+7
+Learning Path Generation
+8
+↓
+9
+Personalized Plan
+Show more lines
+Recommendations
+Learning Programs
+React Fundamentals
+Node.js Certification
+REST API Development
+Suggested Certifications
+Azure Fundamentals
+AWS Cloud Practitioner
+Google Data Analytics
+Journey 9: Assessment Dashboard
+Goal
+Provide ongoing visibility into student progress.
+
+Dashboard Sections
+
+
+
+Plain Text
+1
+My Skill Score
+2
+My Skill Gaps
+3
+Recommended Courses
+4
+Recommended Jobs
+5
+Recommended Internships
+6
+Assessment
+Show more lines
+Student Benefits
+Understand strengths and weaknesses
+Improve employability
+Track progress over time
+Build a verified digital portfolio
+Institution Admin Journey
+Objective
+Monitor student readiness at scale.
+
+Flow
+
+
+
+Plain Text
+1
+Admin Login
+2
+↓
+3
+Institution Dashboard
+4
+↓
+5
+View Assessment Analytics
+6
+↓
+7
+Identify Skill Gaps
+8
+↓
+9
+Recommend Training Programs
+Show more lines
+Dashboard Metrics
+Students Assessed
+Skill Readiness %
+Domain-wise Scores
+Placement Readiness
+Certification Progress
+Industry Journey
+Objective
+Define assessment criteria and identify suitable candidates.
+
+Flow
+
+
+
+Plain Text
+1
+Industry Login
+2
+↓
+3
+Define Competency Framework
+4
+↓
+5
+Upload Skill Requirements
+6
+↓
+7
+View Candidate Matching
+8
+↓
+9
+Shortlist Candidates
+Show more lines
+Benefits
+Better candidate quality
+Reduced screening effort
+Skills-based hiring
+Key User Stories
+Student Stories
+US-SK-01: As a student, I want to take a skill assessment so that I can understand my strengths and weaknesses.
+
+US-SK-02: As a student, I want to receive a skill profile so that I know my employability status.
+
+US-SK-03: As a student, I want to identify missing skills for my desired career.
+
+US-SK-04: As a student, I want personalized learning recommendations to improve my job readiness.
+
+Institution Stories
+US-SK-05: As an institution administrator, I want to monitor skill readiness across students.
+
+Industry Stories
+US-SK-06: As an industry partner, I want to define competency requirements for skills assessment.
+
+System Stories
+US-SK-07: As the platform, I want to automatically generate skill-gap reports from assessment results.
+
+US-SK-08: As the platform, I want to recommend learning programs based on identified skill gaps.                                                     User Journey: Mapping & Recommendations Epic
+Epic Goal
+Enable students to discover the most suitable:
+
+Career paths
+Industries
+Internship opportunities
+Placement opportunities
+Learning programs
+Certification courses
+based on their assessed skills, interests, academic background, and industry demand. [Academia_I...ution_Plan | PDF]
+
+Primary Persona
+Student
+Objective
+
+"I want to know which career path best matches my skills and what I should do next to become employable."
+
+End-to-End Mapping & Recommendation Journey
+
+
+
+Plain Text
+1
+Student Completes Skill Assessment
+2
+↓
+3
+Skill Profile Generated
+4
+↓
+5
+Career Interests Captured
+6
+↓
+7
+Industry Competency Framework Loaded
+8
+↓
+9
+Skill Mapping Engine Runs
+10
+↓
+11
+Role Match Analysis
+12
+↓
+13
+Gap Analysis
+14
+↓
+15
+Recommendation Engine
+16
+↓
+17
+Career Recommendations
+18
+↓
+19
+Learning Recommendations
+20
+↓
+21
+Internship Recommendations
+22
+↓
+23
+Job Recommendations
+24
+↓
+25
+Personalized Roadmap Generated
+Show less
+Journey 1: Career Interest Selection
+Actor
+Student
+
+Goal
+Tell the system what career aspirations exist.
+
+User Flow
+
+
+
+Plain Text
+1
+Student Dashboard
+2
+↓
+3
+Career Preferences
+4
+↓
+5
+Select Domain
+6
+↓
+7
+Select Preferred Roles
+8
+↓
+9
+Save Preferences
+Show more lines
+Example
+Selected Domain
+Information Technology
+Preferred Roles
+Software Engineer
+Full Stack Developer
+Data Analyst
+Cloud Engineer
+System Response
+The platform combines:
+
+Assessment results
+Student interests
+Academic qualifications
+Industry skills demand
+to build a recommendation baseline.
+
+Journey 2: Skill-to-Role Mapping
+Goal
+Identify which job roles best align with the student's current capabilities.
+
+System Flow
+
+
+
+Plain Text
+1
+Student Skills
+2
+↓
+3
+Industry Competency Library
+4
+↓
+5
+Role Matching Engine
+6
+↓
+7
+Compatibility Score
+8
+↓
+9
+Recommended Roles
+Show more lines
+Example
+Current Skills
+
+Python
+SQL
+Communication
+Problem Solving
+Role Matching Results
+Role	Match Score
+Data Analyst	92%
+Software Engineer	85%
+Business Analyst	80%
+Cloud Engineer	65%
+Student View
+
+
+
+Plain Text
+1
+Top Recommended Career Paths
+Show more lines
+✅ Data Analyst
+
+✅ Software Engineer
+
+✅ Business Analyst
+
+Journey 3: Industry Mapping
+Goal
+Recommend industries that actively require the student's skill set.
+
+Flow
+
+
+
+Plain Text
+1
+Skill Profile
+2
+↓
+3
+Industry Demand Database
+4
+↓
+5
+Industry Match Engine
+6
+↓
+7
+Recommended Industries
+Show more lines
+Example Recommendation
+Industry	Match
+IT Services	95%
+FinTech	88%
+EdTech	83%
+Healthcare Analytics	80%
+Benefits
+Students gain visibility into industries beyond traditional campus placement expectations.
+
+Journey 4: Skill Gap Identification
+Goal
+Compare student skills against role requirements.
+
+Flow
+
+
+
+Plain Text
+1
+Selected Role
+2
+↓
+3
+Industry Benchmark Skills
+4
+↓
+5
+Current Student Skills
+6
+↓
+7
+Gap Calculation
+8
+↓
+9
+Gap Report
+10
+``
+Show more lines
+Example
+Target Role
+Full Stack Developer
+
+Required Skills
+React
+Node.js
+SQL
+REST APIs
+Git
+Student Skills
+SQL
+Git
+Gap Report
+Skill	Status
+React	Missing
+Node.js	Missing
+REST APIs	Missing
+SQL	Strong
+Git	Strong
+Student Outcome
+The student clearly understands why a role fit is not yet 100%.
+
+Journey 5: Learning Recommendation Engine
+Goal
+Recommend training programs to close identified skill gaps.
+
+Flow
+
+
+
+Plain Text
+1
+Gap Analysis
+2
+↓
+3
+Learning Catalog
+4
+↓
+5
+Recommendation Engine
+6
+↓
+7
+Personalized Learning Plan
+Show more lines
+Example Recommendations
+Skill Gap
+React
+
+Suggested Learning
+React Fundamentals
+Advanced React Development
+React Project Workshop
+Skill Gap
+Node.js
+
+Suggested Learning
+Node.js Essentials
+API Development Bootcamp
+Student Dashboard
+
+
+
+Plain Text
+1
+Recommended Courses
+2
+Recommended Certifications
+3
+Recommended
+Show more lines
+Journey 6: Certification Recommendation
+Goal
+Recommend industry-recognized certifications.
+
+Flow
+
+
+
+Plain Text
+1
+Career Goal
+2
+↓
+3
+Certification Mapping
+4
+↓
+5
+Certification Recommendations
+Show more lines
+Example
+Career Path
+Cloud Engineer
+
+Recommendations
+Microsoft Azure Fundamentals
+AWS Cloud Practitioner
+Google Cloud Digital Leader
+Benefits
+Improves employability and recruitment readiness.
+
+Journey 7: Internship Recommendation
+Goal
+Match students with relevant internships.
+
+Flow
+
+
+
+Plain Text
+1
+Skill Profile
+2
+↓
+3
+Career Fit Score
+4
+↓
+5
+Internship Database
+6
+↓
+7
+Recommendation Engine
+8
+↓
+9
+Suggested Internships
+Show more lines
+Example
+Student Profile
+
+Data Analytics
+
+Recommended Opportunities
+Company	Match
+Company A	95%
+Company B	90%
+Company C	84%
+Student Actions
+View Details
+Apply
+Save Opportunity
+Track Application
+Journey 8: Placement Recommendation
+Goal
+Match students with eligible jobs.
+
+Flow
+
+
+
+Plain Text
+1
+Student Skill Profile
+2
+↓
+3
+Placement Database
+4
+↓
+5
+Eligibility Screening
+6
+↓
+7
+Job Matching
+8
+↓
+9
+Recommendations
+Show more lines
+Recommendation Factors
+Skill Match
+Academic Eligibility
+Certifications
+Internship Experience
+Assessment Scores
+Example
+Job Role	Match
+Data Analyst	93%
+BI Developer	89%
+Associate Consultant	82%
+Journey 9: Personalized Career Roadmap
+Goal
+Provide a step-by-step employability roadmap.
+
+Flow
+
+
+
+Plain Text
+1
+Assessment Results
+2
+↓
+3
+Career Mapping
+4
+↓
+5
+Gap Analysis
+6
+↓
+7
+Learning Recommendations
+8
+↓
+9
+Internship Recommendations
+10
+↓
+11
+Career 
+Show more lines
+Example Roadmap
+Current Stage
+Student
+
+↓
+
+Complete
+React Certification
+↓
+
+Participate
+Industry Workshop
+↓
+
+Apply
+Full Stack Internship
+↓
+
+Build
+Portfolio Project
+↓
+
+Eligible For
+Associate Software Engineer
+Institution Admin Journey
+Objective
+Monitor student readiness and recommendation effectiveness.
+
+Flow
+
+
+
+Plain Text
+1
+Institution Dashboard
+2
+↓
+3
+Role Readiness Analytics
+4
+↓
+5
+Skill Gap Reports
+6
+↓
+7
+Training Recommendations
+8
+↓
+9
+Placement Readiness Tracking
+Show more lines
+Dashboard Metrics
+Career-readiness score
+Role-wise preparedness
+Skill-gap trends
+Learning completion rates
+Industry Journey
+Objective
+Define competency requirements and improve talent discovery.
+
+Flow
+
+
+
+Plain Text
+1
+Industry Login
+2
+↓
+3
+Create Role Profile
+4
+↓
+5
+Define Required Skills
+6
+↓
+7
+Set Priority Weightages
+8
+↓
+9
+Candidate
+Show more lines
+Benefits
+Better candidate quality
+Faster screening
+Skills-based recruitment
+User Stories
+Student Stories
+US-MR-01
+As a student, I want to know which careers best match my skills so that I can make informed career decisions.
+
+US-MR-02
+As a student, I want to understand skill gaps for my preferred role so that I know what to improve.
+
+US-MR-03
+As a student, I want recommended courses and certifications so that I can become industry-ready.
+
+US-MR-04
+As a student, I want internship recommendations aligned with my skills and interests.
+
+US-MR-05
+As a student, I want job recommendations based on my profile and eligibility.
+
+Institution Stories
+US-MR-06
+As an institution administrator, I want to monitor career readiness and skill gaps across students.
+
+Industry Stories
+US-MR-07
+As an industry partner, I want to define competency requirements so that suitable candidates are identified.
+
+System Stories
+US-MR-08
+As the platform, I want to calculate role-fit scores based on skills and competency mappings.
+
+US-MR-09
+As the platform, I want to generate personalized career roadmaps automatically.
+
+Recommended MVP Scope for this Epic
+Phase 1
+✅ Skill-to-Role Mapping
+✅ Industry Mapping
+✅ Skill Gap Analysis
+✅ Career Recommendations
+✅ Learning Recommendations
+
+Phase 2
+✅ Internship Recommendations
+✅ Placement Recommendations
+✅ AI-Powered Career Roadmaps
+✅ Predictive Employability Score                                                                                                                                                               User Journey: Internship Lifecycle Epic
+Epic Goal
+Provide a seamless internship ecosystem where:
+
+Industries can publish internship opportunities
+Students can discover and apply for internships
+Institutions can monitor participation
+Mentors can track progress
+Recruiters can evaluate candidates
+All internship records become part of the student's digital portfolio
+Primary Personas
+Student
+Find and apply for relevant internships.
+
+Industry Recruiter
+Publish and manage internship opportunities.
+
+Institution Admin
+Monitor internship participation and outcomes.
+
+Industry Mentor
+Track intern progress and provide feedback.
+
+End-to-End Internship Journey
+
+
+
+Plain Text
+1
+Industry Posts Internship
+2
+↓
+3
+System Validates Posting
+4
+↓
+5
+Student Matching Engine
+6
+↓
+7
+Internship Recommendations
+8
+↓
+9
+Student Applies
+10
+↓
+11
+Eligibility Verification
+12
+↓
+13
+Recruiter Screening
+14
+↓
+15
+Shortlisting
+16
+↓
+17
+Interview / Selection
+18
+↓
+19
+Offer Issued
+20
+↓
+21
+Internship Begins
+22
+↓
+23
+Progress Tracking
+24
+↓
+25
+Mentor Feedback
+26
+↓
+27
+Internship Completion
+28
+↓
+29
+Certificate Issued
+30
+↓
+31
+Student Portfolio Updated
+Show less
+Journey 1: Internship Creation
+Actor
+Industry Recruiter
+
+Goal
+Publish internship opportunities with skill requirements.
+
+Flow
+
+
+
+Plain Text
+1
+Recruiter Login
+2
+↓
+3
+Create Internship
+4
+↓
+5
+Enter Internship Details
+6
+↓
+7
+Define Skill Requirements
+8
+↓
+9
+Set Eligibility Criteria
+10
+↓
+11
+Publish Opportunity
+Show more lines
+Information Captured
+Internship Details
+Internship Title
+Organization
+Location
+Duration
+Stipend
+Mode (Remote/Hybrid/Onsite)
+Skills Required
+Technical Skills
+Soft Skills
+Certifications
+Educational Qualification
+Eligibility
+Degree
+Department
+Year of Study
+Minimum Skill Score
+System Actions
+Validate internship details
+Generate internship ID
+Publish to portal
+Notify eligible students
+Journey 2: Internship Discovery
+Actor
+Student
+
+Goal
+Discover internships aligned with skills and career interests.
+
+Flow
+
+
+
+Plain Text
+1
+Student Login
+2
+↓
+3
+Internship Dashboard
+4
+↓
+5
+Recommended Internships
+6
+↓
+7
+Search & Filter
+8
+↓
+9
+View Internship
+Show more lines
+Search Filters
+Industry
+Role
+Skill Requirements
+Location
+Internship Duration
+Stipend Range
+Remote / Hybrid
+Recommendation Engine
+Matches:
+
+
+
+
+Plain Text
+1
+Student Skill Profile
+2
++
+3
+Career Interests
+4
++
+5
+Role Mapping
+6
++
+7
+Industry 
+Show more lines
+↓
+
+Recommended Internships
+
+Example
+Internship	Match Score
+Data Analyst Intern	95%
+Business Intelligence Intern	88%
+Junior Data Engineer Intern	83%
+Journey 3: Internship Application
+Actor
+Student
+
+Goal
+Apply for an internship opportunity.
+
+Flow
+
+
+
+Plain Text
+1
+View Internship
+2
+↓
+3
+Eligibility Check
+4
+↓
+5
+Submit Application
+6
+↓
+7
+Upload Documents
+8
+↓
+9
+Application Confirmation
+10
+ 
+Show more lines
+Documents
+Resume
+Academic Transcript
+Certifications
+Portfolio
+Projects
+Validation
+System verifies:
+
+✅ Skill Match
+
+✅ Academic Eligibility
+
+✅ Internship Availability
+
+✅ Required Documents
+
+Application Status
+
+
+
+Plain Text
+1
+Submitted
+Show more lines
+Visible in student dashboard.
+
+Journey 4: Application Screening
+Actor
+Industry Recruiter
+
+Goal
+Review and shortlist qualified candidates.
+
+Flow
+
+
+
+Plain Text
+1
+Applications Received
+2
+↓
+3
+Candidate Ranking
+4
+↓
+5
+Resume Review
+6
+↓
+7
+ 
+Show more lines
+Screening Criteria
+Criteria	Weight
+Skill Match	40%
+Academic Score	20%
+Assessment Score	20%
+Certifications	10%
+Projects	10%
+Application Status Updates
+
+
+
+Plain Text
+1
+Submitted
+2
+↓
+3
+Under Review
+4
+↓
+5
+Shortlisted
+6
+↓
+7
+Interview Scheduled
+Show more lines
+Journey 5: Interview & Selection
+Actor
+Recruiter
+
+Goal
+Evaluate shortlisted candidates.
+
+Flow
+
+
+
+Plain Text
+1
+Schedule Interview
+2
+↓
+3
+Conduct Interview
+4
+↓
+5
+Evaluation
+6
+↓
+7
+Selection Decision
+Show more lines
+Student View
+
+
+
+Plain Text
+1
+Interview Scheduled
+2
+↓
+3
+Interview Completed
+4
+↓
+5
+Offer Received
+Show more lines
+Outcomes
+Status	Description
+Selected	Internship offer issued
+Waitlisted	Future consideration
+Rejected	Not selected
+Journey 6: Internship Offer Acceptance
+Actor
+Student
+
+Goal
+Accept internship assignment.
+
+Flow
+
+
+
+Plain Text
+1
+Offer Notification
+2
+↓
+3
+Review Offer
+4
+↓
+5
+Accept / Decline
+6
+↓
+7
+Internship Enrollment
+Show more lines
+System Updates
+Internship Start Date
+Mentor Assignment
+Institution Notification
+Journey 7: Internship Execution
+Actors
+Student + Mentor
+
+Goal
+Track internship progress.
+
+Flow
+
+
+
+Plain Text
+1
+Internship Starts
+2
+↓
+3
+Task Assignment
+4
+↓
+5
+Weekly Progress Updates
+6
+↓
+7
+Mentor Review
+8
+↓
+9
+Feedback Loop
+Show more lines
+Student Activities
+Log tasks
+Submit reports
+Update work progress
+Record learning outcomes
+Mentor Activities
+Monitor submissions
+Approve milestones
+Provide feedback
+Evaluate performance
+Journey 8: Institution Monitoring
+Actor
+Institution Placement Officer
+
+Goal
+Track student internship participation.
+
+Flow
+
+
+
+Plain Text
+1
+Institution Dashboard
+2
+↓
+3
+Internship Analytics
+4
+↓
+5
+Student Tracking
+6
+↓
+7
+Progress Monitoring
+Show more lines
+Metrics
+Active Internships
+Completed Internships
+Industry Participation
+Internship Conversion Rate
+Mentor Feedback Scores
+Journey 9: Internship Completion
+Actors
+Student + Mentor + Recruiter
+
+Goal
+Close internship successfully.
+
+Flow
+
+
+
+Plain Text
+1
+Internship Ends
+2
+↓
+3
+Final Report Submission
+4
+↓
+5
+Mentor Evaluation
+6
+↓
+7
+Completion Approval
+8
+↓
+9
+Certificate Issued
+Show more lines
+Deliverables
+Internship Report
+Project Summary
+Mentor Feedback
+Completion Certificate
+Journey 10: Digital Portfolio Update
+Actor
+System
+
+Goal
+Add internship achievements to employability profile.
+
+Flow
+
+
+
+Plain Text
+1
+Internship Completed
+2
+↓
+3
+Certificate Verified
+4
+↓
+5
+Portfolio Updated
+6
+↓
+7
+Placement Readiness Updated
+Show more lines
+Portfolio Records
+Organization Name
+Internship Role
+Duration
+Skills Acquired
+Project Details
+Mentor Feedback
+Certificate
+Institution Admin Journey
+Objective
+Ensure students participate in quality internships.
+
+Flow
+
+
+
+Plain Text
+1
+Institution Login
+2
+↓
+3
+Internship Dashboard
+4
+↓
+5
+Review Participation
+6
+↓
+7
+Identify At-Risk Students
+8
+↓
+9
+Support Students
+Show more lines
+Analytics
+Internship Coverage %
+Industry-wise Distribution
+Department-wise Participation
+Completion Rate
+Internship-to-Placement Conversion
+Industry Journey
+Objective
+Find skilled talent and strengthen talent pipelines.
+
+Flow
+
+
+
+Plain Text
+1
+Create Internship
+2
+↓
+3
+Receive Applications
+4
+↓
+5
+Shortlist Candidates
+6
+↓
+7
+Mentor Interns
+8
+↓
+9
+Evaluate Talent
+10
+↓
+11
+Convert to Placement
+Show more lines
+Benefits
+Early talent identification
+Reduced hiring costs
+Campus engagement
+Improved recruitment quality
+Internship Lifecycle State Model
+
+
+
+Plain Text
+1
+Draft
+2
+↓
+3
+Published
+4
+↓
+5
+Applications Open
+6
+↓
+7
+Applications Closed
+8
+↓
+9
+Screening
+10
+↓
+11
+Interview
+12
+↓
+13
+Selected
+14
+↓
+15
+Offer Accepted
+16
+↓
+17
+In Progress
+18
+↓
+19
+Completed
+20
+↓
+21
+Converted to Placement (Optional)
+Show less
+Key User Stories
+Student Stories
+US-INT-01
+As a student, I want internship recommendations based on my skills so that I can apply for relevant opportunities.
+
+US-INT-02
+As a student, I want to track my internship application status.
+
+US-INT-03
+As a student, I want my internship records added automatically to my digital portfolio.
+
+Recruiter Stories
+US-INT-04
+As a recruiter, I want to publish internship opportunities with skill requirements.
+
+US-INT-05
+As a recruiter, I want to shortlist candidates based on skill compatibility.
+
+Mentor Stories
+US-INT-06
+As a mentor, I want to review intern progress and provide feedback.
+
+Institution Stories
+US-INT-07
+As an institution administrator, I want to monitor internship participation and completion rates.
+
+System Stories
+US-INT-08
+As the platform, I want to automatically match students to internships using their skill profiles.
+
+US-INT-09
+As the platform, I want to maintain internship history and completion records in the digital portfolio.
+
+Recommended MVP Scope
+Phase 1 (Must Have)
+✅ Internship Posting
+✅ Skill-Based Matching
+✅ Search & Apply
+✅ Application Tracking
+✅ Recruiter Shortlisting
+✅ Internship Dashboard
+
+Phase 2 (Should Have)
+✅ Mentor Assignment
+✅ Progress Tracking
+✅ Feedback Management
+✅ Internship Certificates
+✅ Portfolio Integration
+
+Phase 3 (Advanced)
+✅ AI-Powered Candidate Ranking
+✅ Internship Success Prediction
+✅ Internship-to-Placement Conversion Analytics
+✅ Industry Benchmarking Dashboard                                                                                                                                                    User Journey: Placement Lifecycle Epic
+Epic Goal
+Create a centralized placement ecosystem that allows:
+
+Industries to publish job opportunities
+Students to discover and apply for jobs
+Recruiters to shortlist and hire candidates
+Institutions to monitor placement performance
+Students to track placement readiness and career progression
+Primary Personas
+Student
+Secure employment opportunities aligned with skills and career goals.
+
+Industry Recruiter
+Source and hire suitable candidates efficiently.
+
+Institution Placement Officer
+Track placement activities and outcomes.
+
+Hiring Manager
+Evaluate and select candidates.
+
+End-to-End Placement Journey
+
+
+
+Plain Text
+1
+Industry Posts Job
+2
+↓
+3
+Eligibility & Skill Criteria Defined
+4
+↓
+5
+Matching Engine Identifies Candidates
+6
+↓
+7
+Job Recommendations Generated
+8
+↓
+9
+Student Applies
+10
+↓
+11
+Eligibility Verification
+12
+↓
+13
+Recruiter Screening
+14
+↓
+15
+Shortlisting
+16
+↓
+17
+Assessment / Interview Process
+18
+↓
+19
+Candidate Selection
+20
+↓
+21
+Offer Management
+22
+↓
+23
+Acceptance / Rejection
+24
+↓
+25
+Placement Confirmed
+26
+↓
+27
+Institution Dashboard Updated
+28
+↓
+29
+Student Portfolio Updated
+30
+``
+Show less
+Journey 1: Job Creation
+Actor
+Industry Recruiter
+
+Goal
+Publish job opportunities and define hiring requirements.
+
+Flow
+
+
+
+Plain Text
+1
+Recruiter Login
+2
+↓
+3
+Create Job Posting
+4
+↓
+5
+Define Skills Required
+6
+↓
+7
+Set Eligibility
+Show more lines
+Job Information
+Position Details
+Job Title
+Organization
+Location
+Employment Type
+Salary Package
+Number of Openings
+Required Skills
+Technical Skills
+Soft Skills
+Certifications
+Experience (if applicable)
+Eligibility
+Degree
+Branch/Department
+Minimum CGPA
+Year of Graduation
+System Actions
+✅ Validate posting
+
+✅ Generate Job ID
+
+✅ Publish opportunity
+
+✅ Notify eligible students
+
+Journey 2: Candidate Matching
+Actor
+System
+
+Goal
+Match students to relevant jobs.
+
+Flow
+
+
+
+Plain Text
+1
+Student Skill Profile
+2
++
+3
+Assessment Results
+4
++
+5
+Certifications
+6
++
+7
+Internship History
+8
++
+9
+Eligibility Rules
+10
+↓
+11
+Matching Engine
+12
+↓
+13
+Job Recommendations
+Show more lines
+Example
+Job Role	Match Score
+Software Engineer	95%
+Full Stack Developer	90%
+Cloud Engineer	84%
+Student Dashboard
+
+
+
+Plain Text
+1
+Recommended Jobs
+2
+High Match Jobs
+3
+Recently Posted Jobs
+Show more lines
+Journey 3: Job Discovery
+Actor
+Student
+
+Goal
+Search and evaluate available opportunities.
+
+Flow
+
+
+
+Plain Text
+1
+Placement Portal
+2
+↓
+3
+Search Jobs
+4
+↓
+5
+Apply Filters
+6
+↓
+7
+View Job Details
+8
+↓
+9
+Review Eligibility
+Show more lines
+Search Filters
+Industry
+Company
+Location
+Salary Range
+Skills
+Graduation Year
+Work Mode
+Student View
+Displays:
+
+Match Score
+Missing Skills
+Eligibility Status
+Application Deadline
+Journey 4: Job Application
+Actor
+Student
+
+Goal
+Apply for relevant placement opportunities.
+
+Flow
+
+
+
+Plain Text
+1
+Select Job
+2
+↓
+3
+Eligibility Validation
+4
+↓
+5
+Upload Documents
+6
+↓
+7
+Submit Application
+Show more lines
+Required Documents
+Resume
+Academic Transcript
+Internship Certificates
+Skill Certifications
+Portfolio
+System Validation
+Checks:
+
+✅ Academic Criteria
+
+✅ Skill Compatibility
+
+✅ Required Certifications
+
+✅ Application Window
+
+Outcome
+
+
+
+Plain Text
+1
+Application Submitted
+Show more lines
+Journey 5: Candidate Screening
+Actor
+Recruiter
+
+Goal
+Identify qualified candidates.
+
+Flow
+
+
+
+Plain Text
+1
+View Applications
+2
+↓
+3
+Rank Candidates
+4
+↓
+5
+Review Profiles
+6
+↓
+7
+ 
+Show more lines
+Ranking Parameters
+Parameter	Weightage
+Skill Match	35%
+Assessment Score	25%
+Internship Experience	20%
+Certifications	10%
+Academic Performance	10%
+Status Progression
+
+
+
+Plain Text
+1
+Submitted
+2
+↓
+3
+Under Review
+4
+↓
+5
+Shortlisted
+Show more lines
+Journey 6: Recruitment Process
+Actor
+Recruiter & Hiring Manager
+
+Goal
+Assess candidate suitability.
+
+Flow
+
+
+
+Plain Text
+1
+Shortlisted Candidate
+2
+↓
+3
+Online Assessment
+4
+↓
+5
+Technical Interview
+6
+↓
+7
+HR Interview
+8
+↓
+9
+Final 
+Show more lines
+Status Updates
+
+
+
+Plain Text
+1
+Assessment Scheduled
+2
+↓
+3
+Interview Scheduled
+4
+↓
+5
+Interview Completed
+6
+↓
+7
+ 
+Show more lines
+Student Experience
+Students receive:
+
+Notifications
+Schedule details
+Interview status updates
+Feedback (optional)
+Journey 7: Selection & Offer Management
+Actor
+Recruiter
+
+Goal
+Extend employment offers.
+
+Flow
+
+
+
+Plain Text
+1
+Candidate Selected
+2
+↓
+3
+Generate Offer
+4
+↓
+5
+Send Offer Letter
+6
+↓
+7
+Await Response
+Show more lines
+Outcomes
+Status	Meaning
+Offered	Job offer issued
+Accepted	Candidate accepted
+Declined	Candidate declined
+Waitlisted	Backup candidate
+Rejected	Not selected
+Student Journey
+
+
+
+Plain Text
+1
+Offer Received
+2
+↓
+3
+Review Terms
+4
+↓
+5
+Accept / Reject
+Show more lines
+Journey 8: Placement Confirmation
+Actor
+Student + Institution
+
+Goal
+Confirm successful placement.
+
+Flow
+
+
+
+Plain Text
+1
+Offer Accepted
+2
+↓
+3
+Placement Confirmed
+4
+↓
+5
+Institution Notified
+6
+↓
+7
+Placement Database Updated
+Show more lines
+Institution Dashboard
+Updates:
+
+Total Placements
+Placement Percentage
+Company-wise Hiring
+Salary Analytics
+Journey 9: Portfolio & Employability Update
+Actor
+System
+
+Goal
+Update student career profile.
+
+Flow
+
+
+
+Plain Text
+1
+Placement Confirmed
+2
+↓
+3
+Job Record Created
+4
+↓
+5
+Digital Portfolio Updated
+6
+↓
+7
+Career Readiness Updated
+8
+ 
+Show more lines
+Portfolio Entries
+Company Name
+Job Title
+Role Category
+Salary Package
+Hiring Date
+Skills Matched
+Journey 10: Institution Placement Monitoring
+Actor
+Placement Officer
+
+Goal
+Monitor campus placement performance.
+
+Flow
+
+
+
+Plain Text
+1
+Institution Dashboard
+2
+↓
+3
+Placement Analytics
+4
+↓
+5
+Company Engagement
+6
+↓
+7
+Student Readiness
+Show more lines
+Metrics
+Placement Metrics
+Students Eligible
+Students Applied
+Students Shortlisted
+Students Placed
+Placement Percentage
+Recruiter Metrics
+Active Recruiters
+Jobs Posted
+Hiring Ratio
+Readiness Metrics
+Skill Readiness
+Internship Completion
+Certification Coverage
+Industry Journey
+Objective
+Hire job-ready candidates efficiently.
+
+Flow
+
+
+
+Plain Text
+1
+Create Job
+2
+↓
+3
+Receive Applications
+4
+↓
+5
+Shortlist Candidates
+6
+↓
+7
+Conduct Interviews
+8
+↓
+9
+Issue Offers
+10
+↓
+11
+Complete Hiring
+Show more lines
+Benefits
+✅ Skills-based recruitment
+
+✅ Faster hiring decisions
+
+✅ Better candidate quality
+
+✅ Campus talent visibility
+
+Placement Lifecycle State Model
+
+
+
+Plain Text
+1
+Draft
+2
+↓
+3
+Published
+4
+↓
+5
+Applications Open
+6
+↓
+7
+Applications Closed
+8
+↓
+9
+Screening
+10
+↓
+11
+Assessment
+12
+↓
+13
+Interview
+14
+↓
+15
+Offer Issued
+16
+↓
+17
+Offer Accepted
+18
+↓
+19
+Placed
+Show less
+Placement Readiness Journey
+This is the key value path for the student.
+
+
+
+
+Plain Text
+1
+Skill Assessment
+2
+↓
+3
+Skill Mapping
+4
+↓
+5
+Learning Recommendations
+6
+↓
+7
+Certification Completion
+8
+↓
+9
+Internship Experience
+10
+↓
+11
+Placement Readiness Score
+12
+↓
+13
+Job Recommendations
+14
+↓
+15
+Successful Placement
+Show less
+Key User Stories
+Student Stories
+US-PL-01
+As a student, I want jobs recommended based on my skills and career goals so that I can focus on relevant opportunities.
+
+US-PL-02
+As a student, I want to track my application status throughout the recruitment process.
+
+US-PL-03
+As a student, I want placement outcomes automatically added to my portfolio.
+
+Recruiter Stories
+US-PL-04
+As a recruiter, I want to publish job opportunities with skill-based eligibility criteria.
+
+US-PL-05
+As a recruiter, I want to rank candidates based on skill compatibility and readiness.
+
+US-PL-06
+As a recruiter, I want to manage recruitment workflows from application to offer acceptance.
+
+Institution Stories
+US-PL-07
+As a placement officer, I want to monitor placement performance and hiring trends.
+
+US-PL-08
+As a placement officer, I want to identify students who need intervention before campus recruitment.
+
+System Stories
+US-PL-09
+As the platform, I want to automatically recommend jobs based on skill profiles and eligibility rules.
+
+US-PL-10
+As the platform, I want to calculate placement-readiness scores using assessments, certifications, internships, and academic records.
+
+Recommended MVP Scope
+Phase 1 (Must Have)
+✅ Job Posting
+✅ Job Search & Apply
+✅ Eligibility Validation
+✅ Candidate Matching
+✅ Application Tracking
+✅ Recruiter Shortlisting
+✅ Placement Dashboard
+
+Phase 2 (Should Have)
+✅ Online Assessments
+✅ Interview Scheduling
+✅ Offer Management
+✅ Placement Analytics
+✅ Portfolio Integration
+
+Phase 3 (Advanced)
+✅ AI-Based Candidate Ranking
+✅ Predictive Placement Readiness Score
+✅ Salary Benchmarking Analytics
+✅ Campus Hiring Trend Forecasting                                                                                                                                            User Journey: Academic Collaboration Epic
+Epic Goal
+Create a collaborative ecosystem where:
+
+Academicians gain industry exposure
+Industries engage with educational institutions
+Students benefit from real-world industry knowledge
+Institutions strengthen industry partnerships
+Research and innovation initiatives are jointly executed
+Primary Personas
+Academician / Faculty Member
+Enhance industry knowledge and participate in collaborative initiatives.
+
+Industry Representative
+Engage institutions through research, mentorship, projects, and training.
+
+Student
+Participate in industry-sponsored learning opportunities.
+
+Institution Administrator
+Monitor and manage industry-academia engagements.
+
+End-to-End Academic Collaboration Journey
+
+
+
+Plain Text
+1
+Industry Creates Collaboration Opportunity
+2
+↓
+3
+Platform Publishes Opportunity
+4
+↓
+5
+Faculty Discovers Opportunity
+6
+↓
+7
+Faculty Applies / Expresses Interest
+8
+↓
+9
+Industry Reviews Application
+10
+↓
+11
+Selection & Approval
+12
+↓
+13
+Collaboration Activity Starts
+14
+↓
+15
+Knowledge Sharing & Deliverables
+16
+↓
+17
+Feedback & Evaluation
+18
+↓
+19
+Completion & Certification
+20
+↓
+21
+Institution Dashboard Updated
+Show less
+Journey 1: Faculty Registration & Academic Profile
+Actor
+Academician
+
+Goal
+Build a professional profile showcasing expertise and interests.
+
+Flow
+
+
+
+Plain Text
+1
+Faculty Login
+2
+↓
+3
+Create Academic Profile
+4
+↓
+5
+Add Expertise Areas
+6
+↓
+7
+Add Research Interests
+8
+↓
+9
+Add Publications
+10
+↓
+11
+Save Profile
+12
+``
+Show more lines
+Profile Details
+Professional Information
+Institution
+Department
+Designation
+Experience
+Expertise
+AI/ML
+Data Science
+IoT
+Cyber Security
+Cloud Computing
+Mechanical Engineering
+Research Areas
+Funded Projects
+Publications
+Patents
+Outcome
+Faculty profile becomes discoverable to industry partners.
+
+Journey 2: Faculty Internship & Industrial Training
+Actor
+Faculty
+
+Goal
+Gain real-world industry exposure.
+
+Flow
+
+
+
+Plain Text
+1
+Browse Faculty Opportunities
+2
+↓
+3
+View Internship Details
+4
+↓
+5
+Apply
+6
+↓
+7
+Industry Review
+8
+↓
+9
+Selection
+10
+↓
+11
+Industrial Training
+Show more lines
+Opportunity Types
+Faculty Internship
+Industry Sabbatical
+Industrial Immersion Program
+Industrial Certification Training
+Example
+Faculty
+Assistant Professor (AI)
+
+Internship
+AI Research Internship
+
+Organization
+Technology Company
+
+Duration
+6 Weeks
+
+Benefits
+✅ Industry exposure
+
+✅ Updated technical knowledge
+
+✅ Improved teaching quality
+
+Journey 3: Faculty Development Program (FDP)
+Actor
+Academician
+
+Goal
+Participate in industry-led training programs.
+
+Flow
+
+
+
+Plain Text
+1
+Industry Announces FDP
+2
+↓
+3
+Faculty Registers
+4
+↓
+5
+Program Participation
+6
+↓
+7
+Knowledge Assessment
+8
+↓
+9
+Certification
+10
+ 
+Show more lines
+FDP Topics
+Artificial Intelligence
+Cloud Computing
+DevOps
+Cyber Security
+Emerging Technologies
+Deliverables
+Completion Certificate
+Course Credit
+Skill Enhancement Record
+Journey 4: Industry Mentorship Program
+Actors
+Faculty + Industry Expert
+
+Goal
+Enable knowledge sharing between industry professionals and faculty/students.
+
+Flow
+
+
+
+Plain Text
+1
+Industry Mentor Registers
+2
+↓
+3
+Mentor Availability Published
+4
+↓
+5
+Faculty Requests Mentorship
+6
+↓
+7
+Matching & Approval
+8
+Show more lines
+Mentorship Activities
+Curriculum Guidance
+Technology Trends
+Career Guidance
+Innovation Discussions
+Outcomes
+Improved curriculum relevance
+Networking opportunities
+Industry best practices
+Journey 5: Guest Lectures & Workshops
+Actor
+Industry Representative
+
+Goal
+Share industry expertise with students and faculty.
+
+Flow
+
+
+
+Plain Text
+1
+Create Event
+2
+↓
+3
+Publish Workshop
+4
+↓
+5
+Institution Accepts
+6
+↓
+7
+Schedule Session
+8
+↓
+9
+Conduct Event
+10
+Show more lines
+Event Types
+Guest Lectures
+Emerging Technologies
+Industry Trends
+Workshops
+Hands-on Labs
+Industry Tools
+Product Demonstrations
+Student Benefits
+Exposure to real-world practices
+Industry networking
+Career awareness
+Journey 6: Live Industry Projects
+Actors
+Industry + Faculty + Students
+
+Goal
+Provide students with practical project experience.
+
+Flow
+
+
+
+Plain Text
+1
+Industry Posts Project
+2
+↓
+3
+Faculty Reviews
+4
+↓
+5
+Student Team Formation
+6
+↓
+7
+Project Allocation
+8
+↓
+9
+Execution
+10
+↓
+11
+Project Review
+12
+↓
+13
+ 
+Show more lines
+Example Project
+Problem Statement
+Customer Churn Prediction
+
+Industry Partner
+Telecom Company
+
+Participants
+Faculty Mentor
+Student Team
+Industry Guide
+Deliverables
+Solution Prototype
+Final Presentation
+Industry Evaluation
+Journey 7: Collaborative Research Programs
+Actors
+Faculty + Industry
+
+Goal
+Solve industry problems through applied research.
+
+Flow
+
+
+
+Plain Text
+1
+Research Opportunity Published
+2
+↓
+3
+Faculty Applies
+4
+↓
+5
+Proposal Submission
+6
+↓
+7
+Industry Evaluation
+8
+↓
+9
+Research Approval
+10
+↓
+11
+Project Execution
+Show more lines
+Collaboration Types
+Sponsored Research
+Joint Publications
+Research Grants
+Innovation Initiatives
+Outputs
+Research Papers
+Prototypes
+Patents
+Technology Solutions
+Journey 8: Consultancy Engagement
+Actor
+Faculty
+
+Goal
+Provide consulting services to industry.
+
+Flow
+
+
+
+Plain Text
+1
+Industry Posts Consultancy Need
+2
+↓
+3
+Faculty Shows Interest
+4
+↓
+5
+Proposal Evaluation
+6
+↓
+7
+Consultancy Approval
+8
+↓
+9
+Project Delivery
+Show more lines
+Example Areas
+Process Optimization
+Data Analytics
+Product Development
+Technology Consulting
+Benefits
+✅ Industry problem solving
+
+✅ Faculty recognition
+
+✅ Revenue opportunities
+
+Journey 9: Innovation Challenges & Hackathons
+Actors
+Industry + Faculty + Students
+
+Goal
+Drive innovation and problem-solving.
+
+Flow
+
+
+
+Plain Text
+1
+Industry Launches Challenge
+2
+↓
+3
+Teams Register
+4
+↓
+5
+Mentorship Sessions
+6
+↓
+7
+Solution Development
+8
+↓
+9
+Evaluation
+10
+↓
+11
+ 
+Show more lines
+Outputs
+Business Solutions
+Product Prototypes
+Research Ideas
+Start-up Opportunities
+Journey 10: Collaboration Completion & Recognition
+Actors
+Faculty, Industry, Institution
+
+Goal
+Document achievements and outcomes.
+
+Flow
+
+
+
+Plain Text
+1
+Activity Completed
+2
+↓
+3
+Feedback Collection
+4
+↓
+5
+Achievement Verification
+6
+↓
+7
+ 
+Show more lines
+Records Maintained
+Faculty Internship Completion
+FDP Certifications
+Research Projects
+Publications
+Consultancy Assignments
+Innovation Awards
+Institution Administrator Journey
+Goal
+Monitor collaboration effectiveness.
+
+Flow
+
+
+
+Plain Text
+1
+Institution Dashboard
+2
+↓
+3
+Collaboration Analytics
+4
+↓
+5
+Faculty Participation
+6
+↓
+7
+Industry Engagement
+8
+↓
+9
+Performance Reporting
+Show more lines
+Analytics
+Faculty Metrics
+Faculty Internships
+FDP Participation
+Research Collaborations
+Industry Metrics
+Active Industry Partners
+Workshops Conducted
+Projects Sponsored
+Student Metrics
+Industry Projects
+Mentorship Participation
+Innovation Challenges
+Industry Journey
+Goal
+Build long-term academic partnerships.
+
+Flow
+
+
+
+Plain Text
+1
+Industry Login
+2
+↓
+3
+Create Opportunity
+4
+↓
+5
+Engage Faculty
+6
+↓
+7
+Collaborate on Projects
+8
+↓
+9
+Evaluate Outcomes
+Show more lines
+Benefits
+✅ Access to research expertise
+
+✅ Future talent pipeline
+
+✅ Innovation partnerships
+
+✅ Faculty consultation
+
+Academic Collaboration Lifecycle State Model
+
+
+
+Plain Text
+1
+Draft Opportunity
+2
+↓
+3
+Published
+4
+↓
+5
+Applications Open
+6
+↓
+7
+Selection
+8
+↓
+9
+Collaboration Active
+10
+↓
+11
+Review & Feedback
+12
+↓
+13
+Completed
+14
+↓
+15
+Certified / Recorded
+Show more lines
+Key User Stories
+Faculty Stories
+US-AC-01
+As a faculty member, I want to find faculty internships so that I can gain industry exposure.
+
+US-AC-02
+As a faculty member, I want to participate in FDP programs to improve my technical skills.
+
+US-AC-03
+As a faculty member, I want to collaborate on research projects with industry experts.
+
+US-AC-04
+As a faculty member, I want consultancy opportunities to apply my expertise to industry challenges.
+
+Industry Stories
+US-AC-05
+As an industry representative, I want to publish mentorship, workshop, and research opportunities.
+
+US-AC-06
+As an industry representative, I want to collaborate with academicians on innovation projects.
+
+Student Stories
+US-AC-07
+As a student, I want to participate in live industry projects and innovation challenges.
+
+US-AC-08
+As a student, I want access to guest lectures and mentoring from industry experts.
+
+Institution Stories
+US-AC-09
+As an institution administrator, I want to track all industry-academia engagements and outcomes.
+
+System Stories
+US-AC-10
+As the platform, I want to match faculty expertise with industry collaboration opportunities.
+
+US-AC-11
+As the platform, I want to maintain a verified repository of collaboration outcomes and certifications.
+
+Recommended MVP Scope
+Phase 1 (Must Have)
+✅ Faculty Profile Management
+✅ Faculty Internship Portal
+✅ FDP Management
+✅ Guest Lecture & Workshop Management
+✅ Industry Collaboration Dashboard
+
+Phase 2 (Should Have)
+✅ Mentorship Programs
+✅ Live Industry Projects
+✅ Consultancy Opportunities
+✅ Research Collaboration Portal
+
+Phase 3 (Advanced)
+✅ AI-Based Faculty-Industry Matching
+✅ Research Grant Recommendation Engine
+✅ Innovation Challenge Management
+✅ Collaboration Impact Analytics
+
+Value Realization Flow
+
+
+
+Plain Text
+1
+Industry Partnership
+2
+↓
+3
+Faculty Engagement
+4
+↓
+5
+Knowledge Transfer
+6
+↓
+7
+Curriculum Enhancement
+8
+↓
+9
+Student Skill Development
+10
+↓
+11
+Industry-Ready Graduates                                                                                                                                                                          User Journey: Digital Portfolio Epic
+Epic Goal
+Create a lifelong digital portfolio that:
+
+Captures a student's academic and professional journey
+Consolidates verified skills and credentials
+Showcases projects, internships, certifications, and achievements
+Supports internship and placement applications
+Enables institutions and recruiters to evaluate candidate readiness
+Provides a trusted employability profile controlled by the student
+Primary Personas
+Student
+Build and maintain a comprehensive professional profile.
+
+Industry Recruiter
+Evaluate candidate suitability using verified information.
+
+Institution Admin
+Monitor student development and portfolio completeness.
+
+Certification Provider (Integration)
+Verify credentials and learning achievements.
+
+End-to-End Portfolio Journey
+
+
+
+Plain Text
+1
+Student Registration
+2
+↓
+3
+Profile Creation
+4
+↓
+5
+Skill Assessment Completed
+6
+↓
+7
+Skills Added to Portfolio
+8
+↓
+9
+Projects Added
+10
+↓
+11
+Certifications Verified
+12
+↓
+13
+Internship Records Added
+14
+↓
+15
+Achievements Recorded
+16
+↓
+17
+Portfolio Published
+18
+↓
+19
+Portfolio Shared
+20
+↓
+21
+Recruiter Reviews Profile
+22
+↓
+23
+Placement Opportunities Improved
+Show less
+Journey 1: Portfolio Creation
+Actor
+Student
+
+Goal
+Create a professional digital identity.
+
+Flow
+
+
+
+Plain Text
+1
+Student Login
+2
+↓
+3
+Navigate to My Portfolio
+4
+↓
+5
+Create Portfolio
+6
+↓
+7
+Complete Basic Profile
+8
+↓
+9
+Activate
+Show more lines
+Profile Information
+Personal Information
+Name
+Institution
+Degree
+Department
+Graduation Year
+Career Information
+Career Interests
+Preferred Industries
+Preferred Roles
+Professional Summary
+About Me
+Career Aspirations
+Areas of Interest
+Outcome
+A professional portfolio is automatically created. [Academia_I...ution_Plan | PDF]
+
+Journey 2: Skill Profile Integration
+Actor
+Student
+
+Goal
+Display verified skills acquired through assessments.
+
+Flow
+
+
+
+Plain Text
+1
+Skill Assessment Completed
+2
+↓
+3
+Skill Scores Generated
+4
+↓
+5
+Skills Added to Portfolio
+6
+↓
+7
+Verification Applied
+Show more lines
+Skill Categories
+Technical Skills
+Python
+Java
+SQL
+Cloud Computing
+Soft Skills
+Communication
+Teamwork
+Leadership
+Aptitude Skills
+Analytical Thinking
+Problem Solving
+View Example
+Skill	Level
+Python	Advanced
+SQL	Intermediate
+Leadership	Intermediate
+Communication	Advanced
+Benefits
+✅ Recruiters view verified competency levels
+
+✅ Students identify strengths
+
+Journey 3: Project Showcase
+Actor
+Student
+
+Goal
+Demonstrate practical experience.
+
+Flow
+
+
+
+Plain Text
+1
+Add New Project
+2
+↓
+3
+Upload Project Details
+4
+↓
+5
+Add Documents
+6
+↓
+7
+Submit for Review
+8
+↓
+9
+Portfolio
+Show more lines
+Project Details
+Project Name
+Technology Used
+Problem Statement
+Solution Implemented
+Duration
+Team Size
+Attachments
+Project Report
+Source Code Links
+Presentations
+Demonstration Videos
+Example
+Project
+AI-Powered Resume Screening
+
+Technologies
+Python
+Machine Learning
+Azure AI
+Skills Demonstrated
+NLP
+Data Analytics
+AI Development
+Journey 4: Certification Management
+Actor
+Student
+
+Goal
+Maintain verified certification records.
+
+Flow
+
+
+
+Plain Text
+1
+Upload Certificate
+2
+↓
+3
+Verification Process
+4
+↓
+5
+Approval
+6
+↓
+7
+Portfolio
+Show more lines
+Certification Types
+Industry Certifications
+FDP Certifications
+Internship Certificates
+Online Course Certifications
+Example
+Certification	Status
+Azure Fundamentals	Verified
+AWS Practitioner	Verified
+Python Certification	Verified
+Outcome
+Trusted credentials improve employability. [Academia_I...ution_Plan | PDF]
+
+Journey 5: Internship Record Management
+Actor
+System
+
+Goal
+Automatically capture internship achievements.
+
+Flow
+
+
+
+Plain Text
+1
+Internship Completed
+2
+↓
+3
+Evaluation Approved
+4
+↓
+5
+Certificate Issued
+6
+↓
+7
+Portfolio Updated
+Show more lines
+Internship Information
+Organization
+Role
+Duration
+Mentor Feedback
+Skills Learned
+Project Contributions
+Example
+Attribute	Value
+Company	ABC Technologies
+Role	Data Analyst Intern
+Duration	3 Months
+Rating	4.5/5
+Benefit
+Internship history becomes part of the student's employability profile. [Academia_I...ution_Plan | PDF]
+
+Journey 6: Achievement & Awards Management
+Actor
+Student
+
+Goal
+Highlight accomplishments and recognition.
+
+Flow
+
+
+
+Plain Text
+1
+Add Achievement
+2
+↓
+3
+Upload Evidence
+4
+↓
+5
+Verification
+6
+↓
+7
+Portfolio Updated
+Show more lines
+Achievement Types
+Academic
+University Rank
+Research Publications
+Innovation
+Hackathon Winner
+Innovation Challenge
+Professional
+Industry Awards
+Competition Recognition
+Portfolio Section
+
+
+
+Plain Text
+1
+Achievements
+Show more lines
+🏆 Innovation Challenge Winner
+
+🏆 National Hackathon Finalist
+
+🏆 Best Project Award
+
+Journey 7: Research & Publication Repository
+Actor
+Student / Faculty
+
+Goal
+Showcase research contributions.
+
+Flow
+
+
+
+Plain Text
+1
+Add Publication
+2
+↓
+3
+Upload Reference
+4
+↓
+5
+Verify Details
+6
+↓
+7
+Display Portfolio Record
+Show more lines
+Research Content
+Publications
+Research Papers
+Patents
+Conference Presentations
+Benefits
+Supports higher studies and research opportunities.
+
+Journey 8: Portfolio Verification
+Actor
+Institution
+
+Goal
+Ensure portfolio authenticity.
+
+Flow
+
+
+
+Plain Text
+1
+Student Uploads Record
+2
+↓
+3
+Institution Review
+4
+↓
+5
+Verification
+6
+↓
+7
+Verified Badge Added
+Show more lines
+Verification Sources
+Institution
+Industry Partner
+Certification Provider
+Internship Mentor
+Portfolio Indicators
+✅ Verified Skill
+
+✅ Verified Project
+
+✅ Verified Internship
+
+✅ Verified Certification
+
+Journey 9: Portfolio Sharing
+Actor
+Student
+
+Goal
+Share professional profile securely.
+
+Flow
+
+
+
+Plain Text
+1
+Portfolio Published
+2
+↓
+3
+Generate Share Link
+4
+↓
+5
+Select Visibility Rules
+6
+↓
+7
+Share with Recruiters
+Show more lines
+Visibility Levels
+Private
+Only student can view
+
+Recruiter Access
+Shared during placements
+
+Public Portfolio
+Available through portfolio URL
+
+Access Controls
+Students control who can access:
+
+Resume
+Academic Records
+Certifications
+Internship History
+Supporting the permission-controlled portfolio requirement. [Academia_I...ution_Plan | PDF]
+
+Journey 10: Recruiter Review Experience
+Actor
+Industry Recruiter
+
+Goal
+Evaluate candidate readiness quickly.
+
+Flow
+
+
+
+Plain Text
+1
+Open Candidate Portfolio
+2
+↓
+3
+Review Skills
+4
+↓
+5
+Review Projects
+6
+↓
+7
+Review Internships
+8
+↓
+9
+Review Certifications
+10
+↓
+11
+Shortlist Candidate
+Show more lines
+Recruiter View
+Candidate Overview
+Profile Summary
+Skill Score
+Internship Experience
+Certifications
+Career Interests
+Portfolio Strength Indicators
+Profile Completeness
+Verified Credentials
+Relevant Projects
+Industry Experience
+Journey 11: Institution Portfolio Analytics
+Actor
+Institution Admin
+
+Goal
+Track student portfolio readiness.
+
+Flow
+
+
+
+Plain Text
+1
+Institution Dashboard
+2
+↓
+3
+Portfolio Analytics
+4
+↓
+5
+Completeness Tracking
+6
+↓
+7
+Intervention Planning
+Show more lines
+Metrics
+Metric	Purpose
+Portfolio Completion %	Readiness indicator
+Verified Skills Count	Skill maturity
+Certification Coverage	Learning progress
+Internship Participation	Industry engagement
+Placement Readiness Score	Employability indicator
+Portfolio Sections (Recommended MVP)
+Overview
+Profile Summary
+Career Interests
+Skills
+Technical Skills
+Soft Skills
+Assessment Scores
+Certifications
+Verified Credentials
+Projects
+Academic Projects
+Industry Projects
+Internships
+Experience Records
+Achievements
+Awards
+Competitions
+Documents
+Resume
+Certificates
+Academic Records
+Portfolio Insights
+Readiness Score
+Skill Gap Summary
+This aligns with the portal objective of maintaining verified digital portfolios containing skills, certifications, projects, internships, achievements, and documents. [Academia_I...ution_Plan | PDF]
+
+Key User Stories
+Student Stories
+US-DP-01
+As a student, I want all my skills, certifications, and achievements stored in one digital portfolio.
+
+US-DP-02
+As a student, I want verified credentials so recruiters trust my profile.
+
+US-DP-03
+As a student, I want to share my portfolio securely with recruiters.
+
+Recruiter Stories
+US-DP-04
+As a recruiter, I want a single view of candidate achievements and qualifications.
+
+US-DP-05
+As a recruiter, I want verified records so I can make better hiring decisions.
+
+Institution Stories
+US-DP-06
+As an institution administrator, I want to monitor portfolio completeness and employability readiness.
+
+System Stories
+US-DP-07
+As the platform, I want to automatically populate portfolio records from assessments, internships, certifications, and placements.
+
+US-DP-08
+As the platform, I want to maintain a verified and permission-controlled employability profile for each student.
+
+Recommended MVP Scope
+Phase 1 (Must Have)
+✅ Student Portfolio Creation
+✅ Skill Profile Integration
+✅ Certification Repository
+✅ Project Showcase
+✅ Resume Management
+✅ Portfolio Sharing
+
+Phase 2 (Should Have)
+✅ Internship Auto-Population
+✅ Achievement Management
+✅ Verification Workflow
+✅ Recruiter Portfolio View
+
+Phase 3 (Advanced)
+✅ AI Portfolio Scoring
+✅ Employability Readiness Index
+✅ Automated Resume Generation
+✅ Public Portfolio Website
+✅ Digital Skill Badges
+
+Value Stream
+
+
+
+Plain Text
+1
+Assessment
+2
+↓
+3
+Skills
+4
+↓
+5
+Projects
+6
+↓
+7
+Certifications
+8
+↓
+9
+Internships
+10
+↓
+11
+Achievements
+12
+↓
+13
+Digital Portfolio
+14
+↓
+15
+Placement Success                                                                                                                                                                              User Journey: Analytics & Reporting Epic
+Epic Goal
+Enable stakeholders to:
+
+Track student skill development
+Measure internship participation
+Monitor placement outcomes
+Analyze industry demand trends
+Evaluate faculty-industry collaborations
+Make data-driven decisions using dashboards and reports
+Primary Personas
+Student
+Track personal development and employability.
+
+Institution Administrator
+Monitor student readiness and institutional performance.
+
+Placement Officer
+Track internships, placements, and recruiter engagement.
+
+Industry Partner
+Analyze candidate availability and recruitment outcomes.
+
+Academician
+Monitor skill progress and participation in collaboration programs.
+
+Policymaker / Governing Body
+Evaluate regional and institutional workforce readiness.
+
+End-to-End Analytics Journey
+
+
+
+Plain Text
+1
+Platform Activities Occur
+2
+↓
+3
+Data Collected
+4
+↓
+5
+Data Validation
+6
+↓
+7
+Analytics Engine
+8
+↓
+9
+Dashboard Generation
+10
+↓
+11
+Role-Based Insights
+12
+↓
+13
+Recommendations
+14
+↓
+15
+Decision
+Show less
+Journey 1: Student Analytics Dashboard
+Actor
+Student
+
+Goal
+Monitor personal employability readiness.
+
+Flow
+
+
+
+Plain Text
+1
+Student Login
+2
+↓
+3
+My Analytics Dashboard
+4
+↓
+5
+Review Skill Progress
+6
+↓
+7
+Track Certifications
+8
+↓
+9
+Review 
+Show more lines
+Dashboard Metrics
+Skill Metrics
+Skill Assessment Score
+Technical Skill Growth
+Soft Skill Growth
+Internship Metrics
+Applications Submitted
+Internship Success Rate
+Placement Metrics
+Placement Readiness Score
+Job Match Score
+Recruiter Interest
+Student View
+
+
+
+Plain Text
+1
+My Employability Dashboard
+Show more lines
+Metric	Value
+Skill Readiness	82%
+Internship Readiness	78%
+Placement Readiness	75%
+Profile Completion	95%
+Outcome
+Students understand:
+
+✅ Current strengths
+
+✅ Skill gaps
+
+✅ Career readiness
+
+Journey 2: Institution Skill Readiness Analytics
+Actor
+Institution Administrator
+
+Goal
+Measure overall student preparedness.
+
+Flow
+
+
+
+Plain Text
+1
+Admin Login
+2
+↓
+3
+Institution Dashboard
+4
+↓
+5
+View Skill Analytics
+6
+↓
+7
+Analyze Trends
+8
+↓
+9
+Decide Interventions
+Show more lines
+Dashboard Metrics
+Assessment Metrics
+Total Students Assessed
+Average Skill Score
+Skill Gap Distribution
+Department Metrics
+Department-wise Readiness
+Skill Heatmaps
+Learning Participation
+Example Dashboard
+Department	Readiness
+Computer Science	88%
+IT	84%
+Mechanical	70%
+Electrical	73%
+Outcome
+Institution identifies departments requiring intervention.
+
+Journey 3: Skill Gap Analytics
+Actor
+Institution Admin / Faculty
+
+Goal
+Understand gaps between student capabilities and industry requirements.
+
+Flow
+
+
+
+Plain Text
+1
+Student Assessment Data
+2
+↓
+3
+Industry Competency Framework
+4
+↓
+5
+Skill Gap Analysis
+6
+↓
+7
+Gap Dashboard
+Show more lines
+Example
+Top Missing Skills
+Cloud Computing
+Data Analytics
+AI/ML
+Cyber Security
+Dashboard
+Skill	Gap Level
+Cloud Computing	High
+AI/ML	Medium
+SQL	Low
+Outcome
+Institutions can design targeted training programs.
+
+Journey 4: Internship Analytics
+Actor
+Placement Officer
+
+Goal
+Monitor internship participation and success.
+
+Flow
+
+
+
+Plain Text
+1
+Placement Dashboard
+2
+↓
+3
+Internship Analytics
+4
+↓
+5
+Department Analysis
+6
+↓
+7
+Industry Analysis
+Show more lines
+Metrics
+Participation
+Students Applied
+Students Selected
+Internship Completion %
+Industry Engagement
+Active Companies
+Total Internships Posted
+Industry-wise Distribution
+Sample View
+Metric	Value
+Internships Posted	450
+Applications	5,600
+Selection Rate	32%
+Completion Rate	95%
+Outcome
+Monitor effectiveness of internship programs.
+
+Journey 5: Placement Analytics
+Actor
+Placement Officer
+
+Goal
+Track placement outcomes.
+
+Flow
+
+
+
+Plain Text
+1
+Placement Data
+2
+↓
+3
+Analytics Engine
+4
+↓
+5
+Recruitment Dashboard
+6
+↓
+7
+Outcome Reports
+Show more lines
+Placement Metrics
+Recruitment Funnel
+
+
+
+Plain Text
+1
+Eligible Students
+2
+↓
+3
+Applied
+4
+↓
+5
+Shortlisted
+6
+↓
+7
+Interviewed
+8
+↓
+9
+Placed
+Show more lines
+Dashboard
+Stage	Count
+Eligible	1000
+Applied	850
+Shortlisted	400
+Interviewed	300
+Placed	220
+Outcome
+Placement performance becomes visible institution-wide.
+
+Journey 6: Recruiter Analytics
+Actor
+Industry Recruiter
+
+Goal
+Assess recruitment effectiveness.
+
+Flow
+
+
+
+Plain Text
+1
+Recruiter Dashboard
+2
+↓
+3
+Hiring Analytics
+4
+↓
+5
+Candidate Pipeline
+6
+↓
+7
+Offer Analytics
+8
+`
+Show more lines
+Metrics
+Applications Received
+Candidate Match Scores
+Offer Acceptance Rate
+Internship-to-Hire Conversion
+Example
+Metric	Value
+Applications	1200
+Interviews	250
+Hires	50
+Conversion Rate	4%
+Benefits
+✅ Improve recruitment strategy
+
+✅ Optimize hiring process
+
+Journey 7: Faculty & Academic Collaboration Analytics
+Actor
+Institution Admin
+
+Goal
+Measure industry-academia partnership effectiveness.
+
+Flow
+
+
+
+Plain Text
+1
+Collaboration Data
+2
+↓
+3
+Faculty Analytics
+4
+↓
+5
+Industry Participation
+6
+↓
+7
+Impact Dashboard
+Show more lines
+Metrics
+Faculty Engagement
+Faculty Internships
+FDP Participation
+Industry Mentorship Sessions
+Collaboration Metrics
+Research Projects
+Consultancy Engagements
+Workshops Conducted
+Outcome
+Measure collaboration success and impact.
+
+Journey 8: Industry Demand Analytics
+Actor
+Institution / Policymaker
+
+Goal
+Understand market demand trends.
+
+Flow
+
+
+
+Plain Text
+1
+Job Postings
+2
+↓
+3
+Skill Requirement Analysis
+4
+↓
+5
+Demand Trends
+6
+↓
+7
+Industry Reports
+Show more lines
+Analytics
+Most Demanded Skills
+AI
+Data Science
+Cloud
+Cyber Security
+Fast-Growing Roles
+Data Analyst
+Cloud Engineer
+AI Engineer
+Outcome
+Institutions align curriculum with market demand.
+
+Journey 9: Employability Analytics
+Actor
+Student & Institution
+
+Goal
+Predict placement success.
+
+Flow
+
+
+
+Plain Text
+1
+Skills
+2
++
+3
+Certifications
+4
++
+5
+Internships
+6
++
+7
+Projects
+8
+↓
+9
+Readiness Engine
+10
+↓
+11
+Employability Score
+Show more lines
+Example
+Factor	Contribution
+Skills	35%
+Internship	25%
+Certifications	20%
+Projects	20%
+Dashboard View
+
+
+
+Plain Text
+1
+Employability Score
+Show more lines
+87%
+
+Recommended Improvements:
+
+Complete Cloud Certification
+Add Industry Project Experience
+Journey 10: Executive & Policy Dashboard
+Actor
+Governing Body / Institution Leadership
+
+Goal
+Support strategic planning and policy decisions.
+
+Flow
+
+
+
+Plain Text
+1
+Institution Data
+2
+↓
+3
+Regional Analytics
+4
+↓
+5
+Executive Dashboard
+6
+↓
+7
+Decision Making
+Show more lines
+Key Metrics
+Education Metrics
+Student Readiness
+Placement Rate
+Internship Participation
+Industry Metrics
+Active Recruiters
+Hiring Demand
+Skill Trends
+Collaboration Metrics
+Research Projects
+FDP Programs
+Faculty Industry Engagement
+Analytics Lifecycle
+
+
+
+Plain Text
+1
+Data Collection
+2
+↓
+3
+Validation
+4
+↓
+5
+Aggregation
+6
+↓
+7
+Analytics Processing
+8
+↓
+9
+Dashboard Generation
+10
+↓
+11
+Actionable Insights
+12
+↓
+13
+Decision Making
+Show more lines
+Key User Stories
+Student Stories
+US-AN-01
+As a student, I want to monitor my skill development and employability readiness.
+
+US-AN-02
+As a student, I want recommendations based on my analytics data.
+
+Institution Stories
+US-AN-03
+As an institution administrator, I want visibility into student readiness and placement performance.
+
+US-AN-04
+As a placement officer, I want internship and recruitment analytics.
+
+US-AN-05
+As a faculty coordinator, I want collaboration impact analytics.
+
+Industry Stories
+US-AN-06
+As a recruiter, I want hiring analytics and candidate quality insights.
+
+Executive Stories
+US-AN-07
+As institutional leadership, I want strategic dashboards showing skill development, placements, and industry engagement.
+
+System Stories
+US-AN-08
+As the platform, I want to aggregate data from assessments, internships, placements, portfolios, and collaborations into a unified analytics model.
+
+US-AN-09
+As the platform, I want to generate predictive readiness and demand-trend insights.
+
+Recommended MVP Scope
+Phase 1 (Must Have)
+✅ Student Dashboard
+✅ Skill Readiness Analytics
+✅ Internship Analytics
+✅ Placement Analytics
+✅ Institution Dashboard
+✅ Standard Reports
+
+Phase 2 (Should Have)
+✅ Industry Demand Dashboard
+✅ Faculty Collaboration Analytics
+✅ Recruiter Analytics
+✅ Role-Based KPI Dashboards
+
+Phase 3 (Advanced)
+✅ Predictive Placement Analytics
+✅ AI-Powered Skill Demand Forecasting
+✅ Employability Risk Identification
+✅ Regional Workforce Insights
+✅ Executive Decision Intelligence
+
+Analytics Value Flow
+
+
+
+Plain Text
+1
+Skill Assessment
+2
+↓
+3
+Skill Mapping
+4
+↓
+5
+Learning Programs
+6
+↓
+7
+Internships
+8
+↓
+9
+Placements
+10
+↓
+11
+Digital Portfolio
+12
+↓
+13
+Analytics Engine
+14
+↓
+15
+Insights & DecisionsUser Journey: Analytics & Reporting Epic
+Epic Goal
+Enable stakeholders to:
+
+Track student skill development
+Measure internship participation
+Monitor placement outcomes
+Analyze industry demand trends
+Evaluate faculty-industry collaborations
+Make data-driven decisions using dashboards and reports
+Primary Personas
+Student
+Track personal development and employability.
+
+Institution Administrator
+Monitor student readiness and institutional performance.
+
+Placement Officer
+Track internships, placements, and recruiter engagement.
+
+Industry Partner
+Analyze candidate availability and recruitment outcomes.
+
+Academician
+Monitor skill progress and participation in collaboration programs.
+
+Policymaker / Governing Body
+Evaluate regional and institutional workforce readiness.
+
+End-to-End Analytics Journey
+
+
+
+Plain Text
+1
+Platform Activities Occur
+2
+↓
+3
+Data Collected
+4
+↓
+5
+Data Validation
+6
+↓
+7
+Analytics Engine
+8
+↓
+9
+Dashboard Generation
+10
+↓
+11
+Role-Based Insights
+12
+↓
+13
+Recommendations
+14
+↓
+15
+Decision
+Show less
+Journey 1: Student Analytics Dashboard
+Actor
+Student
+
+Goal
+Monitor personal employability readiness.
+
+Flow
+
+
+
+Plain Text
+1
+Student Login
+2
+↓
+3
+My Analytics Dashboard
+4
+↓
+5
+Review Skill Progress
+6
+↓
+7
+Track Certifications
+8
+↓
+9
+Review 
+Show more lines
+Dashboard Metrics
+Skill Metrics
+Skill Assessment Score
+Technical Skill Growth
+Soft Skill Growth
+Internship Metrics
+Applications Submitted
+Internship Success Rate
+Placement Metrics
+Placement Readiness Score
+Job Match Score
+Recruiter Interest
+Student View
+
+
+
+Plain Text
+1
+My Employability Dashboard
+Show more lines
+Metric	Value
+Skill Readiness	82%
+Internship Readiness	78%
+Placement Readiness	75%
+Profile Completion	95%
+Outcome
+Students understand:
+
+✅ Current strengths
+
+✅ Skill gaps
+
+✅ Career readiness
+
+Journey 2: Institution Skill Readiness Analytics
+Actor
+Institution Administrator
+
+Goal
+Measure overall student preparedness.
+
+Flow
+
+
+
+Plain Text
+1
+Admin Login
+2
+↓
+3
+Institution Dashboard
+4
+↓
+5
+View Skill Analytics
+6
+↓
+7
+Analyze Trends
+8
+↓
+9
+Decide Interventions
+Show more lines
+Dashboard Metrics
+Assessment Metrics
+Total Students Assessed
+Average Skill Score
+Skill Gap Distribution
+Department Metrics
+Department-wise Readiness
+Skill Heatmaps
+Learning Participation
+Example Dashboard
+Department	Readiness
+Computer Science	88%
+IT	84%
+Mechanical	70%
+Electrical	73%
+Outcome
+Institution identifies departments requiring intervention.
+
+Journey 3: Skill Gap Analytics
+Actor
+Institution Admin / Faculty
+
+Goal
+Understand gaps between student capabilities and industry requirements.
+
+Flow
+
+
+
+Plain Text
+1
+Student Assessment Data
+2
+↓
+3
+Industry Competency Framework
+4
+↓
+5
+Skill Gap Analysis
+6
+↓
+7
+Gap Dashboard
+Show more lines
+Example
+Top Missing Skills
+Cloud Computing
+Data Analytics
+AI/ML
+Cyber Security
+Dashboard
+Skill	Gap Level
+Cloud Computing	High
+AI/ML	Medium
+SQL	Low
+Outcome
+Institutions can design targeted training programs.
+
+Journey 4: Internship Analytics
+Actor
+Placement Officer
+
+Goal
+Monitor internship participation and success.
+
+Flow
+
+
+
+Plain Text
+1
+Placement Dashboard
+2
+↓
+3
+Internship Analytics
+4
+↓
+5
+Department Analysis
+6
+↓
+7
+Industry Analysis
+Show more lines
+Metrics
+Participation
+Students Applied
+Students Selected
+Internship Completion %
+Industry Engagement
+Active Companies
+Total Internships Posted
+Industry-wise Distribution
+Sample View
+Metric	Value
+Internships Posted	450
+Applications	5,600
+Selection Rate	32%
+Completion Rate	95%
+Outcome
+Monitor effectiveness of internship programs.
+
+Journey 5: Placement Analytics
+Actor
+Placement Officer
+
+Goal
+Track placement outcomes.
+
+Flow
+
+
+
+Plain Text
+1
+Placement Data
+2
+↓
+3
+Analytics Engine
+4
+↓
+5
+Recruitment Dashboard
+6
+↓
+7
+Outcome Reports
+Show more lines
+Placement Metrics
+Recruitment Funnel
+
+
+
+Plain Text
+1
+Eligible Students
+2
+↓
+3
+Applied
+4
+↓
+5
+Shortlisted
+6
+↓
+7
+Interviewed
+8
+↓
+9
+Placed
+Show more lines
+Dashboard
+Stage	Count
+Eligible	1000
+Applied	850
+Shortlisted	400
+Interviewed	300
+Placed	220
+Outcome
+Placement performance becomes visible institution-wide.
+
+Journey 6: Recruiter Analytics
+Actor
+Industry Recruiter
+
+Goal
+Assess recruitment effectiveness.
+
+Flow
+
+
+
+Plain Text
+1
+Recruiter Dashboard
+2
+↓
+3
+Hiring Analytics
+4
+↓
+5
+Candidate Pipeline
+6
+↓
+7
+Offer Analytics
+8
+`
+Show more lines
+Metrics
+Applications Received
+Candidate Match Scores
+Offer Acceptance Rate
+Internship-to-Hire Conversion
+Example
+Metric	Value
+Applications	1200
+Interviews	250
+Hires	50
+Conversion Rate	4%
+Benefits
+✅ Improve recruitment strategy
+
+✅ Optimize hiring process
+
+Journey 7: Faculty & Academic Collaboration Analytics
+Actor
+Institution Admin
+
+Goal
+Measure industry-academia partnership effectiveness.
+
+Flow
+
+
+
+Plain Text
+1
+Collaboration Data
+2
+↓
+3
+Faculty Analytics
+4
+↓
+5
+Industry Participation
+6
+↓
+7
+Impact Dashboard
+Show more lines
+Metrics
+Faculty Engagement
+Faculty Internships
+FDP Participation
+Industry Mentorship Sessions
+Collaboration Metrics
+Research Projects
+Consultancy Engagements
+Workshops Conducted
+Outcome
+Measure collaboration success and impact.
+
+Journey 8: Industry Demand Analytics
+Actor
+Institution / Policymaker
+
+Goal
+Understand market demand trends.
+
+Flow
+
+
+
+Plain Text
+1
+Job Postings
+2
+↓
+3
+Skill Requirement Analysis
+4
+↓
+5
+Demand Trends
+6
+↓
+7
+Industry Reports
+Show more lines
+Analytics
+Most Demanded Skills
+AI
+Data Science
+Cloud
+Cyber Security
+Fast-Growing Roles
+Data Analyst
+Cloud Engineer
+AI Engineer
+Outcome
+Institutions align curriculum with market demand.
+
+Journey 9: Employability Analytics
+Actor
+Student & Institution
+
+Goal
+Predict placement success.
+
+Flow
+
+
+
+Plain Text
+1
+Skills
+2
++
+3
+Certifications
+4
++
+5
+Internships
+6
++
+7
+Projects
+8
+↓
+9
+Readiness Engine
+10
+↓
+11
+Employability Score
+Show more lines
+Example
+Factor	Contribution
+Skills	35%
+Internship	25%
+Certifications	20%
+Projects	20%
+Dashboard View
+
+
+
+Plain Text
+1
+Employability Score
+Show more lines
+87%
+
+Recommended Improvements:
+
+Complete Cloud Certification
+Add Industry Project Experience
+Journey 10: Executive & Policy Dashboard
+Actor
+Governing Body / Institution Leadership
+
+Goal
+Support strategic planning and policy decisions.
+
+Flow
+
+
+
+Plain Text
+1
+Institution Data
+2
+↓
+3
+Regional Analytics
+4
+↓
+5
+Executive Dashboard
+6
+↓
+7
+Decision Making
+Show more lines
+Key Metrics
+Education Metrics
+Student Readiness
+Placement Rate
+Internship Participation
+Industry Metrics
+Active Recruiters
+Hiring Demand
+Skill Trends
+Collaboration Metrics
+Research Projects
+FDP Programs
+Faculty Industry Engagement
+Analytics Lifecycle
+
+
+
+Plain Text
+1
+Data Collection
+2
+↓
+3
+Validation
+4
+↓
+5
+Aggregation
+6
+↓
+7
+Analytics Processing
+8
+↓
+9
+Dashboard Generation
+10
+↓
+11
+Actionable Insights
+12
+↓
+13
+Decision Making
+Show more lines
+Key User Stories
+Student Stories
+US-AN-01
+As a student, I want to monitor my skill development and employability readiness.
+
+US-AN-02
+As a student, I want recommendations based on my analytics data.
+
+Institution Stories
+US-AN-03
+As an institution administrator, I want visibility into student readiness and placement performance.
+
+US-AN-04
+As a placement officer, I want internship and recruitment analytics.
+
+US-AN-05
+As a faculty coordinator, I want collaboration impact analytics.
+
+Industry Stories
+US-AN-06
+As a recruiter, I want hiring analytics and candidate quality insights.
+
+Executive Stories
+US-AN-07
+As institutional leadership, I want strategic dashboards showing skill development, placements, and industry engagement.
+
+System Stories
+US-AN-08
+As the platform, I want to aggregate data from assessments, internships, placements, portfolios, and collaborations into a unified analytics model.
+
+US-AN-09
+As the platform, I want to generate predictive readiness and demand-trend insights.
+
+Recommended MVP Scope
+Phase 1 (Must Have)
+✅ Student Dashboard
+✅ Skill Readiness Analytics
+✅ Internship Analytics
+✅ Placement Analytics
+✅ Institution Dashboard
+✅ Standard Reports
+
+Phase 2 (Should Have)
+✅ Industry Demand Dashboard
+✅ Faculty Collaboration Analytics
+✅ Recruiter Analytics
+✅ Role-Based KPI Dashboards
+
+Phase 3 (Advanced)
+✅ Predictive Placement Analytics
+✅ AI-Powered Skill Demand Forecasting
+✅ Employability Risk Identification
+✅ Regional Workforce Insights
+✅ Executive Decision Intelligence
+
+Analytics Value Flow
+
+
+
+Plain Text
+1
+Skill Assessment
+2
+↓
+3
+Skill Mapping
+4
+↓
+5
+Learning Programs
+6
+↓
+7
+Internships
+8
+↓
+9
+Placements
+10
+↓
+11
+Digital Portfolio
+12
+↓
+13
+Analytics Engine
+14
+↓
+15
+Insights & DecisionsUser Journey: Analytics & Reporting Epic
+Epic Goal
+Enable stakeholders to:
+
+Track student skill development
+Measure internship participation
+Monitor placement outcomes
+Analyze industry demand trends
+Evaluate faculty-industry collaborations
+Make data-driven decisions using dashboards and reports
+Primary Personas
+Student
+Track personal development and employability.
+
+Institution Administrator
+Monitor student readiness and institutional performance.
+
+Placement Officer
+Track internships, placements, and recruiter engagement.
+
+Industry Partner
+Analyze candidate availability and recruitment outcomes.
+
+Academician
+Monitor skill progress and participation in collaboration programs.
+
+Policymaker / Governing Body
+Evaluate regional and institutional workforce readiness.
+
+End-to-End Analytics Journey
+
+
+
+Plain Text
+1
+Platform Activities Occur
+2
+↓
+3
+Data Collected
+4
+↓
+5
+Data Validation
+6
+↓
+7
+Analytics Engine
+8
+↓
+9
+Dashboard Generation
+10
+↓
+11
+Role-Based Insights
+12
+↓
+13
+Recommendations
+14
+↓
+15
+Decision
+Show less
+Journey 1: Student Analytics Dashboard
+Actor
+Student
+
+Goal
+Monitor personal employability readiness.
+
+Flow
+
+
+
+Plain Text
+1
+Student Login
+2
+↓
+3
+My Analytics Dashboard
+4
+↓
+5
+Review Skill Progress
+6
+↓
+7
+Track Certifications
+8
+↓
+9
+Review 
+Show more lines
+Dashboard Metrics
+Skill Metrics
+Skill Assessment Score
+Technical Skill Growth
+Soft Skill Growth
+Internship Metrics
+Applications Submitted
+Internship Success Rate
+Placement Metrics
+Placement Readiness Score
+Job Match Score
+Recruiter Interest
+Student View
+
+
+
+Plain Text
+1
+My Employability Dashboard
+Show more lines
+Metric	Value
+Skill Readiness	82%
+Internship Readiness	78%
+Placement Readiness	75%
+Profile Completion	95%
+Outcome
+Students understand:
+
+✅ Current strengths
+
+✅ Skill gaps
+
+✅ Career readiness
+
+Journey 2: Institution Skill Readiness Analytics
+Actor
+Institution Administrator
+
+Goal
+Measure overall student preparedness.
+
+Flow
+
+
+
+Plain Text
+1
+Admin Login
+2
+↓
+3
+Institution Dashboard
+4
+↓
+5
+View Skill Analytics
+6
+↓
+7
+Analyze Trends
+8
+↓
+9
+Decide Interventions
+Show more lines
+Dashboard Metrics
+Assessment Metrics
+Total Students Assessed
+Average Skill Score
+Skill Gap Distribution
+Department Metrics
+Department-wise Readiness
+Skill Heatmaps
+Learning Participation
+Example Dashboard
+Department	Readiness
+Computer Science	88%
+IT	84%
+Mechanical	70%
+Electrical	73%
+Outcome
+Institution identifies departments requiring intervention.
+
+Journey 3: Skill Gap Analytics
+Actor
+Institution Admin / Faculty
+
+Goal
+Understand gaps between student capabilities and industry requirements.
+
+Flow
+
+
+
+Plain Text
+1
+Student Assessment Data
+2
+↓
+3
+Industry Competency Framework
+4
+↓
+5
+Skill Gap Analysis
+6
+↓
+7
+Gap Dashboard
+Show more lines
+Example
+Top Missing Skills
+Cloud Computing
+Data Analytics
+AI/ML
+Cyber Security
+Dashboard
+Skill	Gap Level
+Cloud Computing	High
+AI/ML	Medium
+SQL	Low
+Outcome
+Institutions can design targeted training programs.
+
+Journey 4: Internship Analytics
+Actor
+Placement Officer
+
+Goal
+Monitor internship participation and success.
+
+Flow
+
+
+
+Plain Text
+1
+Placement Dashboard
+2
+↓
+3
+Internship Analytics
+4
+↓
+5
+Department Analysis
+6
+↓
+7
+Industry Analysis
+Show more lines
+Metrics
+Participation
+Students Applied
+Students Selected
+Internship Completion %
+Industry Engagement
+Active Companies
+Total Internships Posted
+Industry-wise Distribution
+Sample View
+Metric	Value
+Internships Posted	450
+Applications	5,600
+Selection Rate	32%
+Completion Rate	95%
+Outcome
+Monitor effectiveness of internship programs.
+
+Journey 5: Placement Analytics
+Actor
+Placement Officer
+
+Goal
+Track placement outcomes.
+
+Flow
+
+
+
+Plain Text
+1
+Placement Data
+2
+↓
+3
+Analytics Engine
+4
+↓
+5
+Recruitment Dashboard
+6
+↓
+7
+Outcome Reports
+Show more lines
+Placement Metrics
+Recruitment Funnel
+
+
+
+Plain Text
+1
+Eligible Students
+2
+↓
+3
+Applied
+4
+↓
+5
+Shortlisted
+6
+↓
+7
+Interviewed
+8
+↓
+9
+Placed
+Show more lines
+Dashboard
+Stage	Count
+Eligible	1000
+Applied	850
+Shortlisted	400
+Interviewed	300
+Placed	220
+Outcome
+Placement performance becomes visible institution-wide.
+
+Journey 6: Recruiter Analytics
+Actor
+Industry Recruiter
+
+Goal
+Assess recruitment effectiveness.
+
+Flow
+
+
+
+Plain Text
+1
+Recruiter Dashboard
+2
+↓
+3
+Hiring Analytics
+4
+↓
+5
+Candidate Pipeline
+6
+↓
+7
+Offer Analytics
+8
+`
+Show more lines
+Metrics
+Applications Received
+Candidate Match Scores
+Offer Acceptance Rate
+Internship-to-Hire Conversion
+Example
+Metric	Value
+Applications	1200
+Interviews	250
+Hires	50
+Conversion Rate	4%
+Benefits
+✅ Improve recruitment strategy
+
+✅ Optimize hiring process
+
+Journey 7: Faculty & Academic Collaboration Analytics
+Actor
+Institution Admin
+
+Goal
+Measure industry-academia partnership effectiveness.
+
+Flow
+
+
+
+Plain Text
+1
+Collaboration Data
+2
+↓
+3
+Faculty Analytics
+4
+↓
+5
+Industry Participation
+6
+↓
+7
+Impact Dashboard
+Show more lines
+Metrics
+Faculty Engagement
+Faculty Internships
+FDP Participation
+Industry Mentorship Sessions
+Collaboration Metrics
+Research Projects
+Consultancy Engagements
+Workshops Conducted
+Outcome
+Measure collaboration success and impact.
+
+Journey 8: Industry Demand Analytics
+Actor
+Institution / Policymaker
+
+Goal
+Understand market demand trends.
+
+Flow
+
+
+
+Plain Text
+1
+Job Postings
+2
+↓
+3
+Skill Requirement Analysis
+4
+↓
+5
+Demand Trends
+6
+↓
+7
+Industry Reports
+Show more lines
+Analytics
+Most Demanded Skills
+AI
+Data Science
+Cloud
+Cyber Security
+Fast-Growing Roles
+Data Analyst
+Cloud Engineer
+AI Engineer
+Outcome
+Institutions align curriculum with market demand.
+
+Journey 9: Employability Analytics
+Actor
+Student & Institution
+
+Goal
+Predict placement success.
+
+Flow
+
+
+
+Plain Text
+1
+Skills
+2
++
+3
+Certifications
+4
++
+5
+Internships
+6
++
+7
+Projects
+8
+↓
+9
+Readiness Engine
+10
+↓
+11
+Employability Score
+Show more lines
+Example
+Factor	Contribution
+Skills	35%
+Internship	25%
+Certifications	20%
+Projects	20%
+Dashboard View
+
+
+
+Plain Text
+1
+Employability Score
+Show more lines
+87%
+
+Recommended Improvements:
+
+Complete Cloud Certification
+Add Industry Project Experience
+Journey 10: Executive & Policy Dashboard
+Actor
+Governing Body / Institution Leadership
+
+Goal
+Support strategic planning and policy decisions.
+
+Flow
+
+
+
+Plain Text
+1
+Institution Data
+2
+↓
+3
+Regional Analytics
+4
+↓
+5
+Executive Dashboard
+6
+↓
+7
+Decision Making
+Show more lines
+Key Metrics
+Education Metrics
+Student Readiness
+Placement Rate
+Internship Participation
+Industry Metrics
+Active Recruiters
+Hiring Demand
+Skill Trends
+Collaboration Metrics
+Research Projects
+FDP Programs
+Faculty Industry Engagement
+Analytics Lifecycle
+
+
+
+Plain Text
+1
+Data Collection
+2
+↓
+3
+Validation
+4
+↓
+5
+Aggregation
+6
+↓
+7
+Analytics Processing
+8
+↓
+9
+Dashboard Generation
+10
+↓
+11
+Actionable Insights
+12
+↓
+13
+Decision Making
+Show more lines
+Key User Stories
+Student Stories
+US-AN-01
+As a student, I want to monitor my skill development and employability readiness.
+
+US-AN-02
+As a student, I want recommendations based on my analytics data.
+
+Institution Stories
+US-AN-03
+As an institution administrator, I want visibility into student readiness and placement performance.
+
+US-AN-04
+As a placement officer, I want internship and recruitment analytics.
+
+US-AN-05
+As a faculty coordinator, I want collaboration impact analytics.
+
+Industry Stories
+US-AN-06
+As a recruiter, I want hiring analytics and candidate quality insights.
+
+Executive Stories
+US-AN-07
+As institutional leadership, I want strategic dashboards showing skill development, placements, and industry engagement.
+
+System Stories
+US-AN-08
+As the platform, I want to aggregate data from assessments, internships, placements, portfolios, and collaborations into a unified analytics model.
+
+US-AN-09
+As the platform, I want to generate predictive readiness and demand-trend insights.
+
+Recommended MVP Scope
+Phase 1 (Must Have)
+✅ Student Dashboard
+✅ Skill Readiness Analytics
+✅ Internship Analytics
+✅ Placement Analytics
+✅ Institution Dashboard
+✅ Standard Reports
+
+Phase 2 (Should Have)
+✅ Industry Demand Dashboard
+✅ Faculty Collaboration Analytics
+✅ Recruiter Analytics
+✅ Role-Based KPI Dashboards
+
+Phase 3 (Advanced)
+✅ Predictive Placement Analytics
+✅ AI-Powered Skill Demand Forecasting
+✅ Employability Risk Identification
+✅ Regional Workforce Insights
+✅ Executive Decision Intelligence
+
+Analytics Value Flow
+
+
+
+Plain Text
+1
+Skill Assessment
+2
+↓
+3
+Skill Mapping
+4
+↓
+5
+Learning Programs
+6
+↓
+7
+Internships
+8
+↓
+9
+Placements
+10
+↓
+11
+Digital Portfolio
+12
+↓
+13
+Analytics Engine
+14
+↓
+15
+Insights & DecisionsUser Journey: Analytics & Reporting Epic
+Epic Goal
+Enable stakeholders to:
+
+Track student skill development
+Measure internship participation
+Monitor placement outcomes
+Analyze industry demand trends
+Evaluate faculty-industry collaborations
+Make data-driven decisions using dashboards and reports
+Primary Personas
+Student
+Track personal development and employability.
+
+Institution Administrator
+Monitor student readiness and institutional performance.
+
+Placement Officer
+Track internships, placements, and recruiter engagement.
+
+Industry Partner
+Analyze candidate availability and recruitment outcomes.
+
+Academician
+Monitor skill progress and participation in collaboration programs.
+
+Policymaker / Governing Body
+Evaluate regional and institutional workforce readiness.
+
+End-to-End Analytics Journey
+
+
+
+Plain Text
+1
+Platform Activities Occur
+2
+↓
+3
+Data Collected
+4
+↓
+5
+Data Validation
+6
+↓
+7
+Analytics Engine
+8
+↓
+9
+Dashboard Generation
+10
+↓
+11
+Role-Based Insights
+12
+↓
+13
+Recommendations
+14
+↓
+15
+Decision
+Show less
+Journey 1: Student Analytics Dashboard
+Actor
+Student
+
+Goal
+Monitor personal employability readiness.
+
+Flow
+
+
+
+Plain Text
+1
+Student Login
+2
+↓
+3
+My Analytics Dashboard
+4
+↓
+5
+Review Skill Progress
+6
+↓
+7
+Track Certifications
+8
+↓
+9
+Review 
+Show more lines
+Dashboard Metrics
+Skill Metrics
+Skill Assessment Score
+Technical Skill Growth
+Soft Skill Growth
+Internship Metrics
+Applications Submitted
+Internship Success Rate
+Placement Metrics
+Placement Readiness Score
+Job Match Score
+Recruiter Interest
+Student View
+
+
+
+Plain Text
+1
+My Employability Dashboard
+Show more lines
+Metric	Value
+Skill Readiness	82%
+Internship Readiness	78%
+Placement Readiness	75%
+Profile Completion	95%
+Outcome
+Students understand:
+
+✅ Current strengths
+
+✅ Skill gaps
+
+✅ Career readiness
+
+Journey 2: Institution Skill Readiness Analytics
+Actor
+Institution Administrator
+
+Goal
+Measure overall student preparedness.
+
+Flow
+
+
+
+Plain Text
+1
+Admin Login
+2
+↓
+3
+Institution Dashboard
+4
+↓
+5
+View Skill Analytics
+6
+↓
+7
+Analyze Trends
+8
+↓
+9
+Decide Interventions
+Show more lines
+Dashboard Metrics
+Assessment Metrics
+Total Students Assessed
+Average Skill Score
+Skill Gap Distribution
+Department Metrics
+Department-wise Readiness
+Skill Heatmaps
+Learning Participation
+Example Dashboard
+Department	Readiness
+Computer Science	88%
+IT	84%
+Mechanical	70%
+Electrical	73%
+Outcome
+Institution identifies departments requiring intervention.
+
+Journey 3: Skill Gap Analytics
+Actor
+Institution Admin / Faculty
+
+Goal
+Understand gaps between student capabilities and industry requirements.
+
+Flow
+
+
+
+Plain Text
+1
+Student Assessment Data
+2
+↓
+3
+Industry Competency Framework
+4
+↓
+5
+Skill Gap Analysis
+6
+↓
+7
+Gap Dashboard
+Show more lines
+Example
+Top Missing Skills
+Cloud Computing
+Data Analytics
+AI/ML
+Cyber Security
+Dashboard
+Skill	Gap Level
+Cloud Computing	High
+AI/ML	Medium
+SQL	Low
+Outcome
+Institutions can design targeted training programs.
+
+Journey 4: Internship Analytics
+Actor
+Placement Officer
+
+Goal
+Monitor internship participation and success.
+
+Flow
+
+
+
+Plain Text
+1
+Placement Dashboard
+2
+↓
+3
+Internship Analytics
+4
+↓
+5
+Department Analysis
+6
+↓
+7
+Industry Analysis
+Show more lines
+Metrics
+Participation
+Students Applied
+Students Selected
+Internship Completion %
+Industry Engagement
+Active Companies
+Total Internships Posted
+Industry-wise Distribution
+Sample View
+Metric	Value
+Internships Posted	450
+Applications	5,600
+Selection Rate	32%
+Completion Rate	95%
+Outcome
+Monitor effectiveness of internship programs.
+
+Journey 5: Placement Analytics
+Actor
+Placement Officer
+
+Goal
+Track placement outcomes.
+
+Flow
+
+
+
+Plain Text
+1
+Placement Data
+2
+↓
+3
+Analytics Engine
+4
+↓
+5
+Recruitment Dashboard
+6
+↓
+7
+Outcome Reports
+Show more lines
+Placement Metrics
+Recruitment Funnel
+
+
+
+Plain Text
+1
+Eligible Students
+2
+↓
+3
+Applied
+4
+↓
+5
+Shortlisted
+6
+↓
+7
+Interviewed
+8
+↓
+9
+Placed
+Show more lines
+Dashboard
+Stage	Count
+Eligible	1000
+Applied	850
+Shortlisted	400
+Interviewed	300
+Placed	220
+Outcome
+Placement performance becomes visible institution-wide.
+
+Journey 6: Recruiter Analytics
+Actor
+Industry Recruiter
+
+Goal
+Assess recruitment effectiveness.
+
+Flow
+
+
+
+Plain Text
+1
+Recruiter Dashboard
+2
+↓
+3
+Hiring Analytics
+4
+↓
+5
+Candidate Pipeline
+6
+↓
+7
+Offer Analytics
+8
+`
+Show more lines
+Metrics
+Applications Received
+Candidate Match Scores
+Offer Acceptance Rate
+Internship-to-Hire Conversion
+Example
+Metric	Value
+Applications	1200
+Interviews	250
+Hires	50
+Conversion Rate	4%
+Benefits
+✅ Improve recruitment strategy
+
+✅ Optimize hiring process
+
+Journey 7: Faculty & Academic Collaboration Analytics
+Actor
+Institution Admin
+
+Goal
+Measure industry-academia partnership effectiveness.
+
+Flow
+
+
+
+Plain Text
+1
+Collaboration Data
+2
+↓
+3
+Faculty Analytics
+4
+↓
+5
+Industry Participation
+6
+↓
+7
+Impact Dashboard
+Show more lines
+Metrics
+Faculty Engagement
+Faculty Internships
+FDP Participation
+Industry Mentorship Sessions
+Collaboration Metrics
+Research Projects
+Consultancy Engagements
+Workshops Conducted
+Outcome
+Measure collaboration success and impact.
+
+Journey 8: Industry Demand Analytics
+Actor
+Institution / Policymaker
+
+Goal
+Understand market demand trends.
+
+Flow
+
+
+
+Plain Text
+1
+Job Postings
+2
+↓
+3
+Skill Requirement Analysis
+4
+↓
+5
+Demand Trends
+6
+↓
+7
+Industry Reports
+Show more lines
+Analytics
+Most Demanded Skills
+AI
+Data Science
+Cloud
+Cyber Security
+Fast-Growing Roles
+Data Analyst
+Cloud Engineer
+AI Engineer
+Outcome
+Institutions align curriculum with market demand.
+
+Journey 9: Employability Analytics
+Actor
+Student & Institution
+
+Goal
+Predict placement success.
+
+Flow
+
+
+
+Plain Text
+1
+Skills
+2
++
+3
+Certifications
+4
++
+5
+Internships
+6
++
+7
+Projects
+8
+↓
+9
+Readiness Engine
+10
+↓
+11
+Employability Score
+Show more lines
+Example
+Factor	Contribution
+Skills	35%
+Internship	25%
+Certifications	20%
+Projects	20%
+Dashboard View
+
+
+
+Plain Text
+1
+Employability Score
+Show more lines
+87%
+
+Recommended Improvements:
+
+Complete Cloud Certification
+Add Industry Project Experience
+Journey 10: Executive & Policy Dashboard
+Actor
+Governing Body / Institution Leadership
+
+Goal
+Support strategic planning and policy decisions.
+
+Flow
+
+
+
+Plain Text
+1
+Institution Data
+2
+↓
+3
+Regional Analytics
+4
+↓
+5
+Executive Dashboard
+6
+↓
+7
+Decision Making
+Show more lines
+Key Metrics
+Education Metrics
+Student Readiness
+Placement Rate
+Internship Participation
+Industry Metrics
+Active Recruiters
+Hiring Demand
+Skill Trends
+Collaboration Metrics
+Research Projects
+FDP Programs
+Faculty Industry Engagement
+Analytics Lifecycle
+
+
+
+Plain Text
+1
+Data Collection
+2
+↓
+3
+Validation
+4
+↓
+5
+Aggregation
+6
+↓
+7
+Analytics Processing
+8
+↓
+9
+Dashboard Generation
+10
+↓
+11
+Actionable Insights
+12
+↓
+13
+Decision Making
+Show more lines
+Key User Stories
+Student Stories
+US-AN-01
+As a student, I want to monitor my skill development and employability readiness.
+
+US-AN-02
+As a student, I want recommendations based on my analytics data.
+
+Institution Stories
+US-AN-03
+As an institution administrator, I want visibility into student readiness and placement performance.
+
+US-AN-04
+As a placement officer, I want internship and recruitment analytics.
+
+US-AN-05
+As a faculty coordinator, I want collaboration impact analytics.
+
+Industry Stories
+US-AN-06
+As a recruiter, I want hiring analytics and candidate quality insights.
+
+Executive Stories
+US-AN-07
+As institutional leadership, I want strategic dashboards showing skill development, placements, and industry engagement.
+
+System Stories
+US-AN-08
+As the platform, I want to aggregate data from assessments, internships, placements, portfolios, and collaborations into a unified analytics model.
+
+US-AN-09
+As the platform, I want to generate predictive readiness and demand-trend insights.
+
+Recommended MVP Scope
+Phase 1 (Must Have)
+✅ Student Dashboard
+✅ Skill Readiness Analytics
+✅ Internship Analytics
+✅ Placement Analytics
+✅ Institution Dashboard
+✅ Standard Reports
+
+Phase 2 (Should Have)
+✅ Industry Demand Dashboard
+✅ Faculty Collaboration Analytics
+✅ Recruiter Analytics
+✅ Role-Based KPI Dashboards
+
+Phase 3 (Advanced)
+✅ Predictive Placement Analytics
+✅ AI-Powered Skill Demand Forecasting
+✅ Employability Risk Identification
+✅ Regional Workforce Insights
+✅ Executive Decision Intelligence
+
+Analytics Value Flow
+
+
+
+Plain Text
+1
+Skill Assessment
+2
+↓
+3
+Skill Mapping
+4
+↓
+5
+Learning Programs
+6
+↓
+7
+Internships
+8
+↓
+9
+Placements
+10
+↓
+11
+Digital Portfolio
+12
+↓
+13
+Analytics Engine
+14
+↓
+15
+Insights & DecisionsUser Journey: Analytics & Reporting Epic
+Epic Goal
+Enable stakeholders to:
+
+Track student skill development
+Measure internship participation
+Monitor placement outcomes
+Analyze industry demand trends
+Evaluate faculty-industry collaborations
+Make data-driven decisions using dashboards and reports
+Primary Personas
+Student
+Track personal development and employability.
+
+Institution Administrator
+Monitor student readiness and institutional performance.
+
+Placement Officer
+Track internships, placements, and recruiter engagement.
+
+Industry Partner
+Analyze candidate availability and recruitment outcomes.
+
+Academician
+Monitor skill progress and participation in collaboration programs.
+
+Policymaker / Governing Body
+Evaluate regional and institutional workforce readiness.
+
+End-to-End Analytics Journey
+
+
+
+Plain Text
+1
+Platform Activities Occur
+2
+↓
+3
+Data Collected
+4
+↓
+5
+Data Validation
+6
+↓
+7
+Analytics Engine
+8
+↓
+9
+Dashboard Generation
+10
+↓
+11
+Role-Based Insights
+12
+↓
+13
+Recommendations
+14
+↓
+15
+Decision
+Show less
+Journey 1: Student Analytics Dashboard
+Actor
+Student
+
+Goal
+Monitor personal employability readiness.
+
+Flow
+
+
+
+Plain Text
+1
+Student Login
+2
+↓
+3
+My Analytics Dashboard
+4
+↓
+5
+Review Skill Progress
+6
+↓
+7
+Track Certifications
+8
+↓
+9
+Review 
+Show more lines
+Dashboard Metrics
+Skill Metrics
+Skill Assessment Score
+Technical Skill Growth
+Soft Skill Growth
+Internship Metrics
+Applications Submitted
+Internship Success Rate
+Placement Metrics
+Placement Readiness Score
+Job Match Score
+Recruiter Interest
+Student View
+
+
+
+Plain Text
+1
+My Employability Dashboard
+Show more lines
+Metric	Value
+Skill Readiness	82%
+Internship Readiness	78%
+Placement Readiness	75%
+Profile Completion	95%
+Outcome
+Students understand:
+
+✅ Current strengths
+
+✅ Skill gaps
+
+✅ Career readiness
+
+Journey 2: Institution Skill Readiness Analytics
+Actor
+Institution Administrator
+
+Goal
+Measure overall student preparedness.
+
+Flow
+
+
+
+Plain Text
+1
+Admin Login
+2
+↓
+3
+Institution Dashboard
+4
+↓
+5
+View Skill Analytics
+6
+↓
+7
+Analyze Trends
+8
+↓
+9
+Decide Interventions
+Show more lines
+Dashboard Metrics
+Assessment Metrics
+Total Students Assessed
+Average Skill Score
+Skill Gap Distribution
+Department Metrics
+Department-wise Readiness
+Skill Heatmaps
+Learning Participation
+Example Dashboard
+Department	Readiness
+Computer Science	88%
+IT	84%
+Mechanical	70%
+Electrical	73%
+Outcome
+Institution identifies departments requiring intervention.
+
+Journey 3: Skill Gap Analytics
+Actor
+Institution Admin / Faculty
+
+Goal
+Understand gaps between student capabilities and industry requirements.
+
+Flow
+
+
+
+Plain Text
+1
+Student Assessment Data
+2
+↓
+3
+Industry Competency Framework
+4
+↓
+5
+Skill Gap Analysis
+6
+↓
+7
+Gap Dashboard
+Show more lines
+Example
+Top Missing Skills
+Cloud Computing
+Data Analytics
+AI/ML
+Cyber Security
+Dashboard
+Skill	Gap Level
+Cloud Computing	High
+AI/ML	Medium
+SQL	Low
+Outcome
+Institutions can design targeted training programs.
+
+Journey 4: Internship Analytics
+Actor
+Placement Officer
+
+Goal
+Monitor internship participation and success.
+
+Flow
+
+
+
+Plain Text
+1
+Placement Dashboard
+2
+↓
+3
+Internship Analytics
+4
+↓
+5
+Department Analysis
+6
+↓
+7
+Industry Analysis
+Show more lines
+Metrics
+Participation
+Students Applied
+Students Selected
+Internship Completion %
+Industry Engagement
+Active Companies
+Total Internships Posted
+Industry-wise Distribution
+Sample View
+Metric	Value
+Internships Posted	450
+Applications	5,600
+Selection Rate	32%
+Completion Rate	95%
+Outcome
+Monitor effectiveness of internship programs.
+
+Journey 5: Placement Analytics
+Actor
+Placement Officer
+
+Goal
+Track placement outcomes.
+
+Flow
+
+
+
+Plain Text
+1
+Placement Data
+2
+↓
+3
+Analytics Engine
+4
+↓
+5
+Recruitment Dashboard
+6
+↓
+7
+Outcome Reports
+Show more lines
+Placement Metrics
+Recruitment Funnel
+
+
+
+Plain Text
+1
+Eligible Students
+2
+↓
+3
+Applied
+4
+↓
+5
+Shortlisted
+6
+↓
+7
+Interviewed
+8
+↓
+9
+Placed
+Show more lines
+Dashboard
+Stage	Count
+Eligible	1000
+Applied	850
+Shortlisted	400
+Interviewed	300
+Placed	220
+Outcome
+Placement performance becomes visible institution-wide.
+
+Journey 6: Recruiter Analytics
+Actor
+Industry Recruiter
+
+Goal
+Assess recruitment effectiveness.
+
+Flow
+
+
+
+Plain Text
+1
+Recruiter Dashboard
+2
+↓
+3
+Hiring Analytics
+4
+↓
+5
+Candidate Pipeline
+6
+↓
+7
+Offer Analytics
+8
+`
+Show more lines
+Metrics
+Applications Received
+Candidate Match Scores
+Offer Acceptance Rate
+Internship-to-Hire Conversion
+Example
+Metric	Value
+Applications	1200
+Interviews	250
+Hires	50
+Conversion Rate	4%
+Benefits
+✅ Improve recruitment strategy
+
+✅ Optimize hiring process
+
+Journey 7: Faculty & Academic Collaboration Analytics
+Actor
+Institution Admin
+
+Goal
+Measure industry-academia partnership effectiveness.
+
+Flow
+
+
+
+Plain Text
+1
+Collaboration Data
+2
+↓
+3
+Faculty Analytics
+4
+↓
+5
+Industry Participation
+6
+↓
+7
+Impact Dashboard
+Show more lines
+Metrics
+Faculty Engagement
+Faculty Internships
+FDP Participation
+Industry Mentorship Sessions
+Collaboration Metrics
+Research Projects
+Consultancy Engagements
+Workshops Conducted
+Outcome
+Measure collaboration success and impact.
+
+Journey 8: Industry Demand Analytics
+Actor
+Institution / Policymaker
+
+Goal
+Understand market demand trends.
+
+Flow
+
+
+
+Plain Text
+1
+Job Postings
+2
+↓
+3
+Skill Requirement Analysis
+4
+↓
+5
+Demand Trends
+6
+↓
+7
+Industry Reports
+Show more lines
+Analytics
+Most Demanded Skills
+AI
+Data Science
+Cloud
+Cyber Security
+Fast-Growing Roles
+Data Analyst
+Cloud Engineer
+AI Engineer
+Outcome
+Institutions align curriculum with market demand.
+
+Journey 9: Employability Analytics
+Actor
+Student & Institution
+
+Goal
+Predict placement success.
+
+Flow
+
+
+
+Plain Text
+1
+Skills
+2
++
+3
+Certifications
+4
++
+5
+Internships
+6
++
+7
+Projects
+8
+↓
+9
+Readiness Engine
+10
+↓
+11
+Employability Score
+Show more lines
+Example
+Factor	Contribution
+Skills	35%
+Internship	25%
+Certifications	20%
+Projects	20%
+Dashboard View
+
+
+
+Plain Text
+1
+Employability Score
+Show more lines
+87%
+
+Recommended Improvements:
+
+Complete Cloud Certification
+Add Industry Project Experience
+Journey 10: Executive & Policy Dashboard
+Actor
+Governing Body / Institution Leadership
+
+Goal
+Support strategic planning and policy decisions.
+
+Flow
+
+
+
+Plain Text
+1
+Institution Data
+2
+↓
+3
+Regional Analytics
+4
+↓
+5
+Executive Dashboard
+6
+↓
+7
+Decision Making
+Show more lines
+Key Metrics
+Education Metrics
+Student Readiness
+Placement Rate
+Internship Participation
+Industry Metrics
+Active Recruiters
+Hiring Demand
+Skill Trends
+Collaboration Metrics
+Research Projects
+FDP Programs
+Faculty Industry Engagement
+Analytics Lifecycle
+
+
+
+Plain Text
+1
+Data Collection
+2
+↓
+3
+Validation
+4
+↓
+5
+Aggregation
+6
+↓
+7
+Analytics Processing
+8
+↓
+9
+Dashboard Generation
+10
+↓
+11
+Actionable Insights
+12
+↓
+13
+Decision Making
+Show more lines
+Key User Stories
+Student Stories
+US-AN-01
+As a student, I want to monitor my skill development and employability readiness.
+
+US-AN-02
+As a student, I want recommendations based on my analytics data.
+
+Institution Stories
+US-AN-03
+As an institution administrator, I want visibility into student readiness and placement performance.
+
+US-AN-04
+As a placement officer, I want internship and recruitment analytics.
+
+US-AN-05
+As a faculty coordinator, I want collaboration impact analytics.
+
+Industry Stories
+US-AN-06
+As a recruiter, I want hiring analytics and candidate quality insights.
+
+Executive Stories
+US-AN-07
+As institutional leadership, I want strategic dashboards showing skill development, placements, and industry engagement.
+
+System Stories
+US-AN-08
+As the platform, I want to aggregate data from assessments, internships, placements, portfolios, and collaborations into a unified analytics model.
+
+US-AN-09
+As the platform, I want to generate predictive readiness and demand-trend insights.
+
+Recommended MVP Scope
+Phase 1 (Must Have)
+✅ Student Dashboard
+✅ Skill Readiness Analytics
+✅ Internship Analytics
+✅ Placement Analytics
+✅ Institution Dashboard
+✅ Standard Reports
+
+Phase 2 (Should Have)
+✅ Industry Demand Dashboard
+✅ Faculty Collaboration Analytics
+✅ Recruiter Analytics
+✅ Role-Based KPI Dashboards
+
+Phase 3 (Advanced)
+✅ Predictive Placement Analytics
+✅ AI-Powered Skill Demand Forecasting
+✅ Employability Risk Identification
+✅ Regional Workforce Insights
+✅ Executive Decision Intelligence
+
+Analytics Value Flow
+
+
+
+Plain Text
+1
+Skill Assessment
+2
+↓
+3
+Skill Mapping
+4
+↓
+5
+Learning Programs
+6
+↓
+7
+Internships
+8
+↓
+9
+Placements
+10
+↓
+11
+Digital Portfolio
+12
+↓
+13
+Analytics Engine
+14
+↓
+15
+Insights & DecisionsUser Journey: Analytics & Reporting Epic
+Epic Goal
+Enable stakeholders to:
+
+Track student skill development
+Measure internship participation
+Monitor placement outcomes
+Analyze industry demand trends
+Evaluate faculty-industry collaborations
+Make data-driven decisions using dashboards and reports
+Primary Personas
+Student
+Track personal development and employability.
+
+Institution Administrator
+Monitor student readiness and institutional performance.
+
+Placement Officer
+Track internships, placements, and recruiter engagement.
+
+Industry Partner
+Analyze candidate availability and recruitment outcomes.
+
+Academician
+Monitor skill progress and participation in collaboration programs.
+
+Policymaker / Governing Body
+Evaluate regional and institutional workforce readiness.
+
+End-to-End Analytics Journey
+
+
+
+Plain Text
+1
+Platform Activities Occur
+2
+↓
+3
+Data Collected
+4
+↓
+5
+Data Validation
+6
+↓
+7
+Analytics Engine
+8
+↓
+9
+Dashboard Generation
+10
+↓
+11
+Role-Based Insights
+12
+↓
+13
+Recommendations
+14
+↓
+15
+Decision
+Show less
+Journey 1: Student Analytics Dashboard
+Actor
+Student
+
+Goal
+Monitor personal employability readiness.
+
+Flow
+
+
+
+Plain Text
+1
+Student Login
+2
+↓
+3
+My Analytics Dashboard
+4
+↓
+5
+Review Skill Progress
+6
+↓
+7
+Track Certifications
+8
+↓
+9
+Review 
+Show more lines
+Dashboard Metrics
+Skill Metrics
+Skill Assessment Score
+Technical Skill Growth
+Soft Skill Growth
+Internship Metrics
+Applications Submitted
+Internship Success Rate
+Placement Metrics
+Placement Readiness Score
+Job Match Score
+Recruiter Interest
+Student View
+
+
+
+Plain Text
+1
+My Employability Dashboard
+Show more lines
+Metric	Value
+Skill Readiness	82%
+Internship Readiness	78%
+Placement Readiness	75%
+Profile Completion	95%
+Outcome
+Students understand:
+
+✅ Current strengths
+
+✅ Skill gaps
+
+✅ Career readiness
+
+Journey 2: Institution Skill Readiness Analytics
+Actor
+Institution Administrator
+
+Goal
+Measure overall student preparedness.
+
+Flow
+
+
+
+Plain Text
+1
+Admin Login
+2
+↓
+3
+Institution Dashboard
+4
+↓
+5
+View Skill Analytics
+6
+↓
+7
+Analyze Trends
+8
+↓
+9
+Decide Interventions
+Show more lines
+Dashboard Metrics
+Assessment Metrics
+Total Students Assessed
+Average Skill Score
+Skill Gap Distribution
+Department Metrics
+Department-wise Readiness
+Skill Heatmaps
+Learning Participation
+Example Dashboard
+Department	Readiness
+Computer Science	88%
+IT	84%
+Mechanical	70%
+Electrical	73%
+Outcome
+Institution identifies departments requiring intervention.
+
+Journey 3: Skill Gap Analytics
+Actor
+Institution Admin / Faculty
+
+Goal
+Understand gaps between student capabilities and industry requirements.
+
+Flow
+
+
+
+Plain Text
+1
+Student Assessment Data
+2
+↓
+3
+Industry Competency Framework
+4
+↓
+5
+Skill Gap Analysis
+6
+↓
+7
+Gap Dashboard
+Show more lines
+Example
+Top Missing Skills
+Cloud Computing
+Data Analytics
+AI/ML
+Cyber Security
+Dashboard
+Skill	Gap Level
+Cloud Computing	High
+AI/ML	Medium
+SQL	Low
+Outcome
+Institutions can design targeted training programs.
+
+Journey 4: Internship Analytics
+Actor
+Placement Officer
+
+Goal
+Monitor internship participation and success.
+
+Flow
+
+
+
+Plain Text
+1
+Placement Dashboard
+2
+↓
+3
+Internship Analytics
+4
+↓
+5
+Department Analysis
+6
+↓
+7
+Industry Analysis
+Show more lines
+Metrics
+Participation
+Students Applied
+Students Selected
+Internship Completion %
+Industry Engagement
+Active Companies
+Total Internships Posted
+Industry-wise Distribution
+Sample View
+Metric	Value
+Internships Posted	450
+Applications	5,600
+Selection Rate	32%
+Completion Rate	95%
+Outcome
+Monitor effectiveness of internship programs.
+
+Journey 5: Placement Analytics
+Actor
+Placement Officer
+
+Goal
+Track placement outcomes.
+
+Flow
+
+
+
+Plain Text
+1
+Placement Data
+2
+↓
+3
+Analytics Engine
+4
+↓
+5
+Recruitment Dashboard
+6
+↓
+7
+Outcome Reports
+Show more lines
+Placement Metrics
+Recruitment Funnel
+
+
+
+Plain Text
+1
+Eligible Students
+2
+↓
+3
+Applied
+4
+↓
+5
+Shortlisted
+6
+↓
+7
+Interviewed
+8
+↓
+9
+Placed
+Show more lines
+Dashboard
+Stage	Count
+Eligible	1000
+Applied	850
+Shortlisted	400
+Interviewed	300
+Placed	220
+Outcome
+Placement performance becomes visible institution-wide.
+
+Journey 6: Recruiter Analytics
+Actor
+Industry Recruiter
+
+Goal
+Assess recruitment effectiveness.
+
+Flow
+
+
+
+Plain Text
+1
+Recruiter Dashboard
+2
+↓
+3
+Hiring Analytics
+4
+↓
+5
+Candidate Pipeline
+6
+↓
+7
+Offer Analytics
+8
+`
+Show more lines
+Metrics
+Applications Received
+Candidate Match Scores
+Offer Acceptance Rate
+Internship-to-Hire Conversion
+Example
+Metric	Value
+Applications	1200
+Interviews	250
+Hires	50
+Conversion Rate	4%
+Benefits
+✅ Improve recruitment strategy
+
+✅ Optimize hiring process
+
+Journey 7: Faculty & Academic Collaboration Analytics
+Actor
+Institution Admin
+
+Goal
+Measure industry-academia partnership effectiveness.
+
+Flow
+
+
+
+Plain Text
+1
+Collaboration Data
+2
+↓
+3
+Faculty Analytics
+4
+↓
+5
+Industry Participation
+6
+↓
+7
+Impact Dashboard
+Show more lines
+Metrics
+Faculty Engagement
+Faculty Internships
+FDP Participation
+Industry Mentorship Sessions
+Collaboration Metrics
+Research Projects
+Consultancy Engagements
+Workshops Conducted
+Outcome
+Measure collaboration success and impact.
+
+Journey 8: Industry Demand Analytics
+Actor
+Institution / Policymaker
+
+Goal
+Understand market demand trends.
+
+Flow
+
+
+
+Plain Text
+1
+Job Postings
+2
+↓
+3
+Skill Requirement Analysis
+4
+↓
+5
+Demand Trends
+6
+↓
+7
+Industry Reports
+Show more lines
+Analytics
+Most Demanded Skills
+AI
+Data Science
+Cloud
+Cyber Security
+Fast-Growing Roles
+Data Analyst
+Cloud Engineer
+AI Engineer
+Outcome
+Institutions align curriculum with market demand.
+
+Journey 9: Employability Analytics
+Actor
+Student & Institution
+
+Goal
+Predict placement success.
+
+Flow
+
+
+
+Plain Text
+1
+Skills
+2
++
+3
+Certifications
+4
++
+5
+Internships
+6
++
+7
+Projects
+8
+↓
+9
+Readiness Engine
+10
+↓
+11
+Employability Score
+Show more lines
+Example
+Factor	Contribution
+Skills	35%
+Internship	25%
+Certifications	20%
+Projects	20%
+Dashboard View
+
+
+
+Plain Text
+1
+Employability Score
+Show more lines
+87%
+
+Recommended Improvements:
+
+Complete Cloud Certification
+Add Industry Project Experience
+Journey 10: Executive & Policy Dashboard
+Actor
+Governing Body / Institution Leadership
+
+Goal
+Support strategic planning and policy decisions.
+
+Flow
+
+
+
+Plain Text
+1
+Institution Data
+2
+↓
+3
+Regional Analytics
+4
+↓
+5
+Executive Dashboard
+6
+↓
+7
+Decision Making
+Show more lines
+Key Metrics
+Education Metrics
+Student Readiness
+Placement Rate
+Internship Participation
+Industry Metrics
+Active Recruiters
+Hiring Demand
+Skill Trends
+Collaboration Metrics
+Research Projects
+FDP Programs
+Faculty Industry Engagement
+Analytics Lifecycle
+
+
+
+Plain Text
+1
+Data Collection
+2
+↓
+3
+Validation
+4
+↓
+5
+Aggregation
+6
+↓
+7
+Analytics Processing
+8
+↓
+9
+Dashboard Generation
+10
+↓
+11
+Actionable Insights
+12
+↓
+13
+Decision Making
+Show more lines
+Key User Stories
+Student Stories
+US-AN-01
+As a student, I want to monitor my skill development and employability readiness.
+
+US-AN-02
+As a student, I want recommendations based on my analytics data.
+
+Institution Stories
+US-AN-03
+As an institution administrator, I want visibility into student readiness and placement performance.
+
+US-AN-04
+As a placement officer, I want internship and recruitment analytics.
+
+US-AN-05
+As a faculty coordinator, I want collaboration impact analytics.
+
+Industry Stories
+US-AN-06
+As a recruiter, I want hiring analytics and candidate quality insights.
+
+Executive Stories
+US-AN-07
+As institutional leadership, I want strategic dashboards showing skill development, placements, and industry engagement.
+
+System Stories
+US-AN-08
+As the platform, I want to aggregate data from assessments, internships, placements, portfolios, and collaborations into a unified analytics model.
+
+US-AN-09
+As the platform, I want to generate predictive readiness and demand-trend insights.
+
+Recommended MVP Scope
+Phase 1 (Must Have)
+✅ Student Dashboard
+✅ Skill Readiness Analytics
+✅ Internship Analytics
+✅ Placement Analytics
+✅ Institution Dashboard
+✅ Standard Reports
+
+Phase 2 (Should Have)
+✅ Industry Demand Dashboard
+✅ Faculty Collaboration Analytics
+✅ Recruiter Analytics
+✅ Role-Based KPI Dashboards
+
+Phase 3 (Advanced)
+✅ Predictive Placement Analytics
+✅ AI-Powered Skill Demand Forecasting
+✅ Employability Risk Identification
+✅ Regional Workforce Insights
+✅ Executive Decision Intelligence
+
+Analytics Value Flow
+
+
+
+Plain Text
+1
+Skill Assessment
+2
+↓
+3
+Skill Mapping
+4
+↓
+5
+Learning Programs
+6
+↓
+7
+Internships
+8
+↓
+9
+Placements
+10
+↓
+11
+Digital Portfolio
+12
+↓
+13
+Analytics Engine
+14
+↓
+15
+Insights & DecisionsUser Journey: Analytics & Reporting Epic
+Epic Goal
+Enable stakeholders to:
+
+Track student skill development
+Measure internship participation
+Monitor placement outcomes
+Analyze industry demand trends
+Evaluate faculty-industry collaborations
+Make data-driven decisions using dashboards and reports
+Primary Personas
+Student
+Track personal development and employability.
+
+Institution Administrator
+Monitor student readiness and institutional performance.
+
+Placement Officer
+Track internships, placements, and recruiter engagement.
+
+Industry Partner
+Analyze candidate availability and recruitment outcomes.
+
+Academician
+Monitor skill progress and participation in collaboration programs.
+
+Policymaker / Governing Body
+Evaluate regional and institutional workforce readiness.
+
+End-to-End Analytics Journey
+
+
+
+Plain Text
+1
+Platform Activities Occur
+2
+↓
+3
+Data Collected
+4
+↓
+5
+Data Validation
+6
+↓
+7
+Analytics Engine
+8
+↓
+9
+Dashboard Generation
+10
+↓
+11
+Role-Based Insights
+12
+↓
+13
+Recommendations
+14
+↓
+15
+Decision
+Show less
+Journey 1: Student Analytics Dashboard
+Actor
+Student
+
+Goal
+Monitor personal employability readiness.
+
+Flow
+
+
+
+Plain Text
+1
+Student Login
+2
+↓
+3
+My Analytics Dashboard
+4
+↓
+5
+Review Skill Progress
+6
+↓
+7
+Track Certifications
+8
+↓
+9
+Review 
+Show more lines
+Dashboard Metrics
+Skill Metrics
+Skill Assessment Score
+Technical Skill Growth
+Soft Skill Growth
+Internship Metrics
+Applications Submitted
+Internship Success Rate
+Placement Metrics
+Placement Readiness Score
+Job Match Score
+Recruiter Interest
+Student View
+
+
+
+Plain Text
+1
+My Employability Dashboard
+Show more lines
+Metric	Value
+Skill Readiness	82%
+Internship Readiness	78%
+Placement Readiness	75%
+Profile Completion	95%
+Outcome
+Students understand:
+
+✅ Current strengths
+
+✅ Skill gaps
+
+✅ Career readiness
+
+Journey 2: Institution Skill Readiness Analytics
+Actor
+Institution Administrator
+
+Goal
+Measure overall student preparedness.
+
+Flow
+
+
+
+Plain Text
+1
+Admin Login
+2
+↓
+3
+Institution Dashboard
+4
+↓
+5
+View Skill Analytics
+6
+↓
+7
+Analyze Trends
+8
+↓
+9
+Decide Interventions
+Show more lines
+Dashboard Metrics
+Assessment Metrics
+Total Students Assessed
+Average Skill Score
+Skill Gap Distribution
+Department Metrics
+Department-wise Readiness
+Skill Heatmaps
+Learning Participation
+Example Dashboard
+Department	Readiness
+Computer Science	88%
+IT	84%
+Mechanical	70%
+Electrical	73%
+Outcome
+Institution identifies departments requiring intervention.
+
+Journey 3: Skill Gap Analytics
+Actor
+Institution Admin / Faculty
+
+Goal
+Understand gaps between student capabilities and industry requirements.
+
+Flow
+
+
+
+Plain Text
+1
+Student Assessment Data
+2
+↓
+3
+Industry Competency Framework
+4
+↓
+5
+Skill Gap Analysis
+6
+↓
+7
+Gap Dashboard
+Show more lines
+Example
+Top Missing Skills
+Cloud Computing
+Data Analytics
+AI/ML
+Cyber Security
+Dashboard
+Skill	Gap Level
+Cloud Computing	High
+AI/ML	Medium
+SQL	Low
+Outcome
+Institutions can design targeted training programs.
+
+Journey 4: Internship Analytics
+Actor
+Placement Officer
+
+Goal
+Monitor internship participation and success.
+
+Flow
+
+
+
+Plain Text
+1
+Placement Dashboard
+2
+↓
+3
+Internship Analytics
+4
+↓
+5
+Department Analysis
+6
+↓
+7
+Industry Analysis
+Show more lines
+Metrics
+Participation
+Students Applied
+Students Selected
+Internship Completion %
+Industry Engagement
+Active Companies
+Total Internships Posted
+Industry-wise Distribution
+Sample View
+Metric	Value
+Internships Posted	450
+Applications	5,600
+Selection Rate	32%
+Completion Rate	95%
+Outcome
+Monitor effectiveness of internship programs.
+
+Journey 5: Placement Analytics
+Actor
+Placement Officer
+
+Goal
+Track placement outcomes.
+
+Flow
+
+
+
+Plain Text
+1
+Placement Data
+2
+↓
+3
+Analytics Engine
+4
+↓
+5
+Recruitment Dashboard
+6
+↓
+7
+Outcome Reports
+Show more lines
+Placement Metrics
+Recruitment Funnel
+
+
+
+Plain Text
+1
+Eligible Students
+2
+↓
+3
+Applied
+4
+↓
+5
+Shortlisted
+6
+↓
+7
+Interviewed
+8
+↓
+9
+Placed
+Show more lines
+Dashboard
+Stage	Count
+Eligible	1000
+Applied	850
+Shortlisted	400
+Interviewed	300
+Placed	220
+Outcome
+Placement performance becomes visible institution-wide.
+
+Journey 6: Recruiter Analytics
+Actor
+Industry Recruiter
+
+Goal
+Assess recruitment effectiveness.
+
+Flow
+
+
+
+Plain Text
+1
+Recruiter Dashboard
+2
+↓
+3
+Hiring Analytics
+4
+↓
+5
+Candidate Pipeline
+6
+↓
+7
+Offer Analytics
+8
+`
+Show more lines
+Metrics
+Applications Received
+Candidate Match Scores
+Offer Acceptance Rate
+Internship-to-Hire Conversion
+Example
+Metric	Value
+Applications	1200
+Interviews	250
+Hires	50
+Conversion Rate	4%
+Benefits
+✅ Improve recruitment strategy
+
+✅ Optimize hiring process
+
+Journey 7: Faculty & Academic Collaboration Analytics
+Actor
+Institution Admin
+
+Goal
+Measure industry-academia partnership effectiveness.
+
+Flow
+
+
+
+Plain Text
+1
+Collaboration Data
+2
+↓
+3
+Faculty Analytics
+4
+↓
+5
+Industry Participation
+6
+↓
+7
+Impact Dashboard
+Show more lines
+Metrics
+Faculty Engagement
+Faculty Internships
+FDP Participation
+Industry Mentorship Sessions
+Collaboration Metrics
+Research Projects
+Consultancy Engagements
+Workshops Conducted
+Outcome
+Measure collaboration success and impact.
+
+Journey 8: Industry Demand Analytics
+Actor
+Institution / Policymaker
+
+Goal
+Understand market demand trends.
+
+Flow
+
+
+
+Plain Text
+1
+Job Postings
+2
+↓
+3
+Skill Requirement Analysis
+4
+↓
+5
+Demand Trends
+6
+↓
+7
+Industry Reports
+Show more lines
+Analytics
+Most Demanded Skills
+AI
+Data Science
+Cloud
+Cyber Security
+Fast-Growing Roles
+Data Analyst
+Cloud Engineer
+AI Engineer
+Outcome
+Institutions align curriculum with market demand.
+
+Journey 9: Employability Analytics
+Actor
+Student & Institution
+
+Goal
+Predict placement success.
+
+Flow
+
+
+
+Plain Text
+1
+Skills
+2
++
+3
+Certifications
+4
++
+5
+Internships
+6
++
+7
+Projects
+8
+↓
+9
+Readiness Engine
+10
+↓
+11
+Employability Score
+Show more lines
+Example
+Factor	Contribution
+Skills	35%
+Internship	25%
+Certifications	20%
+Projects	20%
+Dashboard View
+
+
+
+Plain Text
+1
+Employability Score
+Show more lines
+87%
+
+Recommended Improvements:
+
+Complete Cloud Certification
+Add Industry Project Experience
+Journey 10: Executive & Policy Dashboard
+Actor
+Governing Body / Institution Leadership
+
+Goal
+Support strategic planning and policy decisions.
+
+Flow
+
+
+
+Plain Text
+1
+Institution Data
+2
+↓
+3
+Regional Analytics
+4
+↓
+5
+Executive Dashboard
+6
+↓
+7
+Decision Making
+Show more lines
+Key Metrics
+Education Metrics
+Student Readiness
+Placement Rate
+Internship Participation
+Industry Metrics
+Active Recruiters
+Hiring Demand
+Skill Trends
+Collaboration Metrics
+Research Projects
+FDP Programs
+Faculty Industry Engagement
+Analytics Lifecycle
+
+
+
+Plain Text
+1
+Data Collection
+2
+↓
+3
+Validation
+4
+↓
+5
+Aggregation
+6
+↓
+7
+Analytics Processing
+8
+↓
+9
+Dashboard Generation
+10
+↓
+11
+Actionable Insights
+12
+↓
+13
+Decision Making
+Show more lines
+Key User Stories
+Student Stories
+US-AN-01
+As a student, I want to monitor my skill development and employability readiness.
+
+US-AN-02
+As a student, I want recommendations based on my analytics data.
+
+Institution Stories
+US-AN-03
+As an institution administrator, I want visibility into student readiness and placement performance.
+
+US-AN-04
+As a placement officer, I want internship and recruitment analytics.
+
+US-AN-05
+As a faculty coordinator, I want collaboration impact analytics.
+
+Industry Stories
+US-AN-06
+As a recruiter, I want hiring analytics and candidate quality insights.
+
+Executive Stories
+US-AN-07
+As institutional leadership, I want strategic dashboards showing skill development, placements, and industry engagement.
+
+System Stories
+US-AN-08
+As the platform, I want to aggregate data from assessments, internships, placements, portfolios, and collaborations into a unified analytics model.
+
+US-AN-09
+As the platform, I want to generate predictive readiness and demand-trend insights.
+
+Recommended MVP Scope
+Phase 1 (Must Have)
+✅ Student Dashboard
+✅ Skill Readiness Analytics
+✅ Internship Analytics
+✅ Placement Analytics
+✅ Institution Dashboard
+✅ Standard Reports
+
+Phase 2 (Should Have)
+✅ Industry Demand Dashboard
+✅ Faculty Collaboration Analytics
+✅ Recruiter Analytics
+✅ Role-Based KPI Dashboards
+
+Phase 3 (Advanced)
+✅ Predictive Placement Analytics
+✅ AI-Powered Skill Demand Forecasting
+✅ Employability Risk Identification
+✅ Regional Workforce Insights
+✅ Executive Decision Intelligence
+
+Analytics Value Flow
+
+
+
+Plain Text
+1
+Skill Assessment
+2
+↓
+3
+Skill Mapping
+4
+↓
+5
+Learning Programs
+6
+↓
+7
+Internships
+8
+↓
+9
+Placements
+10
+↓
+11
+Digital Portfolio
+12
+↓
+13
+Analytics Engine
+14
+↓
+15
+Insights & DecisionsUser Journey: Analytics & Reporting Epic
+Epic Goal
+Enable stakeholders to:
+
+Track student skill development
+Measure internship participation
+Monitor placement outcomes
+Analyze industry demand trends
+Evaluate faculty-industry collaborations
+Make data-driven decisions using dashboards and reports
+Primary Personas
+Student
+Track personal development and employability.
+
+Institution Administrator
+Monitor student readiness and institutional performance.
+
+Placement Officer
+Track internships, placements, and recruiter engagement.
+
+Industry Partner
+Analyze candidate availability and recruitment outcomes.
+
+Academician
+Monitor skill progress and participation in collaboration programs.
+
+Policymaker / Governing Body
+Evaluate regional and institutional workforce readiness.
+
+End-to-End Analytics Journey
+
+
+
+Plain Text
+1
+Platform Activities Occur
+2
+↓
+3
+Data Collected
+4
+↓
+5
+Data Validation
+6
+↓
+7
+Analytics Engine
+8
+↓
+9
+Dashboard Generation
+10
+↓
+11
+Role-Based Insights
+12
+↓
+13
+Recommendations
+14
+↓
+15
+Decision
+Show less
+Journey 1: Student Analytics Dashboard
+Actor
+Student
+
+Goal
+Monitor personal employability readiness.
+
+Flow
+
+
+
+Plain Text
+1
+Student Login
+2
+↓
+3
+My Analytics Dashboard
+4
+↓
+5
+Review Skill Progress
+6
+↓
+7
+Track Certifications
+8
+↓
+9
+Review 
+Show more lines
+Dashboard Metrics
+Skill Metrics
+Skill Assessment Score
+Technical Skill Growth
+Soft Skill Growth
+Internship Metrics
+Applications Submitted
+Internship Success Rate
+Placement Metrics
+Placement Readiness Score
+Job Match Score
+Recruiter Interest
+Student View
+
+
+
+Plain Text
+1
+My Employability Dashboard
+Show more lines
+Metric	Value
+Skill Readiness	82%
+Internship Readiness	78%
+Placement Readiness	75%
+Profile Completion	95%
+Outcome
+Students understand:
+
+✅ Current strengths
+
+✅ Skill gaps
+
+✅ Career readiness
+
+Journey 2: Institution Skill Readiness Analytics
+Actor
+Institution Administrator
+
+Goal
+Measure overall student preparedness.
+
+Flow
+
+
+
+Plain Text
+1
+Admin Login
+2
+↓
+3
+Institution Dashboard
+4
+↓
+5
+View Skill Analytics
+6
+↓
+7
+Analyze Trends
+8
+↓
+9
+Decide Interventions
+Show more lines
+Dashboard Metrics
+Assessment Metrics
+Total Students Assessed
+Average Skill Score
+Skill Gap Distribution
+Department Metrics
+Department-wise Readiness
+Skill Heatmaps
+Learning Participation
+Example Dashboard
+Department	Readiness
+Computer Science	88%
+IT	84%
+Mechanical	70%
+Electrical	73%
+Outcome
+Institution identifies departments requiring intervention.
+
+Journey 3: Skill Gap Analytics
+Actor
+Institution Admin / Faculty
+
+Goal
+Understand gaps between student capabilities and industry requirements.
+
+Flow
+
+
+
+Plain Text
+1
+Student Assessment Data
+2
+↓
+3
+Industry Competency Framework
+4
+↓
+5
+Skill Gap Analysis
+6
+↓
+7
+Gap Dashboard
+Show more lines
+Example
+Top Missing Skills
+Cloud Computing
+Data Analytics
+AI/ML
+Cyber Security
+Dashboard
+Skill	Gap Level
+Cloud Computing	High
+AI/ML	Medium
+SQL	Low
+Outcome
+Institutions can design targeted training programs.
+
+Journey 4: Internship Analytics
+Actor
+Placement Officer
+
+Goal
+Monitor internship participation and success.
+
+Flow
+
+
+
+Plain Text
+1
+Placement Dashboard
+2
+↓
+3
+Internship Analytics
+4
+↓
+5
+Department Analysis
+6
+↓
+7
+Industry Analysis
+Show more lines
+Metrics
+Participation
+Students Applied
+Students Selected
+Internship Completion %
+Industry Engagement
+Active Companies
+Total Internships Posted
+Industry-wise Distribution
+Sample View
+Metric	Value
+Internships Posted	450
+Applications	5,600
+Selection Rate	32%
+Completion Rate	95%
+Outcome
+Monitor effectiveness of internship programs.
+
+Journey 5: Placement Analytics
+Actor
+Placement Officer
+
+Goal
+Track placement outcomes.
+
+Flow
+
+
+
+Plain Text
+1
+Placement Data
+2
+↓
+3
+Analytics Engine
+4
+↓
+5
+Recruitment Dashboard
+6
+↓
+7
+Outcome Reports
+Show more lines
+Placement Metrics
+Recruitment Funnel
+
+
+
+Plain Text
+1
+Eligible Students
+2
+↓
+3
+Applied
+4
+↓
+5
+Shortlisted
+6
+↓
+7
+Interviewed
+8
+↓
+9
+Placed
+Show more lines
+Dashboard
+Stage	Count
+Eligible	1000
+Applied	850
+Shortlisted	400
+Interviewed	300
+Placed	220
+Outcome
+Placement performance becomes visible institution-wide.
+
+Journey 6: Recruiter Analytics
+Actor
+Industry Recruiter
+
+Goal
+Assess recruitment effectiveness.
+
+Flow
+
+
+
+Plain Text
+1
+Recruiter Dashboard
+2
+↓
+3
+Hiring Analytics
+4
+↓
+5
+Candidate Pipeline
+6
+↓
+7
+Offer Analytics
+8
+`
+Show more lines
+Metrics
+Applications Received
+Candidate Match Scores
+Offer Acceptance Rate
+Internship-to-Hire Conversion
+Example
+Metric	Value
+Applications	1200
+Interviews	250
+Hires	50
+Conversion Rate	4%
+Benefits
+✅ Improve recruitment strategy
+
+✅ Optimize hiring process
+
+Journey 7: Faculty & Academic Collaboration Analytics
+Actor
+Institution Admin
+
+Goal
+Measure industry-academia partnership effectiveness.
+
+Flow
+
+
+
+Plain Text
+1
+Collaboration Data
+2
+↓
+3
+Faculty Analytics
+4
+↓
+5
+Industry Participation
+6
+↓
+7
+Impact Dashboard
+Show more lines
+Metrics
+Faculty Engagement
+Faculty Internships
+FDP Participation
+Industry Mentorship Sessions
+Collaboration Metrics
+Research Projects
+Consultancy Engagements
+Workshops Conducted
+Outcome
+Measure collaboration success and impact.
+
+Journey 8: Industry Demand Analytics
+Actor
+Institution / Policymaker
+
+Goal
+Understand market demand trends.
+
+Flow
+
+
+
+Plain Text
+1
+Job Postings
+2
+↓
+3
+Skill Requirement Analysis
+4
+↓
+5
+Demand Trends
+6
+↓
+7
+Industry Reports
+Show more lines
+Analytics
+Most Demanded Skills
+AI
+Data Science
+Cloud
+Cyber Security
+Fast-Growing Roles
+Data Analyst
+Cloud Engineer
+AI Engineer
+Outcome
+Institutions align curriculum with market demand.
+
+Journey 9: Employability Analytics
+Actor
+Student & Institution
+
+Goal
+Predict placement success.
+
+Flow
+
+
+
+Plain Text
+1
+Skills
+2
++
+3
+Certifications
+4
++
+5
+Internships
+6
++
+7
+Projects
+8
+↓
+9
+Readiness Engine
+10
+↓
+11
+Employability Score
+Show more lines
+Example
+Factor	Contribution
+Skills	35%
+Internship	25%
+Certifications	20%
+Projects	20%
+Dashboard View
+
+
+
+Plain Text
+1
+Employability Score
+Show more lines
+87%
+
+Recommended Improvements:
+
+Complete Cloud Certification
+Add Industry Project Experience
+Journey 10: Executive & Policy Dashboard
+Actor
+Governing Body / Institution Leadership
+
+Goal
+Support strategic planning and policy decisions.
+
+Flow
+
+
+
+Plain Text
+1
+Institution Data
+2
+↓
+3
+Regional Analytics
+4
+↓
+5
+Executive Dashboard
+6
+↓
+7
+Decision Making
+Show more lines
+Key Metrics
+Education Metrics
+Student Readiness
+Placement Rate
+Internship Participation
+Industry Metrics
+Active Recruiters
+Hiring Demand
+Skill Trends
+Collaboration Metrics
+Research Projects
+FDP Programs
+Faculty Industry Engagement
+Analytics Lifecycle
+
+
+
+Plain Text
+1
+Data Collection
+2
+↓
+3
+Validation
+4
+↓
+5
+Aggregation
+6
+↓
+7
+Analytics Processing
+8
+↓
+9
+Dashboard Generation
+10
+↓
+11
+Actionable Insights
+12
+↓
+13
+Decision Making
+Show more lines
+Key User Stories
+Student Stories
+US-AN-01
+As a student, I want to monitor my skill development and employability readiness.
+
+US-AN-02
+As a student, I want recommendations based on my analytics data.
+
+Institution Stories
+US-AN-03
+As an institution administrator, I want visibility into student readiness and placement performance.
+
+US-AN-04
+As a placement officer, I want internship and recruitment analytics.
+
+US-AN-05
+As a faculty coordinator, I want collaboration impact analytics.
+
+Industry Stories
+US-AN-06
+As a recruiter, I want hiring analytics and candidate quality insights.
+
+Executive Stories
+US-AN-07
+As institutional leadership, I want strategic dashboards showing skill development, placements, and industry engagement.
+
+System Stories
+US-AN-08
+As the platform, I want to aggregate data from assessments, internships, placements, portfolios, and collaborations into a unified analytics model.
+
+US-AN-09
+As the platform, I want to generate predictive readiness and demand-trend insights.
+
+Recommended MVP Scope
+Phase 1 (Must Have)
+✅ Student Dashboard
+✅ Skill Readiness Analytics
+✅ Internship Analytics
+✅ Placement Analytics
+✅ Institution Dashboard
+✅ Standard Reports
+
+Phase 2 (Should Have)
+✅ Industry Demand Dashboard
+✅ Faculty Collaboration Analytics
+✅ Recruiter Analytics
+✅ Role-Based KPI Dashboards
+
+Phase 3 (Advanced)
+✅ Predictive Placement Analytics
+✅ AI-Powered Skill Demand Forecasting
+✅ Employability Risk Identification
+✅ Regional Workforce Insights
+✅ Executive Decision Intelligence
+
+Analytics Value Flow
+
+
+
+Plain Text
+1
+Skill Assessment
+2
+↓
+3
+Skill Mapping
+4
+↓
+5
+Learning Programs
+6
+↓
+7
+Internships
+8
+↓
+9
+Placements
+10
+↓
+11
+Digital Portfolio
+12
+↓
+13
+Analytics Engine
+14
+↓
+15
+Insights & Decisions      
+   

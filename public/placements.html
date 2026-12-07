@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SkillSetupIndia · Full-Time Placements & Career Drives</title>
+<meta name="description" content="Campus & lateral placement job drives with CTC, minimum CGPA eligibility, and skill mapping.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Mukta:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<script src="shared.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;font-family:'Mukta',sans-serif;color:#141430;background:#faf8f2}
+.job-card{background:#fff;border:1px solid #e7e4da;border-radius:16px;padding:24px;box-shadow:0 1px 2px rgba(20,20,48,.05);display:flex;flex-direction:column;justify-content:space-between;transition:.2s}
+.job-card:hover{border-color:#06038D;transform:translateY(-2px);box-shadow:0 10px 24px -8px rgba(20,20,48,.15)}
+</style>
+</head>
+<body>
+<div class="portal-layout">
+  <div id="navMount"></div>
+  <main class="portal-main">
+    <header class="portal-header">
+      <div>
+        <h1>National Placement & Career Portal</h1>
+        <div class="sub">Verified corporate hiring drives, CTC offers, and skill match scoring</div>
+      </div>
+      <a href="student.html" class="btn btn-ghost btn-sm"><i class="fa-solid fa-arrow-left"></i> My Dashboard</a>
+    </header>
+    <div class="portal-body">
+      <div class="card-grid" id="jobsGrid"></div>
+    </div>
+  </main>
+</div>
+
+<!-- Apply Modal -->
+<div class="modal-overlay" id="applyModal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h2>Apply for Placement Drive</h2>
+      <button class="modal-close" onclick="closeModal('applyModal')"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <form id="applyForm" onsubmit="handleApplySubmit(event)">
+      <div style="background:#fff1de;padding:14px;border-radius:10px;margin-bottom:16px">
+        <h4 id="mTitle" style="font:700 1.1rem 'Baloo 2',sans-serif;color:#33200a">Title</h4>
+        <p id="mCompany" style="font-size:.85rem;color:#5b5f73">Company · Location</p>
+      </div>
+      <input type="hidden" id="selectedJobId">
+      <input type="hidden" id="selectedIndUid">
+      <div class="form-group">
+        <label>Full Name</label>
+        <input id="apName" required placeholder="Aarav Sharma">
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input id="apEmail" type="email" required placeholder="aarav@college.edu">
+      </div>
+      <div class="form-group">
+        <label>Current CGPA</label>
+        <input id="apCGPA" type="number" step="0.1" required placeholder="e.g. 8.5" min="1" max="10">
+      </div>
+      <div class="form-group">
+        <label>Upload Verified Resume / Placement Credentials (PDF or Image)</label>
+        <input type="file" id="apFile" accept=".pdf,image/jpeg,image/png" required style="padding:8px">
+      </div>
+      <button class="btn btn-navy btn-block" type="submit"><i class="fa-solid fa-paper-plane"></i> Submit Application</button>
+    </form>
+  </div>
+</div>
+
+<script>
+let currentJobs = [];
+let appliedJobIds = new Set();
+let session = null;
+
+async function loadJobs() {
+  session = requireRole(['Student']);
+  if (!session) return;
+  renderNav('navMount', 'Placements');
+
+  try {
+    const [jobRes, appRes] = await Promise.all([
+      fetch('/api/postings?type=job'),
+      fetch(`/api/applications/student/${encodeURIComponent(session.uid)}`)
+    ]);
+    currentJobs = jobRes.ok ? await jobRes.json() : [];
+    const apps = appRes.ok ? await appRes.json() : [];
+    appliedJobIds = new Set(apps.map(a => a.job_id));
+    renderJobsGrid(currentJobs);
+  } catch (e) {
+    console.error('Failed to fetch jobs:', e);
+  }
+}
+
+function renderJobsGrid(list) {
+  const grid = document.getElementById('jobsGrid');
+  if (list.length === 0) {
+    grid.innerHTML = '<div class="empty-state"><p>No active placement drives found.</p></div>';
+    return;
+  }
+
+  grid.innerHTML = list.map(job => {
+    const isApplied = appliedJobIds.has(job.id);
+    return `
+      <div class="job-card">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
+            <span class="badge badge-navy" style="font-size:.85rem;padding:4px 12px">${escapeHtml(job.stipend_salary)}</span>
+            <span class="badge ${isApplied ? 'badge-saffron' : 'badge-green'}">${isApplied ? 'Applied' : 'Verified Drive'}</span>
+          </div>
+          <h3 style="font:700 1.2rem 'Baloo 2',sans-serif;margin:12px 0 4px">${escapeHtml(job.title)}</h3>
+          <p style="color:#5b5f73;font-size:.9rem;margin-bottom:12px"><i class="fa-solid fa-building"></i> ${escapeHtml(job.company_name)} · <i class="fa-solid fa-location-dot"></i> ${escapeHtml(job.location)}</p>
+          <p style="font-size:.85rem;color:#141430;margin-bottom:12px">${escapeHtml(job.description || 'Full-time campus & corporate recruitment drive.')}</p>
+          <p style="font-size:.82rem;color:#06038D;font-weight:600;margin-bottom:10px"><i class="fa-solid fa-graduation-cap"></i> ${escapeHtml(job.eligibility)}</p>
+          <div class="chip-row">
+            ${(Array.isArray(job.skills) ? job.skills : []).map(s=>`<span class="chip">${escapeHtml(s)}</span>`).join('')}
+          </div>
+        </div>
+        <div style="margin-top:22px">
+          <button class="btn ${isApplied ? 'btn-ghost' : 'btn-navy'} btn-sm btn-block" ${isApplied ? 'disabled' : ''} onclick="openApplyModal('${escapeHtml(job.id)}')">
+            <i class="fa-solid ${isApplied ? 'fa-circle-check' : 'fa-paper-plane'}"></i> ${isApplied ? 'Already Applied' : 'Apply for Placement Drive'}
+          </button>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function openApplyModal(id) {
+  if (!session) {
+    showToast('Please login to apply', 'warn');
+    return;
+  }
+  const job = currentJobs.find(x => x.id === id);
+  if (!job) return;
+  document.getElementById('selectedJobId').value = job.id;
+  document.getElementById('selectedIndUid').value = job.industry_uid || 'ind_demo';
+  document.getElementById('mTitle').textContent = job.title;
+  document.getElementById('mCompany').textContent = `${job.company_name} · ${job.location}`;
+  document.getElementById('apName').value = session.name || '';
+  document.getElementById('apEmail').value = session.email || '';
+  openModal('applyModal');
+}
+
+async function handleApplySubmit(e) {
+  e.preventDefault();
+  const jobId = document.getElementById('selectedJobId').value;
+  const indUid = document.getElementById('selectedIndUid').value;
+  const title = document.getElementById('mTitle').textContent;
+  const name = document.getElementById('apName').value;
+  const email = document.getElementById('apEmail').value;
+  const cgpa = document.getElementById('apCGPA').value;
+  const fileInput = document.getElementById('apFile');
+
+  if (!fileInput.files[0]) {
+    showToast('Please upload your resume/document', 'warn');
+    return;
+  }
+
+  showToast('Submitting application to industry recruiter...', 'info');
+
+  try {
+    const fd = new FormData();
+    fd.append('file', fileInput.files[0]);
+    const uploadRes = await fetch('/api/uploads', { method: 'POST', body: fd });
+    const uploadData = await uploadRes.json();
+    if (!uploadRes.ok || !uploadData.url) throw new Error(uploadData.error || 'Document upload failed');
+
+    const applyRes = await fetch('/api/applications/apply', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        jobId,
+        jobTitle: title,
+        industryUid: indUid,
+        studentUid: session.uid,
+        studentName: name,
+        studentEmail: email,
+        cgpa,
+        resumeUrl: uploadData.url
+      })
+    });
+
+    const applyData = await applyRes.json();
+    if (!applyRes.ok || !applyData.success) {
+      throw new Error(applyData.error || 'Application was not accepted');
+    }
+    if (applyData.success) {
+      appliedJobIds.add(jobId);
+      renderJobsGrid(currentJobs);
+      showToast('Placement application submitted to recruiter successfully!', 'ok');
+      closeModal('applyModal');
+      document.getElementById('applyForm').reset();
+    }
+  } catch (err) {
+    showToast(err.message || 'Failed to submit application', 'warn');
+  }
+}
+
+window.addEventListener('DOMContentLoaded', loadJobs);
+</script>
+</body>
+</html>

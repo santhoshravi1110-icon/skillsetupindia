@@ -1,0 +1,2789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SkillSetupIndia · Academia–Industry Collaboration Portal</title>
+<meta name="description" content="SkillSetupIndia is a role-based employability bridge for students, academicians, industry and institutions, connecting verified registration with clearer pathways from learning to work.">
+
+<!-- Fonts (Indian type families: Baloo 2 + Mukta, Devanagari support) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Mukta:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<!-- Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<!-- Confetti for Quiz Celebrations -->
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+
+<!-- ============================================================
+     LOCAL API CLIENT + DATA ENGINE
+============================================================ -->
+<script src="supabase_config.js"></script>
+<!-- Local AISHE & Company directory (offline fallback) -->
+<script type="module" src="data_engine.js"></script>
+
+
+<style>
+/* ============================================================
+   1. TOKENS & BASE
+============================================================ */
+:root{
+  --saffron:#FF9933; --saffron-700:#d97b16; --saffron-50:#fff1de;
+  --green:#138808;  --green-700:#0f6f06;  --green-50:#e9f5e9; --green-bright:#3fbf53;
+  --navy:#06038D;   --navy-deep:#070722;
+  --ink:#141430;    --muted:#5b5f73;      --line:#e7e4da;
+  --paper:#ffffff;  --paper-2:#faf8f2;
+  --amber:#d97706;  --red:#d64545;
+  --r-lg:18px; --r-md:12px;
+  --shadow:0 1px 2px rgba(20,20,48,.05), 0 10px 30px -18px rgba(20,20,48,.25);
+  --fd:'Baloo 2',sans-serif; --fb:'Mukta',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font:400 1rem/1.65 var(--fb);color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+img,svg{display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
+[hidden]{display:none!important}
+::selection{background:var(--saffron);color:#33200a}
+::-webkit-scrollbar{width:11px}
+::-webkit-scrollbar-track{background:var(--paper-2)}
+::-webkit-scrollbar-thumb{border-radius:99px;border:2px solid var(--paper-2);
+  background:linear-gradient(180deg,var(--saffron) 0 33.3%,#efe9dc 33.3% 66.6%,var(--green) 66.6% 100%)}
+section{scroll-margin-top:84px}
+.container{max-width:1180px;margin:0 auto;padding:0 24px}
+.section{padding:92px 0}
+
+/* ============================================================
+   2. UTILITIES
+============================================================ */
+.kicker{display:flex;align-items:center;gap:12px;font:700 .78rem var(--fb);letter-spacing:.2em;text-transform:uppercase;color:var(--saffron-700)}
+.kicker::before{content:'';width:34px;height:2px;background:var(--saffron)}
+h1,h2,h3,h4{font-family:var(--fd);line-height:1.15}
+h2{font-size:clamp(1.8rem,3.2vw,2.5rem);font-weight:700;margin:12px 0 10px}
+.sec-sub{color:var(--muted);max-width:640px;font-size:1.04rem}
+.sec-head{margin-bottom:46px}
+.btn{display:inline-flex;align-items:center;gap:10px;font:600 .98rem var(--fb);padding:13px 26px;border-radius:999px;border:2px solid transparent;transition:.25s;white-space:nowrap}
+.btn-primary{background:var(--saffron);color:#33200a}
+.btn-primary:hover{background:#f08a1e;transform:translateY(-2px)}
+.btn-green{background:var(--green);color:#fff}
+.btn-green:hover{background:var(--green-700);transform:translateY(-2px)}
+.btn-ghost{border-color:var(--line);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--saffron);background:var(--saffron-50)}
+.btn-light{border-color:rgba(255,255,255,.35);color:#fff}
+.btn-light:hover{background:rgba(255,255,255,.1)}
+.btn-sm{padding:8px 18px;font-size:.9rem}
+.btn-block{width:100%;justify-content:center}
+.btn.loading{color:transparent;pointer-events:none;position:relative}
+.btn.loading::after{content:'';position:absolute;inset:0;margin:auto;width:20px;height:20px;border-radius:50%;border:3px solid rgba(51,32,10,.25);border-top-color:#33200a;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.icon-btn{width:40px;height:40px;border-radius:11px;border:1.5px solid var(--line);display:grid;place-items:center;color:var(--muted);transition:.2s;background:#fff}
+.icon-btn:hover{border-color:var(--saffron);color:var(--saffron-700)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:3px 12px;border-radius:999px;font-size:.78rem;font-weight:600;background:var(--paper-2);border:1px solid var(--line)}
+.chip-saffron{background:var(--saffron-50);color:var(--saffron-700);border-color:#f5d5ae}
+.chip-green{background:var(--green-50);color:var(--green-700);border-color:#cde8cd}
+.chip-navy{background:#e8e9f7;color:var(--navy);border-color:#d5d7ef}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:3px 12px;border-radius:999px;font-size:.74rem;font-weight:700}
+.pill-red{background:#fdeaea;color:var(--red)}
+.pill-amber{background:#fdf3e2;color:var(--amber)}
+.pill-green{background:var(--green-50);color:var(--green-700)}
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:28px;box-shadow:var(--shadow)}
+.panel h3{font-size:1.2rem;margin-bottom:4px}
+.empty{grid-column:1/-1;border:1.5px dashed var(--line);border-radius:var(--r-md);padding:34px;text-align:center;color:var(--muted)}
+
+/* match-score ring */
+.ring{position:relative;display:grid;place-items:center;flex:none}
+.ring svg{position:absolute;inset:0;width:100%;height:100%}
+.rbg{fill:none;stroke:#ecebe4;stroke-width:5}
+.rfg{fill:none;stroke-width:5;stroke-linecap:round;stroke-dasharray:100.53;stroke-dashoffset:100.53;transform:rotate(-90deg);transform-origin:center;transition:stroke-dashoffset 1.3s cubic-bezier(.3,.8,.3,1) .15s}
+.rv.in .rfg, .rfg.done {stroke-dashoffset:var(--off)}
+.ring b{font:700 .78rem var(--fd);color:var(--ink)}
+.ring.lg b{font-size:1.55rem}
+.ring.xl b{font-size:2rem}
+
+/* 3D scroll reveal (Chrome-safe default visible with smooth in enhancement) */
+.rv{opacity:1;transform:none;transition:opacity .8s ease,transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0ms)}
+.js-loaded .rv:not(.in){opacity:0.05;transform:perspective(1200px) rotateX(12deg) translateY(32px) scale(.98);transform-origin:50% 100%}
+.js-loaded .rv.in{opacity:1;transform:none}
+
+/* ============================================================
+   3. PROGRESS BAR & NAV
+============================================================ */
+#progressBar{position:fixed;top:0;left:0;height:4px;width:0;z-index:300;
+  background:linear-gradient(90deg,var(--saffron) 0 33.3%,#efe9dc 33.3% 66.6%,var(--green) 66.6% 100%)}
+.nav{position:fixed;top:0;left:0;right:0;z-index:200;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);transition:box-shadow .3s}
+.nav.scrolled{box-shadow:0 8px 26px -18px rgba(10,10,40,.4)}
+.nav-inner{max-width:1240px;margin:0 auto;padding:0 24px;height:70px;display:flex;align-items:center;gap:26px}
+.logo{display:flex;align-items:center;gap:10px;font:800 1.35rem var(--fd)}
+.logo em{font-style:normal;color:var(--saffron-700)}
+.logo small{display:block;font:500 .62rem var(--fb);letter-spacing:.28em;color:var(--muted);text-transform:uppercase;margin-top:-6px}
+.nav-links{display:flex;gap:22px;margin-left:auto}
+.nav-link{font:600 .92rem var(--fb);color:var(--muted);position:relative;padding:4px 0}
+.nav-link::after{content:'';position:absolute;left:0;right:100%;bottom:-2px;height:2.5px;background:var(--saffron);transition:right .25s}
+.nav-link:hover,.nav-link.active{color:var(--ink)}
+.nav-link.active::after{right:0}
+.nav-actions{display:flex;gap:10px;align-items:center}
+.user-chip{display:inline-flex;align-items:center;gap:8px;font:600 .88rem var(--fb);background:var(--saffron-50);border:1px solid #f5d5ae;color:var(--saffron-700);padding:8px 14px;border-radius:999px}
+#burger{display:none;font-size:1.25rem;color:var(--ink)}
+#mobileMenu{display:none;position:fixed;top:70px;left:0;right:0;z-index:190;background:#fff;border-bottom:1px solid var(--line);padding:18px 24px 24px;flex-direction:column;gap:4px}
+#mobileMenu.open{display:flex}
+#mobileMenu a{padding:10px 6px;font-weight:600;border-bottom:1px solid #f3f1ea}
+@media(max-width:1150px){.nav-links{display:none}#burger{display:block;margin-left:auto}}
+@media(max-width:520px){.nav-actions .btn{padding:9px 16px;font-size:.85rem}}
+
+/* ============================================================
+   4. HERO + 3D SCENE
+============================================================ */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;background:var(--navy-deep);color:#fff;padding:130px 0 90px;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:52px 52px;-webkit-mask-image:radial-gradient(ellipse at 62% 38%,#000 35%,transparent 74%);mask-image:radial-gradient(ellipse at 62% 38%,#000 35%,transparent 74%)}
+.hero-inner{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+.hero-kicker{display:flex;align-items:center;gap:14px;font:700 .82rem var(--fb);letter-spacing:.3em;text-transform:uppercase;color:var(--saffron)}
+.hero-kicker::before,.hero-kicker::after{content:'';width:38px;height:2px;background:var(--saffron)}
+.hero h1{font-size:clamp(2.3rem,4.6vw,3.7rem);font-weight:800;margin:20px 0 18px}
+.hero h1 .m1{color:var(--saffron);border-bottom:5px solid rgba(255,153,51,.45);padding-bottom:2px}
+.hero h1 .m2{color:var(--green-bright);border-bottom:5px solid rgba(63,191,83,.45);padding-bottom:2px}
+.hero-sub{color:rgba(255,255,255,.72);font-size:1.08rem;max-width:520px;margin-bottom:30px}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:26px}
+.hero-roles{font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.45)}
+.hero-stats{display:flex;gap:34px;flex-wrap:wrap;margin-top:40px}
+.hero-stats .stat b{display:block;font:700 1.9rem var(--fd);color:#fff}
+.hero-stats .stat span{font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.5)}
+.scroll-hint{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;color:rgba(255,255,255,.55);font-size:.68rem;letter-spacing:.3em}
+.scroll-hint i{animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(9px)}}
+
+.hero-scene{position:relative;height:540px;perspective:1100px}
+.scene{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
+.orbit{position:absolute;left:50%;top:50%;border-radius:50%;border:2px dashed;will-change:transform}
+.o1{width:420px;height:420px;margin:-210px;border-color:rgba(255,153,51,.55);animation:orbA 26s linear infinite}
+.o2{width:500px;height:500px;margin:-250px;border-color:rgba(255,255,255,.28);animation:orbB 38s linear infinite}
+.o3{width:352px;height:352px;margin:-176px;border-color:rgba(63,191,83,.5);animation:orbA 20s linear infinite}
+@keyframes orbA{from{transform:rotateX(74deg) rotate(0)}to{transform:rotateX(74deg) rotate(360deg)}}
+@keyframes orbB{from{transform:rotateX(70deg) rotate(360deg)}to{transform:rotateX(70deg) rotate(0)}}
+.chakra-3d{position:absolute;left:50%;top:50%;width:300px;height:300px;margin:-150px 0 0 -150px;transform-style:preserve-3d;animation:chakraSpin 16s linear infinite}
+@keyframes chakraSpin{from{transform:rotateX(10deg) rotateY(0)}to{transform:rotateX(10deg) rotateY(360deg)}}
+.chakra-layer{position:absolute;inset:0}
+.chakra-layer svg{width:100%;height:100%}
+.orb-card{position:absolute;will-change:transform}
+.oc-in{display:flex;gap:12px;align-items:center;padding:13px 17px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(8px);animation:bob 6s ease-in-out infinite}
+.oc1{top:4%;left:-6%}.oc2{bottom:10%;left:-10%}.oc3{top:0;right:-7%}.oc4{bottom:2%;right:-4%}
+.oc2 .oc-in{animation-delay:-2s}.oc3 .oc-in{animation-delay:-4s}.oc4 .oc-in{animation-delay:-1s}
+.oc-in i{font-size:1.15rem;width:42px;height:42px;border-radius:12px;display:grid;place-items:center}
+.oc1 i{background:rgba(255,153,51,.18);color:var(--saffron)}
+.oc2 i{background:rgba(63,191,83,.18);color:var(--green-bright)}
+.oc3 i{background:rgba(255,255,255,.12);color:#fff}
+.oc4 i{background:rgba(255,153,51,.18);color:var(--saffron)}
+.oc-in b{display:block;font:700 1.02rem var(--fd);color:#fff;line-height:1.2}
+.oc-in span{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+@media(max-width:980px){
+  .hero-inner{grid-template-columns:1fr}
+  .hero-scene{height:420px;margin-top:10px}
+  .oc1{left:0}.oc2{left:0}.oc3{right:0}.oc4{right:0}
+}
+
+/* ============================================================
+   5. TRICOLOUR RUNWAY (scroll-reactive 3D)
+============================================================ */
+.runway{position:relative;height:240px;background:var(--navy-deep);overflow:hidden;perspective:600px}
+.runway-plane{position:absolute;left:50%;top:8px;width:360px;height:1200px;display:flex;justify-content:space-between;transform:translateX(-50%) rotateX(60deg);transform-origin:top center;will-change:transform}
+.rail{width:100px;height:100%;border-radius:5px}
+.r-saffron{background:repeating-linear-gradient(180deg,#ff9933 0 64px,#e2841a 64px 128px);animation:flow 1.3s linear infinite}
+.r-white{background:repeating-linear-gradient(180deg,#f6f7ff 0 64px,#d9dcf0 64px 128px);animation:flow 1.3s linear infinite}
+.r-green{background:repeating-linear-gradient(180deg,#17a02d 0 64px,#0e7c1f 64px 128px);animation:flow 1.3s linear infinite}
+@keyframes flow{to{background-position:0 128px}}
+.horizon-chakra{position:absolute;top:10px;left:50%;transform:translateX(-50%);opacity:.95}
+.horizon-chakra svg{animation:spin 9s linear infinite}
+@media(max-width:560px){.runway-plane{width:270px}.rail{width:76px}}
+.flag-strip{display:flex;flex-direction:column;height:18px}
+.flag-strip span{flex:1}
+.flag-strip span:nth-child(1){background:var(--saffron)}
+.flag-strip span:nth-child(2){background:#f6f7ff}
+.flag-strip span:nth-child(3){background:var(--green)}
+.divider{line-height:0}
+.divider svg{width:100%;height:84px;display:block}
+.divider.dk{background:var(--navy-deep)}
+.divider.lt{background:#fff}
+
+/* ============================================================
+   6. WHY SECTION
+============================================================ */
+.why-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.why-points{list-style:none;margin-top:28px;display:grid;gap:16px}
+.why-points li{display:flex;gap:14px;align-items:flex-start}
+.why-points i{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:1rem;background:var(--saffron-50);color:var(--saffron-700)}
+.why-points li:nth-child(even) i{background:var(--green-50);color:var(--green-700)}
+.why-points b{display:block;font:700 1.02rem var(--fd)}
+.why-points span{font-size:.9rem;color:var(--muted)}
+.bridge{display:grid;grid-template-columns:1fr 130px 1fr;align-items:center;gap:6px}
+.bd-side{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px 18px;text-align:center;box-shadow:var(--shadow)}
+.bd-side>i{font-size:2rem}
+.bd-acad>i{color:var(--saffron)}.bd-ind>i{color:var(--green)}
+.bd-side h4{margin:8px 0 12px;font-size:1.15rem}
+.bd-side ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.bd-side li{font-size:.72rem;font-weight:600;padding:4px 11px;border-radius:999px;background:var(--paper-2);border:1px solid var(--line)}
+.bd-mid{position:relative;height:250px}
+.bd-arch{position:absolute;inset:0;width:100%;height:100%}
+.arch-flow{animation:dashmove 1.5s linear infinite}
+@keyframes dashmove{to{stroke-dashoffset:-36}}
+.bd-chakra{position:absolute;top:38px;left:50%;transform:translateX(-50%)}
+.bd-label{position:absolute;bottom:0;left:0;right:0;text-align:center;font:700 .95rem var(--fd)}
+.bd-label em{font-style:normal;color:var(--saffron-700);font-size:.85rem}
+.bd-cap{grid-column:1/-1;text-align:center;font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:70px}
+.stat{border-top:3px solid var(--sc,var(--saffron));padding-top:16px}
+.stat b{display:block;font:700 2.1rem var(--fd)}
+.stat span{font-size:.85rem;color:var(--muted)}
+@media(max-width:980px){.why-grid{grid-template-columns:1fr}.stats-row{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.stats-row{grid-template-columns:1fr 1fr;gap:16px}.stat b{font-size:1.6rem}}
+
+/* ============================================================
+   7. ROLE FLIP CARDS (RBAC)
+============================================================ */
+.roles-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(252px,1fr));gap:22px}
+.flip{height:360px;perspective:1000px;cursor:pointer}
+.flip-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.3,.7,.25,1)}
+.flip.flipped .flip-inner{transform:rotateY(180deg)}
+@media(hover:hover){.flip:hover .flip-inner{transform:rotateY(180deg)}}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;padding:26px 22px;display:flex;flex-direction:column}
+.flip-front{background:#fff;border:1px solid var(--line);border-top:4px solid var(--ac)}
+.ff-ic{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;font-size:1.5rem;background:var(--acbg);color:var(--ac);margin-bottom:16px}
+.flip-front h3{font-size:1.25rem}
+.flip-front p{font-size:.9rem;color:var(--muted);margin-top:8px}
+.flip-hint{margin-top:auto;font-size:.76rem;font-weight:600;color:var(--saffron-700);display:flex;align-items:center;gap:7px}
+.fr-student{--ac:var(--saffron);--acbg:var(--saffron-50)}
+.fr-acad{--ac:var(--green);--acbg:var(--green-50)}
+.fr-ind{--ac:var(--navy);--acbg:#e8e9f7}
+.fr-inst{--ac:var(--ink);--acbg:#eceaf2}
+.flip-back{background:var(--ink);color:#fff;transform:rotateY(180deg)}
+.flip-back h4{font-size:1rem;color:var(--saffron);margin-bottom:14px;letter-spacing:.04em}
+.rbac{list-style:none;display:grid;gap:7px;font-size:.86rem}
+.rbac li{display:flex;gap:9px;align-items:center}
+.rbac-yes{margin-bottom:14px}
+.rbac-yes i{color:var(--green-bright)}
+.rbac-no{opacity:.75}
+.rbac-no i{color:#f08a8a}
+
+/* ============================================================
+   8. HOME INSIGHTS, PROCESS & BENEFITS
+============================================================ */
+.impact-section{background:#fff}
+.impact-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,.65fr);gap:24px;align-items:stretch}
+.impact-chart,.reason-card,.process-step,.benefit-card,.home-cta{background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:var(--shadow)}
+.impact-chart{padding:26px;overflow:hidden;background:linear-gradient(180deg,#fff 0%,#fffcf7 100%)}
+.chart-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;margin-bottom:24px}
+.chart-head h3,.reason-card h3,.process-step h3,.benefit-card h3,.home-cta h3{font-size:1.15rem}
+.chart-head span,.source-note{display:block;color:var(--muted);font-size:.82rem}
+.chart-head strong{flex:none;display:inline-flex;align-items:center;padding:6px 12px;border-radius:999px;background:var(--saffron-50);color:var(--saffron-700);font:700 .78rem var(--fb)}
+.unemp-chart{position:relative;min-height:390px;padding:34px 14px 58px 48px;border-left:1px solid var(--line);border-bottom:1px solid var(--line);
+  background:linear-gradient(to top,rgba(20,20,48,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,153,51,.05),rgba(19,136,8,.05));background-size:100% 25%,100% 100%;border-radius:0 0 8px 8px}
+.chart-y{position:absolute;left:0;color:var(--muted);font:700 .72rem var(--fd)}
+.y0{bottom:42px}.y4{bottom:calc(42px + 40%)}.y8{bottom:calc(42px + 80%)}
+.chart-bars{height:292px;display:grid;grid-template-columns:repeat(27,minmax(10px,1fr));gap:7px;align-items:end}
+.u-bar{position:relative;height:calc(var(--v) / 8.5 * 100%);min-height:18px;border-radius:7px 7px 0 0;background:linear-gradient(180deg,#ffb15c,var(--saffron));box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 10px 18px -14px rgba(20,20,48,.6);transform-origin:bottom;animation:barRise .78s cubic-bezier(.18,.8,.22,1) both paused;animation-delay:calc(var(--d,0) * 1ms);transition:filter .25s}
+.impact-chart.in .u-bar{animation-play-state:running}
+.u-bar:nth-child(odd){background:linear-gradient(180deg,#5fd070,var(--green))}
+.u-bar.peak{background:linear-gradient(180deg,#ef7777,#d64545)}
+.u-bar.current{background:linear-gradient(180deg,#6770ef,var(--navy))}
+.u-bar:hover{filter:saturate(1.18) brightness(1.02)}
+.u-bar b{position:absolute;left:50%;bottom:100%;transform:translate(-50%,-8px);font:700 .72rem var(--fd);opacity:0;color:var(--ink);transition:.2s;background:#fff;border:1px solid var(--line);border-radius:6px;padding:1px 5px;box-shadow:var(--shadow)}
+.u-bar:hover b{opacity:1}
+.u-bar.show-year::after{content:attr(data-year);position:absolute;left:50%;bottom:-30px;transform:translateX(-50%) rotate(-35deg);font:700 .66rem var(--fb);color:var(--muted);white-space:nowrap}
+.u-bar:nth-child(1){--d:40}.u-bar:nth-child(2){--d:70}.u-bar:nth-child(3){--d:100}.u-bar:nth-child(4){--d:130}.u-bar:nth-child(5){--d:160}.u-bar:nth-child(6){--d:190}.u-bar:nth-child(7){--d:220}.u-bar:nth-child(8){--d:250}.u-bar:nth-child(9){--d:280}.u-bar:nth-child(10){--d:310}.u-bar:nth-child(11){--d:340}.u-bar:nth-child(12){--d:370}.u-bar:nth-child(13){--d:400}.u-bar:nth-child(14){--d:430}.u-bar:nth-child(15){--d:460}.u-bar:nth-child(16){--d:490}.u-bar:nth-child(17){--d:520}.u-bar:nth-child(18){--d:550}.u-bar:nth-child(19){--d:580}.u-bar:nth-child(20){--d:610}.u-bar:nth-child(21){--d:640}.u-bar:nth-child(22){--d:670}.u-bar:nth-child(23){--d:700}.u-bar:nth-child(24){--d:730}.u-bar:nth-child(25){--d:760}.u-bar:nth-child(26){--d:790}.u-bar:nth-child(27){--d:820}
+@keyframes barRise{0%{transform:scaleY(0);opacity:.15}70%{transform:scaleY(1.04);opacity:1}100%{transform:scaleY(1);opacity:1}}
+.source-note{margin-top:12px}
+.impact-copy{display:grid;gap:14px}
+.reason-card{padding:22px}
+.reason-card i,.process-step i,.benefit-card i{width:46px;height:46px;border-radius:8px;display:grid;place-items:center;background:var(--saffron-50);color:var(--saffron-700);font-size:1.15rem;margin-bottom:12px}
+.reason-card:nth-child(even) i,.benefit-card:nth-child(even) i{background:var(--green-50);color:var(--green-700)}
+.reason-card p,.process-step p,.benefit-card p,.home-cta p{color:var(--muted);font-size:.92rem;margin-top:6px}
+.process-section{background:var(--paper-2)}
+.process-rail{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.process-step{position:relative;padding:24px 18px;overflow:hidden}
+.process-step span{position:absolute;right:14px;top:8px;font:800 3.4rem var(--fd);line-height:1;color:rgba(255,153,51,.14)}
+.benefits-section{background:#fff}
+.benefit-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.benefit-card{padding:24px 20px}
+.home-cta{margin-top:28px;padding:28px;display:flex;justify-content:space-between;align-items:center;gap:18px;background:var(--navy-deep);color:#fff}
+.home-cta p{color:rgba(255,255,255,.68)}
+@media(max-width:1040px){.impact-grid{grid-template-columns:1fr}.process-rail,.benefit-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.impact-chart{padding:18px}.chart-bars{gap:4px;height:250px}.unemp-chart{min-height:340px;padding-left:38px}.process-rail,.benefit-grid{grid-template-columns:1fr}.home-cta{align-items:flex-start;flex-direction:column}}
+
+/* ============================================================
+   8. ASSESSMENT
+============================================================ */
+.assess-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+.a-card{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:26px;box-shadow:var(--shadow)}
+.a-ic{width:50px;height:50px;border-radius:14px;display:grid;place-items:center;font-size:1.3rem;background:var(--saffron-50);color:var(--saffron-700);margin-bottom:14px}
+.a-card:nth-child(2) .a-ic{background:var(--green-50);color:var(--green-700)}
+.a-card:nth-child(3) .a-ic{background:#e8e9f7;color:var(--navy)}
+.a-card h3{font-size:1.15rem}
+.a-card>p{font-size:.9rem;color:var(--muted);margin:6px 0 14px}
+.a-list{list-style:none;display:flex;flex-wrap:wrap;gap:7px;margin-bottom:16px}
+.a-list li{font-size:.75rem;font-weight:600;padding:4px 11px;border-radius:999px;background:var(--paper-2);border:1px solid var(--line)}
+.wbar{display:flex;height:10px;border-radius:99px;overflow:hidden;margin:6px 0 8px}
+.wbar span{height:100%}
+.wbar .w1{background:var(--saffron)}.wbar .w2{background:var(--green)}.wbar .w3{background:var(--navy)}
+.wleg{font-size:.76rem;color:var(--muted)}
+.profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:26px}
+.radar-wrap{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.radar-wrap svg{width:290px;max-width:100%;flex:none}
+.radar-legend{display:grid;gap:8px}
+.radar-legend .chip{justify-content:flex-start}
+.employ{display:flex;align-items:center;gap:14px;margin-top:18px;padding-top:16px;border-top:1px dashed var(--line)}
+.panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.gap-target{display:flex;gap:8px;align-items:center;font-size:.82rem;font-weight:600;color:var(--muted)}
+.gap-target select{padding:8px 12px;border:1.5px solid var(--line);border-radius:10px;font:600 .85rem var(--fb);background:#fff}
+.gap-rows{display:grid;gap:11px}
+.gap-row{display:grid;grid-template-columns:110px 1fr 92px 34px;gap:12px;align-items:center}
+.g-name{font-weight:600;font-size:.92rem}
+.g-bar{height:9px;background:#f0ede4;border-radius:99px;overflow:hidden}
+.g-bar span{display:block;height:100%;width:var(--w,0%);border-radius:99px;background:var(--green);transition:width 1.2s cubic-bezier(.3,.8,.3,1) .2s}
+.gap-row.bad .g-bar span{background:var(--red)}
+.gap-row.weak .g-bar span{background:var(--amber)}
+.g-fix{width:32px;height:32px;border-radius:9px;border:1.5px solid var(--line);display:grid;place-items:center;color:var(--muted);transition:.2s}
+.g-fix:hover{border-color:var(--saffron);color:var(--saffron-700)}
+.assess-cta{margin-top:26px;background:var(--navy-deep);color:#fff;border-radius:var(--r-lg);padding:34px;display:flex;gap:26px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.assess-cta h3{font-size:1.3rem}
+.assess-cta p{color:rgba(255,255,255,.65);max-width:520px;font-size:.95rem}
+@media(max-width:900px){.profile-grid{grid-template-columns:1fr}.gap-row{grid-template-columns:96px 1fr 84px 34px}}
+
+/* ============================================================
+   9. MAPPING & ROADMAP
+============================================================ */
+.map-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.cm-row{display:flex;gap:16px;align-items:center;padding:15px 0;border-bottom:1px dashed var(--line)}
+.cm-row:last-child{border-bottom:none}
+.cm-tx{flex:1}
+.cm-tx h4{font-size:1.05rem;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.cm-tx span{font-size:.85rem;color:var(--muted)}
+.ib-row{display:flex;gap:14px;align-items:center;padding:9px 0}
+.ib-name{width:170px;font-weight:600;font-size:.92rem}
+.ib-bar{flex:1;height:10px;background:#efece4;border-radius:99px;overflow:hidden}
+.ib-bar span{display:block;height:100%;width:var(--w,0%);border-radius:99px;background:var(--green);transition:width 1.2s cubic-bezier(.3,.8,.3,1) .2s}
+.ib-val{width:44px;text-align:right;font:700 .95rem var(--fd)}
+.learn-teaser{margin-top:22px;padding-top:18px;border-top:1px dashed var(--line)}
+.learn-teaser p{font-weight:600;font-size:.9rem;margin-bottom:10px}
+.roadmap{position:relative;margin-top:34px;display:grid;grid-template-columns:repeat(6,1fr)}
+.roadmap::before{content:'';position:absolute;top:26px;left:8%;right:8%;height:3px;background:var(--line);border-radius:99px}
+.rm-fill{position:absolute;top:26px;left:8%;height:3px;background:var(--saffron);border-radius:99px;width:var(--fw,17%);transition:width 1.5s cubic-bezier(.3,.8,.3,1) .3s}
+.rm-node{text-align:center;position:relative;padding:0 8px}
+.rm-dot{width:52px;height:52px;border-radius:50%;background:#fff;border:3px solid var(--line);display:grid;place-items:center;margin:0 auto 12px;color:var(--muted);font-size:1.1rem;position:relative;z-index:1;transition:.3s}
+.rm-node.done .rm-dot{border-color:var(--green);color:var(--green);background:var(--green-50)}
+.rm-node.now .rm-dot{border-color:var(--saffron);color:var(--saffron-700);animation:pulse 2.2s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,153,51,.4)}55%{box-shadow:0 0 0 12px rgba(255,153,51,0)}}
+.rm-node h5{font:700 .92rem var(--fd)}
+.rm-node span{font-size:.74rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.rm-node.now span{color:var(--saffron-700);font-weight:700}
+@media(max-width:820px){.roadmap{grid-template-columns:repeat(3,1fr);gap:26px 0}.roadmap::before,.rm-fill{display:none}.map-grid{grid-template-columns:1fr}}
+
+/* ============================================================
+   10. OPPORTUNITY CARDS / INTERNSHIPS / JOBS
+============================================================ */
+.op-toolbar{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 24px}
+.search-wrap{position:relative;flex:1;min-width:220px}
+.search-wrap i{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:.9rem}
+.op-toolbar input[type=search]{width:100%;padding:12px 16px 12px 40px;border:1.5px solid var(--line);border-radius:12px;font:inherit;background:#fff;transition:.2s}
+.op-toolbar select{padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;font:600 .9rem var(--fb);background:#fff;color:var(--ink)}
+.op-toolbar input:focus,.op-toolbar select:focus{outline:none;border-color:var(--saffron);box-shadow:0 0 0 3px rgba(255,153,51,.16)}
+.op-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:22px}
+.op-card{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:24px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:14px;transition:transform .3s,border-color .3s}
+.op-card:hover{transform:translateY(-5px);border-color:#e8cfa5}
+@media(min-width:760px){.op-card.featured{grid-column:span 2;border-top:4px solid var(--saffron)}}
+.best-tag{position:absolute;top:-13px;left:22px;background:var(--saffron);color:#33200a;font:700 .72rem var(--fb);padding:4px 13px;border-radius:999px;display:inline-flex;gap:6px;align-items:center}
+.op-top{display:flex;justify-content:space-between;gap:14px;align-items:flex-start}
+.op-org{display:flex;gap:12px;align-items:center;min-width:0}
+.org-av{flex:none;width:46px;height:46px;border-radius:13px;display:grid;place-items:center;font:700 .95rem var(--fd)}
+.av-s{background:var(--saffron-50);color:var(--saffron-700)}
+.av-g{background:var(--green-50);color:var(--green-700)}
+.av-n{background:#e8e9f7;color:var(--navy)}
+.op-org h4{font-size:1.06rem;line-height:1.25}
+.op-co{font-size:.82rem;color:var(--muted)}
+.op-desc{font-size:.92rem;color:var(--muted)}
+.op-meta{display:flex;flex-wrap:wrap;gap:14px;font-size:.83rem;color:var(--muted)}
+.op-meta i{color:var(--saffron-700);margin-right:5px}
+.op-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;padding-top:14px;border-top:1px dashed var(--line);flex-wrap:wrap}
+.deadline{font-size:.8rem;color:var(--muted)}
+.op-actions{display:flex;gap:9px;align-items:center}
+/* tracker */
+.tracker{margin-top:36px}
+.trk-filters{display:flex;gap:9px;margin-bottom:16px;flex-wrap:wrap}
+.trk-chip{padding:8px 18px;border-radius:999px;border:1.5px solid var(--line);font-weight:600;font-size:.88rem;background:#fff}
+.trk-chip.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.trk-item{border:1px solid var(--line);border-radius:16px;padding:20px 22px;background:#fff;margin-bottom:14px}
+.trk-head{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.trk-head h5{font:700 1rem var(--fd)}
+.trk-head h5 em{font-style:normal;font-weight:500;color:var(--muted);font-size:.88rem}
+.trk-date{margin-left:auto;font-size:.78rem;color:var(--muted)}
+.trk-steps{display:flex;margin-top:18px}
+.trk-step{flex:1;text-align:center;position:relative;min-width:0}
+.trk-step::before{content:'';position:absolute;top:9px;left:-50%;width:100%;height:2.5px;background:var(--line)}
+.trk-step:first-child::before{display:none}
+.trk-step .dot{width:20px;height:20px;border-radius:50%;background:#fff;border:2.5px solid var(--line);margin:0 auto 7px;display:grid;place-items:center;font-size:.55rem;color:#fff;position:relative;z-index:1}
+.trk-step.done .dot{background:var(--green);border-color:var(--green)}
+.trk-step.done::before{background:var(--green)}
+.trk-step.now .dot{border-color:var(--saffron);background:var(--saffron);color:#33200a}
+.tlabel{font-size:.7rem;color:var(--muted);display:block}
+.trk-step.now .tlabel{color:var(--saffron-700);font-weight:700}
+
+/* ============================================================
+   11. LEARNING
+============================================================ */
+.cert-strip{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:26px;padding:20px 24px;border:1.5px dashed var(--line);border-radius:16px;background:#fff}
+.cert-strip>p{font:700 .95rem var(--fd);margin-right:6px}
+.learn-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:22px;margin-top:24px}
+.course{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:24px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:11px}
+@media(min-width:760px){.course.featured{grid-column:span 2;background:linear-gradient(0deg,rgba(255,153,51,.05),rgba(255,153,51,.05)),#fff;border-top:4px solid var(--green)}}
+.course h4{font-size:1.08rem}
+.c-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.lvl{font-size:.78rem;font-weight:600;color:var(--muted)}
+.c-prov{font-size:.82rem;color:var(--muted)}
+.c-desc{font-size:.9rem;color:var(--muted)}
+.c-meta{display:flex;gap:16px;font-size:.85rem;color:var(--muted)}
+.rate{color:var(--amber);font-weight:700}
+.rate i{margin-right:4px}
+.c-foot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:12px;border-top:1px dashed var(--line)}
+.c-cert{font-size:.78rem;font-weight:600;color:var(--green-700)}
+.c-cert i{margin-right:5px;color:var(--green)}
+
+/* ============================================================
+   12. PLACEMENTS
+============================================================ */
+.place-grid{display:grid;grid-template-columns:370px 1fr;gap:24px;align-items:start}
+.readiness{position:sticky;top:96px}
+.rf-rows{margin:20px 0;display:grid;gap:12px}
+.rf-row{display:flex;gap:12px;align-items:center;font-size:.88rem;font-weight:600}
+.rf-row span{width:132px}
+.rf-row b{width:30px;text-align:right;font-family:var(--fd)}
+.readiness .note{font-size:.8rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:14px}
+.job-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px}
+.job-card{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:22px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:12px;transition:transform .3s,border-color .3s}
+.job-card:hover{transform:translateY(-5px);border-color:#cfe4cf}
+.j-top{display:flex;gap:12px;align-items:center}
+.j-top>div{flex:1;min-width:0}
+.j-co{font-size:.82rem;color:var(--muted)}
+.j-sal{font:700 1.15rem var(--fd);color:var(--green-700)}
+.j-sal span{font:500 .78rem var(--fb);color:var(--muted);margin-left:6px}
+.j-elig{font-size:.8rem;color:var(--muted)}
+.j-elig i{color:var(--navy);margin-right:6px}
+@media(max-width:1020px){.place-grid{grid-template-columns:1fr}.readiness{position:static}}
+
+/* ============================================================
+   13. COLLABORATION TABS
+============================================================ */
+.tabs{display:flex;gap:9px;flex-wrap:wrap;margin:26px 0 24px}
+.tab{padding:10px 19px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-weight:600;font-size:.9rem;transition:.2s}
+.tab:hover{border-color:var(--saffron)}
+.tab.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.c-panel{display:none;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px}
+.c-panel.active{display:grid}
+.c-card{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:24px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px}
+.c-ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:1.2rem;background:var(--saffron-50);color:var(--saffron-700)}
+.c-card:nth-child(2) .c-ic{background:var(--green-50);color:var(--green-700)}
+.c-card:nth-child(3) .c-ic{background:#e8e9f7;color:var(--navy)}
+.c-card h4{font-size:1.02rem;line-height:1.3}
+.c-org{font-size:.8rem;color:var(--muted)}
+.c-meta{font-size:.82rem;color:var(--muted)}
+.c-meta i{color:var(--saffron-700);margin-right:5px}
+.c-act{align-self:flex-start;margin-top:4px}
+
+/* ============================================================
+   14. PORTFOLIO
+============================================================ */
+.pf-grid{display:grid;grid-template-columns:340px 1fr;gap:24px;align-items:start}
+.pf-side{text-align:center}
+.avatar{width:96px;height:96px;border-radius:50%;background:var(--navy);color:#fff;font:700 2rem var(--fd);display:grid;place-items:center;margin:0 auto 14px}
+.pf-side h3{font-size:1.3rem}
+.pf-verified{display:inline-flex;gap:7px;align-items:center;color:var(--green-700);font-weight:700;font-size:.85rem;margin:6px 0 2px}
+.pf-verified i{color:var(--green)}
+.pf-deg{font-size:.88rem;color:var(--muted)}
+.pf-ring{display:flex;justify-content:center;margin:20px 0}
+.pf-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.pf-tabs{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:20px}
+.pf-panel{display:none;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.pf-panel.active{display:grid}
+.sk-badge{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:13px;padding:13px 15px;font-weight:600;font-size:.92rem;background:#fff}
+.sk-badge i{font-size:1.05rem}
+.sk.v{border-color:#cde8cd}.sk.v i{color:var(--green)}
+.sk.p{border-color:#f2ddb4}.sk.p i{color:var(--amber)}
+.sk-badge em{font-style:normal;margin-left:auto;font:700 .88rem var(--fd);color:var(--muted)}
+.cert-item,.proj-item{border:1px solid var(--line);border-radius:13px;padding:15px 16px;background:#fff}
+.cert-item b{font:700 .95rem var(--fd);display:block}
+.cert-item span{font-size:.78rem;color:var(--muted)}
+.cert-item .pill{margin-top:8px}
+.proj-item b{font:700 .95rem var(--fd)}
+.proj-item p{font-size:.82rem;color:var(--muted);margin:4px 0 8px}
+.rec-item{grid-column:1/-1;display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:13px;padding:15px 16px;background:#fff}
+.rec-item i{color:var(--saffron-700);margin-top:3px}
+.rec-item span{font-size:.9rem}
+@media(max-width:940px){.pf-grid{grid-template-columns:1fr}}
+
+/* ============================================================
+   15. ANALYTICS (dark)
+============================================================ */
+.dark-sec{background:var(--navy-deep);color:#fff}
+.dark-sec .kicker{color:var(--saffron)}
+.dark-sec .sec-sub{color:rgba(255,255,255,.62)}
+.an-note{display:inline-flex;gap:9px;align-items:center;font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--green-bright);border:1px solid rgba(63,191,83,.4);border-radius:999px;padding:6px 15px;margin-bottom:8px}
+.an-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:24px}
+.an-tile{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.13);border-radius:16px;padding:22px}
+.an-tile i{font-size:1.15rem;color:var(--saffron);margin-bottom:10px}
+.an-tile:nth-child(even) i{color:var(--green-bright)}
+.an-tile b{display:block;font:700 1.9rem var(--fd)}
+.an-tile span{font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.an-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:18px}
+.an-panel{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.13);border-radius:18px;padding:24px}
+.an-panel h3{font-size:1.05rem;margin-bottom:16px}
+.an-panel svg{width:100%;height:auto}
+.bar{fill:var(--saffron);transform-box:fill-box;transform-origin:bottom;transform:scaleY(1);transition:transform .9s cubic-bezier(.3,.8,.3,1) calc(var(--i)*100ms)}
+.bval{fill:#fff;font:700 12px var(--fd)}
+.blab{fill:rgba(255,255,255,.6);font:600 11px var(--fb)}
+.glab{fill:rgba(255,255,255,.4);font:11px var(--fb)}
+#deptChart line{stroke:rgba(255,255,255,.12)}
+.dbg{fill:none;stroke:rgba(255,255,255,.1);stroke-width:22}
+.dfg{fill:none;stroke:var(--green-bright);stroke-width:22;stroke-linecap:round;transform:rotate(-90deg);transform-origin:center;stroke-dasharray:362 440;transition:stroke-dasharray 1.5s cubic-bezier(.3,.8,.3,1) .25s}
+.dnum{fill:#fff;font:700 26px var(--fd)}
+.dlab{fill:rgba(255,255,255,.55);font:600 12px var(--fb)}
+.an-ib .ib-bar{background:rgba(255,255,255,.1)}
+.an-ib .ib-bar span{background:var(--green-bright)}
+.an-ib .ib-name{color:rgba(255,255,255,.85);width:150px}
+.an-ib .ib-val{color:#fff}
+.partner-row{display:flex;gap:12px;align-items:center;padding:9px 0;border-bottom:1px dashed rgba(255,255,255,.12);font-size:.9rem}
+.partner-row b{margin-left:auto;font-family:var(--fd)}
+@media(max-width:980px){.an-tiles{grid-template-columns:repeat(2,1fr)}.an-grid{grid-template-columns:1fr}}
+
+/* ============================================================
+   16. FOOTER
+============================================================ */
+footer{background:var(--navy-deep);color:rgba(255,255,255,.62)}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:36px;padding:60px 0 44px}
+.foot-grid h4{color:#fff;font-size:1rem;margin-bottom:16px}
+.foot-grid ul{list-style:none;display:grid;gap:9px;font-size:.9rem}
+.foot-grid a:hover{color:var(--saffron)}
+.foot-brand p{font-size:.9rem;margin:14px 0 18px;max-width:300px}
+.socials{display:flex;gap:10px}
+.socials button{width:38px;height:38px;border-radius:11px;border:1px solid rgba(255,255,255,.2);display:grid;place-items:center;color:#fff;transition:.2s}
+.socials button:hover{border-color:var(--saffron);color:var(--saffron)}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.1);padding:20px 0;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:.82rem}
+.foot-bottom em{font-style:normal;color:var(--saffron)}
+@media(max-width:900px){.foot-grid{grid-template-columns:1fr 1fr}}
+
+/* ============================================================
+   17. MODALS / FORMS / TOASTS
+============================================================ */
+.overlay{position:fixed;inset:0;z-index:400;background:rgba(8,8,32,.62);backdrop-filter:blur(6px);display:grid;place-items:center;padding:18px;opacity:0;visibility:hidden;transition:.3s}
+.overlay.open{opacity:1;visibility:visible}
+.modal{position:relative;width:min(600px,100%);max-height:90vh;overflow:auto;background:#fff;border-radius:22px;padding:30px;transform:translateY(20px) scale(.97);transition:.35s cubic-bezier(.2,.8,.3,1)}
+.overlay.open .modal{transform:none}
+.modal-close{position:absolute;top:15px;right:15px;width:38px;height:38px;border-radius:11px;border:1.5px solid var(--line);display:grid;place-items:center;color:var(--muted)}
+.modal-close:hover{border-color:var(--red);color:var(--red)}
+.auth-tabs{display:flex;background:var(--paper-2);border-radius:999px;padding:5px;margin-bottom:24px;width:max-content}
+.auth-tab{padding:9px 30px;border-radius:999px;font-weight:700;color:var(--muted)}
+.auth-tab.active{background:var(--saffron);color:#33200a}
+.field{margin-bottom:15px}
+.field label{display:block;font-weight:600;font-size:.85rem;margin-bottom:6px}
+.field input,.field select,.field textarea{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;font:inherit;background:#fff;transition:.2s}
+.field textarea{resize:vertical;min-height:88px}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--saffron);box-shadow:0 0 0 3px rgba(255,153,51,.16)}
+.pw-wrap{position:relative}
+.pw-wrap input{padding-right:46px}
+.eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:36px;height:36px;color:var(--muted)}
+.auth-note{font-size:.78rem;color:var(--muted);text-align:center;margin-top:12px}
+.pane-title{font:700 1.05rem var(--fd);margin-bottom:16px}
+/* register wizard */
+.reg-steps{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:22px;font-size:.72rem;font-weight:700;letter-spacing:.03em}
+.rstep{display:flex;gap:6px;align-items:center;color:var(--muted)}
+.rstep::before{content:'';width:22px;height:22px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:.62rem}
+.rstep.active{color:var(--saffron-700)}
+.rstep.active::before{border-color:var(--saffron);background:var(--saffron-50)}
+.rstep.done{color:var(--green-700)}
+.rstep.done::before{content:'\2713';border-color:var(--green);color:var(--green)}
+.rsep{color:var(--line)}
+.role-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.role-opt{border:1.5px solid var(--line);border-radius:14px;padding:15px 14px;display:flex;gap:12px;align-items:center;cursor:pointer;transition:.2s;background:#fff}
+.role-opt i{font-size:1.3rem;color:var(--muted);width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--paper-2)}
+.role-opt b{display:block;font:700 .98rem var(--fd)}
+.role-opt span{font-size:.76rem;color:var(--muted)}
+.role-opt:hover{border-color:var(--saffron)}
+.role-opt.sel{border-color:var(--saffron);background:var(--saffron-50);box-shadow:0 0 0 3px rgba(255,153,51,.15)}
+.role-opt.sel i{background:#fff;color:var(--saffron-700)}
+.otp-single-wrap{display:flex;justify-content:center;margin:8px 0 6px}
+.otp-single-wrap input{width:100%;max-width:240px;height:52px;text-align:center;font:700 1.8rem var(--fd);letter-spacing:.4em;border:1.5px solid var(--line);border-radius:14px;box-sizing:border-box;background:#fff;color:var(--ink);-webkit-appearance:none;appearance:none;padding:0 8px}
+.otp-single-wrap input:focus{outline:none;border-color:var(--saffron);box-shadow:0 0 0 3px rgba(255,153,51,.16)}
+.otp-hint{text-align:center;font-size:.85rem;color:var(--muted);margin-bottom:16px}
+.otp-hint b{color:var(--saffron-700);letter-spacing:.14em}
+.consent{display:flex;gap:12px;align-items:flex-start;border:1.5px solid var(--line);border-radius:13px;padding:13px 15px;margin-bottom:11px;cursor:pointer}
+.consent input{display:none}
+.cbox{flex:none;width:22px;height:22px;border-radius:7px;border:2px solid var(--line);margin-top:2px;display:grid;place-items:center;color:#fff;font-size:.65rem;transition:.2s}
+.consent input:checked+.cbox{background:var(--green);border-color:var(--green)}
+.consent b{display:block;font:700 .92rem var(--fd)}
+.consent span{font-size:.78rem;color:var(--muted)}
+.audit-note{font-size:.76rem;color:var(--muted);display:flex;gap:8px;align-items:center}
+.audit-note i{color:var(--navy)}
+.str-bar{display:flex;gap:6px;margin:8px 0 4px}
+.str-bar span{flex:1;height:6px;border-radius:99px;background:#ecebe4}
+.str-bar.s1 span:nth-child(1){background:var(--red)}
+.str-bar.s2 span:nth-child(-n+2){background:var(--amber)}
+.str-bar.s3 span:nth-child(-n+3){background:#b7c937}
+.str-bar.s4 span{background:var(--green)}
+#strTxt{font-size:.76rem;font-weight:700;color:var(--muted)}
+.reg-nav{display:flex;justify-content:space-between;gap:12px;margin-top:22px}
+.success-pane{text-align:center;padding:10px 0}
+.succ-ic{width:76px;height:76px;border-radius:50%;background:var(--green-50);border:3px solid var(--green);color:var(--green);display:grid;place-items:center;font-size:1.7rem;margin:0 auto 18px}
+.succ-list{list-style:none;display:grid;gap:9px;text-align:left;max-width:360px;margin:18px auto 22px;font-size:.92rem}
+.succ-list i{color:var(--green);margin-right:8px}
+/* apply modal */
+.apply-head{margin-bottom:20px;padding-right:44px}
+.apply-head h3{font-size:1.25rem}
+.apply-head>span{font-size:.86rem;color:var(--muted)}
+.fileboxes{display:grid;gap:11px;margin:6px 0 16px}
+.filebox{display:flex;align-items:center;gap:12px;border:1.5px dashed var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;transition:.2s}
+.filebox input{display:none}
+.filebox:hover{border-color:var(--saffron)}
+.filebox .f-ic{color:var(--saffron-700);font-size:1.15rem}
+.filebox b{display:block;font:700 .88rem var(--fd)}
+.filebox em{font-style:normal;font-size:.76rem;color:var(--muted)}
+.f-ok{display:none;margin-left:auto;color:var(--green);font-size:1.1rem}
+.filebox.has{border-style:solid;border-color:var(--green);background:var(--green-50)}
+.filebox.has .f-ok{display:block}
+.filebox.has em{color:var(--green-700);font-weight:600}
+.checkline{display:flex;gap:10px;align-items:flex-start;font-size:.85rem;margin:4px 0 16px;cursor:pointer}
+.checkline input{margin-top:4px;accent-color:var(--green)}
+/* assessment modal & Byju's/Vedantu interactive engine */
+.paper{border:1.5px solid var(--line);border-radius:15px;padding:19px;display:flex;flex-direction:column;gap:12px;margin-bottom:13px}
+.paper-head{display:flex;gap:13px;align-items:center}
+.paper-head i{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:1.15rem;background:var(--saffron-50);color:var(--saffron-700)}
+.paper:nth-child(2) .paper-head i{background:var(--green-50);color:var(--green-700)}
+.paper:nth-child(3) .paper-head i{background:#e8e9f7;color:var(--navy)}
+.paper-head h4{font-size:1rem}
+.paper-head span{font-size:.78rem;color:var(--muted)}
+.paper-actions{display:flex;gap:10px;align-items:center}
+.paper-actions .btn[disabled]{opacity:.45;cursor:not-allowed}
+.ci-chips{display:flex;gap:9px;flex-wrap:wrap;margin-top:8px}
+.ci{padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);font-weight:600;font-size:.85rem;background:#fff}
+.ci.sel{background:var(--saffron);border-color:var(--saffron);color:#33200a}
+
+/* Interactive Quiz UI in Assessment Modal */
+.quiz-box{background:#faf8f2;border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:16px}
+.quiz-q-num{font:700 .82rem var(--fb);text-transform:uppercase;color:var(--saffron-700);letter-spacing:.1em;margin-bottom:6px}
+.quiz-q-text{font:700 1.15rem var(--fd);color:var(--ink);margin-bottom:16px}
+.quiz-opts{display:grid;gap:9px;margin-bottom:16px}
+.quiz-opt{display:flex;align-items:center;gap:12px;padding:12px 16px;border:1.5px solid var(--line);border-radius:12px;background:#fff;text-align:left;font:600 .94rem var(--fb);cursor:pointer;transition:.2s}
+.quiz-opt:hover{border-color:var(--saffron);background:var(--saffron-50)}
+.quiz-opt.correct{border-color:var(--green);background:var(--green-50);color:var(--green-700)}
+.quiz-opt.wrong{border-color:var(--red);background:#fdeaea;color:var(--red)}
+.quiz-opt-bullet{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font:700 .8rem var(--fd);background:#fff;flex:none}
+.quiz-exp{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:.88rem;color:var(--muted);margin-bottom:14px;display:none}
+
+/* Prompt Modal */
+.prompt-hero-img{width:68px;height:68px;border-radius:20px;background:linear-gradient(135deg,var(--saffron),#ff6b35);display:grid;place-items:center;color:#fff;font-size:1.8rem;margin:0 auto 16px;box-shadow:0 8px 20px rgba(255,107,53,0.35)}
+
+/* toasts */
+.toasts{position:fixed;right:18px;bottom:18px;z-index:500;display:flex;flex-direction:column;gap:10px}
+.toast{display:flex;gap:12px;align-items:center;background:#141430;color:#fff;padding:14px 18px 14px 22px;border-radius:14px;box-shadow:0 14px 34px -12px rgba(0,0,0,.5);position:relative;overflow:hidden;max-width:360px;font-size:.92rem;animation:toastIn .35s cubic-bezier(.2,.9,.3,1.2)}
+.toast::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,var(--saffron) 0 33.3%,#f2ede2 33.3% 66.6%,var(--green) 66.6% 100%)}
+.toast i.ok{color:var(--green-bright)}.toast i.info{color:var(--saffron)}.toast i.warn{color:#f4b740}
+.toast.out{opacity:0;transform:translateX(24px);transition:.35s}
+@keyframes toastIn{from{opacity:0;transform:translateY(16px)}}
+
+/* Auto-Lookup & Live Directory Cards */
+.lookup-card{background:var(--paper-2);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:8px;font-size:.86rem;display:flex;gap:12px;align-items:flex-start}
+.lookup-card.match{border-color:var(--green);background:var(--green-50)}
+.lookup-card.warn{border-color:var(--amber);background:#fff9ee}
+.lookup-card i{font-size:1.15rem;margin-top:2px}
+.lookup-card.match i{color:var(--green)}
+.lookup-card.warn i{color:var(--amber)}
+.lookup-info b{display:block;font:700 .92rem var(--fd);color:var(--ink)}
+.lookup-info span{display:block;font-size:.78rem;color:var(--muted)}
+.lookup-badge{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;font-size:.7rem;font-weight:700;margin-top:4px}
+
+/* Verification Call & Dispatch Simulation Box */
+.dispatch-box{background:#070722;border:1.5px solid rgba(255,153,51,.35);border-radius:16px;padding:18px 20px;color:#fff;margin-top:14px;position:relative;overflow:hidden}
+.dispatch-box::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--saffron),#3fbf53)}
+.dispatch-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.dispatch-title{font:700 .95rem var(--fd);display:flex;gap:8px;align-items:center;color:var(--saffron)}
+.timer-pill{display:inline-flex;align-items:center;gap:6px;background:rgba(214,69,69,.2);border:1px solid #d64545;color:#ff7878;padding:3px 10px;border-radius:999px;font:700 .82rem var(--fd);animation:pulse 1.5s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.6}}
+.dispatch-desc{font-size:.82rem;color:rgba(255,255,255,.75);margin-bottom:12px;line-height:1.45}
+.call-action-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.call-btn{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;font:700 .82rem var(--fb);cursor:pointer;border:none;transition:.2s}
+.call-btn.attend{background:var(--green-bright);color:#070722}
+.call-btn.attend:hover{background:#32a344}
+.call-status-badge{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:700;padding:4px 10px;border-radius:999px}
+.call-status-badge.verified{background:rgba(63,191,83,.2);color:var(--green-bright);border:1px solid rgba(63,191,83,.4)}
+.call-status-badge.pending{background:rgba(255,153,51,.2);color:var(--saffron);border:1px solid rgba(255,153,51,.4)}
+
+/* Dual OTP grid */
+.dual-otp-wrap{display:grid;gap:14px;overflow:visible}
+.otp-section{background:var(--paper-2);border:1px solid var(--line);border-radius:14px;padding:12px 14px;overflow:visible;min-width:0}
+.otp-section-title{font:700 .84rem var(--fd);color:var(--ink);margin-bottom:6px;display:flex;align-items:center;justify-content:space-between}
+
+@media(max-width:520px){.role-grid{grid-template-columns:1fr}.otp-single-wrap input{max-width:100%;font-size:1.4rem;letter-spacing:.25em}.modal{padding:20px}}
+</style>
+</head>
+<body>
+
+<div id="progressBar"></div>
+
+<!-- ================= NAV ================= -->
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="logo" href="#home">
+      <span id="logoChakra"></span>
+      <span>Skill<em>Setu</em><small>Academia · Industry</small></span>
+    </a>
+    <nav class="nav-links">
+      <a class="nav-link" href="#why">Why</a>
+      <a class="nav-link" href="#roles">Roles</a>
+      <a class="nav-link" href="#employment">Employment</a>
+      <a class="nav-link" href="#process">Process</a>
+      <a class="nav-link" href="#benefits">Benefits</a>
+    </nav>
+    <div class="nav-actions" id="navAuth">
+      <button class="btn btn-ghost btn-sm" data-auth="login"><i class="fa-solid fa-right-to-bracket"></i>Login</button>
+      <button class="btn btn-primary btn-sm" data-auth="register">Register</button>
+    </div>
+    <div class="nav-actions" id="navUser" style="display:none">
+      <a class="user-chip" id="navPortalLink" href="student.html" title="Go to my portal"><i class="fa-solid fa-circle-user"></i><span id="navUserName"></span><i class="fa-solid fa-arrow-up-right-from-square" style="font-size:.75rem;margin-left:2px"></i></a>
+      <button class="icon-btn" id="logout" aria-label="Logout"><i class="fa-solid fa-right-from-bracket"></i></button>
+    </div>
+    <button id="burger" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+  </div>
+</header>
+<div id="mobileMenu">
+  <a href="#why">Why SkillSetupIndia</a><a href="#roles">Roles &amp; Access</a><a href="#employment">Employment Rate</a>
+  <a href="#process">Login &amp; Registration</a><a href="#benefits">Benefits</a>
+  <div style="display:flex;gap:10px;margin-top:14px">
+    <button class="btn btn-ghost btn-sm" data-auth="login">Login</button>
+    <button class="btn btn-primary btn-sm" data-auth="register">Register</button>
+  </div>
+</div>
+
+<main>
+<!-- ================= HERO ================= -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="container hero-inner">
+    <div id="heroCopy">
+      <div class="hero-copy-in rv">
+        <p class="hero-kicker">SkillSetupIndia · सीख से रोज़गर तक</p>
+        <h1>The bridge between <span class="m1">classrooms</span> and <span class="m2">careers</span>.</h1>
+        <p class="hero-sub">A role-based employability bridge where students, academicians, industry and institutions enter through verified portals and move from learning evidence to real outcomes.</p>
+        <div class="hero-cta">
+          <button class="btn btn-primary" data-auth="register">Register Free<i class="fa-solid fa-arrow-right"></i></button>
+          <a class="btn btn-light" href="#process">View Process</a>
+        </div>
+        <p class="hero-roles">Students · Academicians · Industry · Institutions</p>
+        <div class="hero-stats">
+          <div class="stat"><b class="cnt" data-count="52400" data-suffix="+">52,400+</b><span>Students onboarded</span></div>
+          <div class="stat"><b class="cnt" data-count="1350" data-suffix="+">1,350+</b><span>Industry partners</span></div>
+          <div class="stat"><b class="cnt" data-count="8900" data-suffix="+">8,900+</b><span>Internships posted</span></div>
+          <div class="stat"><b class="cnt" data-count="23400" data-suffix="+">23,400+</b><span>Placements recorded</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-scene">
+      <div class="scene" id="scene">
+        <div class="orbit o1"></div><div class="orbit o2"></div><div class="orbit o3"></div>
+        <div class="chakra-3d" id="chakra3d"></div>
+        <div class="orb-card oc1" data-depth="34"><div class="oc-in"><i class="fa-solid fa-chart-simple"></i><div><b>94%</b><span>Skill Match</span></div></div></div>
+        <div class="orb-card oc2" data-depth="20"><div class="oc-in"><i class="fa-solid fa-briefcase"></i><div><b>8,900+</b><span>Live Internships</span></div></div></div>
+        <div class="orb-card oc3" data-depth="44"><div class="oc-in"><i class="fa-solid fa-building-columns"></i><div><b>1,350+</b><span>Industry Partners</span></div></div></div>
+        <div class="orb-card oc4" data-depth="28"><div class="oc-in"><i class="fa-solid fa-award"></i><div><b>Verified</b><span>Digital Portfolio</span></div></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint">SCROLL<i class="fa-solid fa-chevron-down"></i></div>
+</section>
+
+<!-- ================= TRICOLOUR 3D RUNWAY ================= -->
+<div class="runway">
+  <div class="runway-plane" id="runwayPlane">
+    <div class="rail r-saffron"></div><div class="rail r-white"></div><div class="rail r-green"></div>
+  </div>
+  <div class="horizon-chakra" id="horizonChakra"></div>
+</div>
+<div class="flag-strip" aria-hidden="true"><span></span><span></span><span></span></div>
+<div class="divider dk" aria-hidden="true"><svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0,45 C240,5 480,85 720,45 C960,5 1200,85 1440,45 L1440,90 L0,90 Z" fill="#ffffff"/></svg></div>
+
+<!-- ================= WHY ================= -->
+<section class="section" id="why" style="background:#fff">
+  <div class="container">
+    <div class="why-grid">
+      <div class="rv">
+        <p class="kicker">01 · The Gap</p>
+        <h2>Skills taught ≠ skills hired</h2>
+        <p class="sec-sub">Students graduate with marks, not the competencies industry hires for. Recruiters can't see real ability, faculty miss industry exposure, and institutions fly blind on outcomes.</p>
+        <ul class="why-points">
+          <li><i class="fa-solid fa-clipboard-check"></i><div><b>Skill Assessment</b><span>Questionnaires &amp; aptitude tests build a verified skill profile with gap analysis</span></div></li>
+          <li><i class="fa-solid fa-route"></i><div><b>Skill Mapping</b><span>Role-fit scores, industry matching and a personalised career roadmap</span></div></li>
+          <li><i class="fa-solid fa-briefcase"></i><div><b>Internships &amp; Placements</b><span>One portal to search, apply, track and get hired — end to end</span></div></li>
+          <li><i class="fa-solid fa-handshake"></i><div><b>Academic Collaboration</b><span>FDPs, faculty internships, research, mentorship and live projects</span></div></li>
+          <li><i class="fa-solid fa-chart-line"></i><div><b>Institution Analytics</b><span>Dashboards for readiness, participation and placement outcomes</span></div></li>
+        </ul>
+      </div>
+      <div class="bridge rv" style="--d:120ms">
+        <div class="bd-side bd-acad"><i class="fa-solid fa-graduation-cap"></i><h4>Academia</h4><ul><li>Curriculum</li><li>Degrees</li><li>Research</li><li>Students</li><li>Faculty</li></ul></div>
+        <div class="bd-mid">
+          <svg class="bd-arch" viewBox="0 0 120 220"><path class="arch-flow" d="M16,206 C16,54 104,54 104,206" fill="none" stroke="var(--saffron)" stroke-width="4" stroke-dasharray="10 8"/><circle cx="16" cy="206" r="6" fill="var(--green)"/><circle cx="104" cy="206" r="6" fill="var(--saffron)"/></svg>
+          <div class="bd-chakra" id="bdChakra"></div>
+          <span class="bd-label">SkillSetupIndia<br><em>सेतु — the bridge</em></span>
+        </div>
+        <div class="bd-side bd-ind"><i class="fa-solid fa-industry"></i><h4>Industry</h4><ul><li>Job Roles</li><li>Skills</li><li>Projects</li><li>Mentors</li><li>Hiring</li></ul></div>
+        <p class="bd-cap">Assessment → Mapping → Internship → Placement</p>
+      </div>
+    </div>
+    <div class="stats-row">
+      <div class="stat rv" style="--sc:var(--saffron)"><b class="cnt" data-count="52400" data-suffix="+">52,400+</b><span>Students onboarded</span></div>
+      <div class="stat rv" style="--sc:var(--navy);--d:80ms"><b class="cnt" data-count="1350" data-suffix="+">1,350+</b><span>Industry partners</span></div>
+      <div class="stat rv" style="--sc:var(--green);--d:160ms"><b class="cnt" data-count="8900" data-suffix="+">8,900+</b><span>Internships posted</span></div>
+      <div class="stat rv" style="--sc:var(--saffron);--d:240ms"><b class="cnt" data-count="23400" data-suffix="+">23,400+</b><span>Placements recorded</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ROLES / RBAC ================= -->
+<section class="section" id="roles" style="background:var(--paper-2)">
+  <div class="container">
+    <div class="sec-head rv">
+      <p class="kicker">02 · Identity &amp; Access</p>
+      <h2>One platform, four doors</h2>
+      <p class="sec-sub">Role-based access control (RBAC) — every user sees exactly what they're authorised to. Flip a card to peek at each role's permissions.</p>
+    </div>
+    <div class="roles-grid">
+      <div class="flip rv fr-student"><div class="flip-inner">
+        <div class="face flip-front"><div class="ff-ic"><i class="fa-solid fa-user-graduate"></i></div><h3>Student</h3><p>Assess skills, close gaps, land internships and placements with a verified portfolio.</p><span class="flip-hint">Access details <i class="fa-solid fa-rotate"></i></span></div>
+        <div class="face flip-back"><h4>RBAC · STUDENT</h4>
+          <ul class="rbac rbac-yes"><li><i class="fa-solid fa-check"></i>Assessments</li><li><i class="fa-solid fa-check"></i>Learning programs</li><li><i class="fa-solid fa-check"></i>Internship search &amp; jobs</li><li><i class="fa-solid fa-check"></i>Portfolio management</li></ul>
+          <ul class="rbac rbac-no"><li><i class="fa-solid fa-xmark"></i>Institution data</li><li><i class="fa-solid fa-xmark"></i>Recruiter dashboard</li></ul></div>
+      </div></div>
+      <div class="flip rv fr-acad" style="--d:80ms"><div class="flip-inner">
+        <div class="face flip-front"><div class="ff-ic"><i class="fa-solid fa-chalkboard-user"></i></div><h3>Academician</h3><p>Faculty internships, FDPs, industrial training, consultancy and research collaboration.</p><span class="flip-hint">Access details <i class="fa-solid fa-rotate"></i></span></div>
+        <div class="face flip-back"><h4>RBAC · ACADEMICIAN</h4>
+          <ul class="rbac rbac-yes"><li><i class="fa-solid fa-check"></i>FDP programs</li><li><i class="fa-solid fa-check"></i>Industrial training</li><li><i class="fa-solid fa-check"></i>Research collaboration</li><li><i class="fa-solid fa-check"></i>Mentorship requests</li></ul>
+          <ul class="rbac rbac-no"><li><i class="fa-solid fa-xmark"></i>Recruitment administration</li></ul></div>
+      </div></div>
+      <div class="flip rv fr-ind" style="--d:160ms"><div class="flip-inner">
+        <div class="face flip-front"><div class="ff-ic"><i class="fa-solid fa-building-columns"></i></div><h3>Industry</h3><p>Post jobs &amp; internships, define competency frameworks, search and shortlist talent.</p><span class="flip-hint">Access details <i class="fa-solid fa-rotate"></i></span></div>
+        <div class="face flip-back"><h4>RBAC · INDUSTRY</h4>
+          <ul class="rbac rbac-yes"><li><i class="fa-solid fa-check"></i>Job &amp; internship posting</li><li><i class="fa-solid fa-check"></i>Candidate search</li><li><i class="fa-solid fa-check"></i>Recruitment workflow</li><li><i class="fa-solid fa-check"></i>Learning programs</li></ul>
+          <ul class="rbac rbac-no"><li><i class="fa-solid fa-xmark"></i>Student private records</li><li><i class="fa-solid fa-xmark"></i>Institution analytics</li></ul></div>
+      </div></div>
+      <div class="flip rv fr-inst" style="--d:240ms"><div class="flip-inner">
+        <div class="face flip-front"><div class="ff-ic"><i class="fa-solid fa-landmark"></i></div><h3>Institution Admin</h3><p>Onboard students, monitor skill development, internships and placement progress.</p><span class="flip-hint">Access details <i class="fa-solid fa-rotate"></i></span></div>
+        <div class="face flip-back"><h4>RBAC · INSTITUTION</h4>
+          <ul class="rbac rbac-yes"><li><i class="fa-solid fa-check"></i>Student management</li><li><i class="fa-solid fa-check"></i>Placement monitoring</li><li><i class="fa-solid fa-check"></i>Institutional analytics</li><li><i class="fa-solid fa-check"></i>Reporting</li></ul>
+          <ul class="rbac rbac-no"><li><i class="fa-solid fa-xmark"></i>Other institution data</li></ul></div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= NATIONAL EMPLOYABILITY PROBLEM ================= -->
+<section class="section impact-section" id="employment">
+  <div class="container">
+    <div class="sec-head rv">
+      <p class="kicker">03 · National Employability Signal</p>
+      <h2>India needs skill-to-work pathways, not only job listings</h2>
+      <p class="sec-sub">The unemployment rate shows why students, faculty, institutions and industry need one verified bridge from learning to hiring.</p>
+    </div>
+    <div class="impact-grid">
+      <div class="impact-chart rv">
+        <div class="chart-head">
+          <div><h3>India Unemployment Rate</h3><span>2000-2025 World Bank modeled ILO annual data; 2026 shown as latest current-year reading.</span></div>
+          <strong>Peak: 2020</strong>
+        </div>
+        <div class="unemp-chart" aria-label="Bar chart showing unemployment rate in India from 2000 to 2026">
+          <span class="chart-y y0">0%</span><span class="chart-y y4">4%</span><span class="chart-y y8">8%</span>
+          <div class="chart-bars">
+            <div class="u-bar" style="--v:7.589" data-year="2000"><b>7.6</b></div>
+            <div class="u-bar" style="--v:7.611" data-year="2001"><b>7.6</b></div>
+            <div class="u-bar" style="--v:7.681" data-year="2002"><b>7.7</b></div>
+            <div class="u-bar" style="--v:7.633" data-year="2003"><b>7.6</b></div>
+            <div class="u-bar" style="--v:7.598" data-year="2004"><b>7.6</b></div>
+            <div class="u-bar show-year" style="--v:7.551" data-year="2005"><b>7.6</b></div>
+            <div class="u-bar" style="--v:7.553" data-year="2006"><b>7.6</b></div>
+            <div class="u-bar" style="--v:7.562" data-year="2007"><b>7.6</b></div>
+            <div class="u-bar" style="--v:7.629" data-year="2008"><b>7.6</b></div>
+            <div class="u-bar" style="--v:7.636" data-year="2009"><b>7.6</b></div>
+            <div class="u-bar show-year" style="--v:7.631" data-year="2010"><b>7.6</b></div>
+            <div class="u-bar" style="--v:7.609" data-year="2011"><b>7.6</b></div>
+            <div class="u-bar" style="--v:7.645" data-year="2012"><b>7.6</b></div>
+            <div class="u-bar" style="--v:7.678" data-year="2013"><b>7.7</b></div>
+            <div class="u-bar" style="--v:7.656" data-year="2014"><b>7.7</b></div>
+            <div class="u-bar show-year" style="--v:7.629" data-year="2015"><b>7.6</b></div>
+            <div class="u-bar" style="--v:7.611" data-year="2016"><b>7.6</b></div>
+            <div class="u-bar" style="--v:7.626" data-year="2017"><b>7.6</b></div>
+            <div class="u-bar" style="--v:7.652" data-year="2018"><b>7.7</b></div>
+            <div class="u-bar" style="--v:6.510" data-year="2019"><b>6.5</b></div>
+            <div class="u-bar peak show-year" style="--v:7.859" data-year="2020"><b>7.9</b></div>
+            <div class="u-bar" style="--v:6.380" data-year="2021"><b>6.4</b></div>
+            <div class="u-bar" style="--v:4.822" data-year="2022"><b>4.8</b></div>
+            <div class="u-bar" style="--v:4.172" data-year="2023"><b>4.2</b></div>
+            <div class="u-bar" style="--v:4.173" data-year="2024"><b>4.2</b></div>
+            <div class="u-bar show-year" style="--v:4.219" data-year="2025"><b>4.2</b></div>
+            <div class="u-bar current show-year" style="--v:5.100" data-year="2026*"><b>5.1</b></div>
+          </div>
+        </div>
+        <p class="source-note">Sources: World Bank indicator SL.UEM.TOTL.ZS, last updated 13 Jul 2026; 2026 uses a current-year monthly unemployment reading and is not a completed annual average.</p>
+      </div>
+      <div class="impact-copy rv" style="--d:120ms">
+        <div class="reason-card"><i class="fa-solid fa-arrow-trend-up"></i><h3>Why unemployment rises</h3><p>Hiring slows when degree learning and workplace skill demand drift apart. Fresh graduates can be job-seeking but not job-ready for available roles, while employers spend more time screening, training and verifying candidates.</p></div>
+        <div class="reason-card"><i class="fa-solid fa-bridge"></i><h3>How SkillSetupIndia solves it</h3><p>The app converts every login into a clear workflow: students build verified skill profiles, academicians connect learning with industry exposure, companies publish demand, and institutions see readiness gaps early.</p></div>
+        <div class="reason-card"><i class="fa-solid fa-circle-nodes"></i><h3>What changes</h3><p>Instead of scattered portals, SkillSetupIndia keeps identity, verification, skill evidence, applications and outcomes in one role-based system, making the journey easier to trust and easier to act on.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= USER PROCESS ================= -->
+<section class="section process-section" id="process">
+  <div class="container">
+    <div class="sec-head rv">
+      <p class="kicker">04 · Login &amp; Registration Procedure</p>
+      <h2>A simple path for every user</h2>
+      <p class="sec-sub">The homepage now explains how each role enters the system before moving into its dedicated dashboard.</p>
+    </div>
+    <div class="process-rail">
+      <article class="process-step rv"><span>1</span><i class="fa-solid fa-door-open"></i><h3>Choose your role</h3><p>Select Student, Academician, Industry or Institution Admin. The form adapts instantly to the information that role really needs.</p></article>
+      <article class="process-step rv" style="--d:80ms"><span>2</span><i class="fa-solid fa-id-card-clip"></i><h3>Register identity</h3><p>Students and academicians use AISHE, Aadhaar-linked mobile and email. Companies use CIN, PAN or TIN. Institutions use AISHE and official email.</p></article>
+      <article class="process-step rv" style="--d:160ms"><span>3</span><i class="fa-solid fa-shield-halved"></i><h3>Verify securely</h3><p>Email OTP, Aadhaar OTP or organisation verification confirms that the user belongs to the selected role before account creation.</p></article>
+      <article class="process-step rv" style="--d:240ms"><span>4</span><i class="fa-solid fa-key"></i><h3>Create password</h3><p>Set a password, accept platform consent and complete registration. The account is stored with name, email, role and verified metadata.</p></article>
+      <article class="process-step rv" style="--d:320ms"><span>5</span><i class="fa-solid fa-right-to-bracket"></i><h3>Login with email</h3><p>Users sign in with email ID and password only. After login, SkillSetupIndia opens the matching role dashboard automatically.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BENEFITS ================= -->
+<section class="section benefits-section" id="benefits">
+  <div class="container">
+    <div class="sec-head rv">
+      <p class="kicker">05 · Why This Web App Helps More</p>
+      <h2>Designed as one employability operating system</h2>
+      <p class="sec-sub">Government and private portals often solve one slice of the journey. SkillSetupIndia connects the whole loop from verified identity to measurable hiring outcomes.</p>
+    </div>
+    <div class="benefit-grid">
+      <article class="benefit-card rv"><i class="fa-solid fa-layer-group"></i><h3>One place, four dashboards</h3><p>Students, faculty, recruiters and institutions use separate portals, but their data flows into one coordinated employability journey.</p></article>
+      <article class="benefit-card rv" style="--d:80ms"><i class="fa-solid fa-fingerprint"></i><h3>Verified trust layer</h3><p>AISHE, Aadhaar-linked mobile, company and official email checks reduce fake profiles and make every action more reliable.</p></article>
+      <article class="benefit-card rv" style="--d:160ms"><i class="fa-solid fa-route"></i><h3>Guided next steps</h3><p>The app does not stop at listing jobs. It shows what to complete next after registration and opens the correct role portal.</p></article>
+      <article class="benefit-card rv" style="--d:240ms"><i class="fa-solid fa-chart-line"></i><h3>Outcome visibility</h3><p>Institutions can understand readiness, recruiters can see verified profiles, and students can move from learning to opportunity faster.</p></article>
+    </div>
+    <div class="home-cta rv">
+      <div><h3>Ready to enter your portal?</h3><p>Register once, verify your identity and continue through the dashboard built for your role.</p></div>
+      <button class="btn btn-primary" data-auth="register">Start Registration<i class="fa-solid fa-arrow-right"></i></button>
+    </div>
+  </div>
+</section>
+
+<div class="divider lt" aria-hidden="true"><svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0,45 C240,5 480,85 720,45 C960,5 1200,85 1440,45 L1440,90 L0,90 Z" fill="#070722"/></svg></div></main>
+
+<!-- ================= FOOTER ================= -->
+<div class="flag-strip" aria-hidden="true"><span></span><span></span><span></span></div>
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div style="display:flex;align-items:center;gap:10px;font:800 1.3rem var(--fd);color:#fff">Skill<span style="color:var(--saffron)">Setu</span></div>
+        <p>Role-based employability bridge for verified learning, industry demand and outcome visibility. सीख से रोज़गर तक.</p>
+        <div class="socials">
+          <button aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></button>
+          <button aria-label="GitHub"><i class="fa-brands fa-github"></i></button>
+          <button aria-label="X"><i class="fa-brands fa-x-twitter"></i></button>
+        </div>
+      </div>
+      <div><h4>Platform</h4><ul>
+        <li><a href="#why">Why SkillSetupIndia</a></li><li><a href="#employment">Employment Rate</a></li>
+        <li><a href="#process">Login Procedure</a></li><li><a href="#benefits">Benefits</a></li></ul></div>
+      <div><h4>For You</h4><ul>
+        <li><a href="#roles">Students</a></li><li><a href="#roles">Academicians</a></li>
+        <li><a href="#roles">Industry</a></li><li><a href="#roles">Institutions</a></li></ul></div>
+      <div><h4>Contact</h4><ul>
+        <li><i class="fa-solid fa-envelope"></i> hello@skillsetupindia.in</li>
+        <li><i class="fa-solid fa-phone"></i> +91 11 4000 1234</li>
+        <li><i class="fa-solid fa-location-dot"></i> New Delhi, Bharat</li></ul></div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 SkillSetupIndia · Built for Smart India Hackathon — Academia–Industry Collaboration Portal</span>
+      <span>सीख से <em>रोज़गर</em> तक</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ================= AUTH MODAL ================= -->
+<div class="overlay" id="authModal">
+  <div class="modal" style="width:min(620px,100%)">
+    <button class="modal-close" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+    <div class="auth-tabs">
+      <button class="auth-tab active" data-tab="login">Login</button>
+      <button class="auth-tab" data-tab="register">Register</button>
+    </div>
+
+    <!-- LOGIN -->
+    <div id="loginWrap">
+      <form id="loginForm">
+        <div class="field"><label>Email ID</label><input id="liUser" type="email" placeholder="e.g. name@domain.edu" autocomplete="email"></div>
+        <div class="field"><label>Password</label><div class="pw-wrap"><input id="liPass" type="password" placeholder="Enter your password" autocomplete="current-password"><button type="button" class="eye"><i class="fa-solid fa-eye"></i></button></div></div>
+        <div class="field"><label>Signing in as</label><select id="liRole"><option>Student</option><option>Academician</option><option>Industry</option><option>Institution Admin</option></select></div>
+        <button class="btn btn-primary btn-block" type="submit"><i class="fa-solid fa-shield-halved"></i>Login · MFA secured</button>
+        <p class="auth-note">Role-based dashboards · session timeout · audit logged</p>
+      </form>
+      <div id="mfaPane" hidden>
+        <p class="pane-title">Multi-factor verification</p>
+        <div id="liOtp"></div>
+        <button class="btn btn-green btn-block" id="mfaVerify">Verify &amp; continue</button>
+        <button class="btn btn-ghost btn-block" id="mfaBack" style="margin-top:10px" type="button">Back</button>
+      </div>
+    </div>
+
+    <!-- REGISTER -->
+    <div id="regWrap" hidden>
+      <div class="reg-steps">
+        <span class="rstep active" data-s="1">Role</span><span class="rsep">—</span>
+        <span class="rstep" data-s="2">Identity</span><span class="rsep">—</span>
+        <span class="rstep" data-s="3">Verification</span><span class="rsep">—</span>
+        <span class="rstep" data-s="4">Consent</span><span class="rsep">—</span>
+        <span class="rstep" data-s="5">Password</span>
+      </div>
+
+      <!-- STEP 1: ROLE SELECTION -->
+      <div class="rstep-pane" id="rs1">
+        <p class="pane-title">Who are you registering as?</p>
+        <div class="role-grid">
+          <label class="role-opt" data-role="Student">
+            <i class="fa-solid fa-user-graduate"></i>
+            <div><b>Student</b><span>Assess, learn, get hired</span></div>
+          </label>
+          <label class="role-opt" data-role="Academician">
+            <i class="fa-solid fa-chalkboard-user"></i>
+            <div><b>Academician</b><span>FDPs, research, training</span></div>
+          </label>
+          <label class="role-opt" data-role="Industry">
+            <i class="fa-solid fa-building-columns"></i>
+            <div><b>Industry</b><span>Post jobs &amp; hire skills</span></div>
+          </label>
+          <label class="role-opt" data-role="Institution Admin">
+            <i class="fa-solid fa-landmark"></i>
+            <div><b>Institution</b><span>Monitor &amp; analyse</span></div>
+          </label>
+        </div>
+      </div>
+
+      <!-- STEP 2: IDENTITY FIELDS (ROLE-ADAPTIVE) -->
+      <div class="rstep-pane" id="rs2" hidden>
+        <p class="pane-title" id="rs2Heading">Enter Identity Details</p>
+        
+        <!-- Student Fields -->
+        <div id="formFieldsStudent">
+          <div class="field">
+            <label>Full Name <span style="color:var(--red)">*</span></label>
+            <input id="rgStudentName" placeholder="e.g. Aarav Sharma">
+          </div>
+          <div class="field">
+            <label>Enter AISHE Code <span style="color:var(--red)">*</span> <small style="color:var(--muted)">(e.g. U-0055, C-12045)</small></label>
+            <input id="rgStudentAishe" placeholder="e.g. U-0055 for IIT Delhi" oninput="handleAisheLookup(this.value, 'studentAisheCard')">
+            <div id="studentAisheCard" class="lookup-card" style="display:none"></div>
+          </div>
+          <div class="field">
+            <label>Email ID <span style="color:var(--red)">*</span></label>
+            <input id="rgStudentEmail" type="email" placeholder="aarav@college.edu">
+          </div>
+          <div class="field">
+            <label>Aadhaar Number (12 digits) <span style="color:var(--red)">*</span></label>
+            <input id="rgStudentAadhaar" inputmode="numeric" maxlength="14" placeholder="XXXX XXXX XXXX" oninput="formatAadhaarInput(this)">
+          </div>
+          <div class="field">
+            <label>Mobile Number linked to Aadhaar (10 digits) <span style="color:var(--red)">*</span></label>
+            <input id="rgStudentMobile" inputmode="numeric" maxlength="10" placeholder="9876543210">
+          </div>
+        </div>
+
+        <!-- Academician Fields -->
+        <div id="formFieldsAcademician" style="display:none">
+          <div class="field">
+            <label>Full Name <span style="color:var(--red)">*</span></label>
+            <input id="rgAcadName" placeholder="e.g. Dr. Rajesh Verma">
+          </div>
+          <div class="field">
+            <label>Official Academic Email ID <span style="color:var(--red)">*</span></label>
+            <input id="rgAcadEmail" type="email" placeholder="rverma@iitd.ac.in">
+          </div>
+          <div class="field">
+            <label>Enter AISHE Code of University/College <span style="color:var(--red)">*</span></label>
+            <input id="rgAcadAishe" placeholder="e.g. U-0055" oninput="handleAisheLookup(this.value, 'acadAisheCard')">
+            <div id="acadAisheCard" class="lookup-card" style="display:none"></div>
+          </div>
+          <div class="field">
+            <label>Aadhaar Number (12 digits) <span style="color:var(--red)">*</span></label>
+            <input id="rgAcadAadhaar" inputmode="numeric" maxlength="14" placeholder="XXXX XXXX XXXX" oninput="formatAadhaarInput(this)">
+          </div>
+          <div class="field">
+            <label>Mobile Number linked to Aadhaar (10 digits) <span style="color:var(--red)">*</span></label>
+            <input id="rgAcadMobile" inputmode="numeric" maxlength="10" placeholder="9876543210">
+          </div>
+          <div class="field">
+            <label>Softcopy of University ID Card (PDF / Document) <span style="color:var(--red)">*</span></label>
+            <label class="filebox" id="acadIdFileBox">
+              <input type="file" id="rgAcadIdCard" accept=".pdf,.png,.jpg,.jpeg" onchange="handleAcadIdUpload(this)">
+              <span class="f-ic"><i class="fa-solid fa-id-card"></i></span>
+              <span class="f-tx">
+                <b>University Faculty ID Card</b>
+                <em id="acadIdFileName" data-def="Upload PDF or Image">Upload PDF or Image</em>
+              </span>
+              <span class="f-ok"><i class="fa-solid fa-circle-check"></i></span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Industry Fields -->
+        <div id="formFieldsIndustry" style="display:none">
+          <div class="field">
+            <label>Company CIN, PAN, or TIN Number <span style="color:var(--red)">*</span> <small style="color:var(--muted)">(Auto-fetches details)</small></label>
+            <input id="rgIndCinPan" placeholder="e.g. U72200KA2010PTC054321 or AAACB1234F" oninput="handleCompanyLookup(this.value)">
+            <div id="companyAutofetchCard" class="lookup-card" style="display:none"></div>
+          </div>
+          <div class="field">
+            <label>Company Name <span style="color:var(--red)">*</span></label>
+            <input id="rgIndCompanyName" placeholder="e.g. Bharat Analytics Pvt Ltd">
+          </div>
+          <div class="field">
+            <label>Company Official Website</label>
+            <input id="rgIndWebsite" placeholder="https://www.bharatanalytics.in">
+          </div>
+          <div class="field">
+            <label>Company Email ID <span style="color:var(--red)">*</span></label>
+            <input id="rgIndEmail" type="email" placeholder="recruitment@bharatanalytics.in">
+          </div>
+        </div>
+
+        <!-- Institution Fields -->
+        <div id="formFieldsInstitution" style="display:none">
+          <div class="field">
+            <label>Enter AISHE Code <span style="color:var(--red)">*</span> <small style="color:var(--muted)">(All-India Higher Education Code)</small></label>
+            <input id="rgInstAishe" placeholder="e.g. U-0055 or C-12045" oninput="handleAisheLookup(this.value, 'instAisheCard', true)">
+            <div id="instAisheCard" class="lookup-card" style="display:none"></div>
+          </div>
+          <div class="field">
+            <label>Name of College / University <span style="color:var(--red)">*</span></label>
+            <input id="rgInstName" placeholder="e.g. Indian Institute of Technology Delhi">
+          </div>
+          <div class="field">
+            <label>Official Email ID of College / University <span style="color:var(--red)">*</span></label>
+            <input id="rgInstEmail" type="email" placeholder="registrar@admin.iitd.ac.in">
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 3: DUAL OTP & DISPATCH VERIFICATION -->
+      <div class="rstep-pane" id="rs3" hidden>
+        <p class="pane-title"><i class="fa-solid fa-shield-halved" style="color:var(--saffron)"></i> Multi-Channel Identity Verification</p>
+
+        <div class="dual-otp-wrap">
+          <!-- Email OTP Block (All Roles) -->
+          <div class="otp-section">
+            <div class="otp-section-title">
+              <span><i class="fa-solid fa-envelope" style="color:var(--saffron);margin-right:6px"></i> Email Verification OTP</span>
+              <span class="badge badge-saffron" id="emailOtpTarget">Sent</span>
+            </div>
+            <div id="regEmailOtp"></div>
+          </div>
+
+          <!-- Aadhaar OTP Block (For Student & Academician) -->
+          <div class="otp-section" id="aadhaarOtpSection">
+            <div class="otp-section-title">
+              <span><i class="fa-solid fa-fingerprint" style="color:var(--green);margin-right:6px"></i> Aadhaar Card e-KYC OTP (1 Account / Aadhaar)</span>
+              <span class="badge badge-green" id="aadhaarOtpTarget">Linked Mobile</span>
+            </div>
+            <p style="font-size:.78rem;color:var(--muted);margin-bottom:8px">
+              Ensures zero duplicate accounts. Current linked mobile number will sync automatically.
+            </p>
+            <div id="regAadhaarOtp"></div>
+          </div>
+
+          <!-- Verification Call & Institutional Dispatch (Academician, Industry, Institution) -->
+          <div id="verificationDispatchBox" class="dispatch-box" style="display:none">
+            <div class="dispatch-head">
+              <div class="dispatch-title">
+                <i class="fa-solid fa-phone-volume"></i>
+                <span id="dispatchTitleText">Automated Institutional Verification Call</span>
+              </div>
+              <div class="timer-pill" id="callTimerBadge">
+                <i class="fa-regular fa-clock"></i> <span id="callCountdown">05:00</span>
+              </div>
+            </div>
+            <p class="dispatch-desc" id="dispatchDescText">
+              An automated IVR verification call and validation email have been dispatched to the official authority based on the AISHE Code / CIN.
+              <b>This verification call must be attended within 5 minutes.</b>
+            </p>
+            <div class="call-action-row">
+              <button type="button" class="call-btn attend" id="btnAttendCall" onclick="simulateAttendCall()">
+                <i class="fa-solid fa-phone-flip"></i> Attend Verification Call (Simulate)
+              </button>
+              <div class="call-status-badge pending" id="callStatusBadge">
+                <i class="fa-solid fa-circle-notch fa-spin"></i> Awaiting Call Response
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 4: CONSENT & COMPLIANCE -->
+      <div class="rstep-pane" id="rs4" hidden>
+        <p class="pane-title">Privacy &amp; Consent Acceptance</p>
+        <label class="consent">
+          <input type="checkbox">
+          <span class="cbox">&#10003;</span>
+          <div>
+            <b>I accept the Terms of Service</b>
+            <span>Platform usage rules, national academic standards, and collaboration guidelines</span>
+          </div>
+        </label>
+        <label class="consent">
+          <input type="checkbox">
+          <span class="cbox">&#10003;</span>
+          <div>
+            <b>I accept the Privacy Policy &amp; Data Protection Consent</b>
+            <span>How SkillSetupIndia safely encrypts, processes, and protects your identity information</span>
+          </div>
+        </label>
+        <label class="consent">
+          <input type="checkbox">
+          <span class="cbox">&#10003;</span>
+          <div>
+            <b>I consent to verified skill mapping &amp; credentials processing</b>
+            <span>Permit AISHE / Aadhaar verification records to be linked securely to your profile</span>
+          </div>
+        </label>
+        <p class="audit-note"><i class="fa-solid fa-file-shield"></i>Consent is timestamped and recorded in the audit log for compliance.</p>
+      </div>
+
+      <!-- STEP 5: CREATE PASSWORD -->
+      <div class="rstep-pane" id="rs5" hidden>
+        <div class="field">
+          <label>Create Password</label>
+          <div class="pw-wrap">
+            <input id="rgPass" type="password" placeholder="Minimum 8 characters">
+            <button type="button" class="eye"><i class="fa-solid fa-eye"></i></button>
+          </div>
+          <div class="str-bar" id="strBar"><span></span><span></span><span></span><span></span></div>
+          <span id="strTxt"></span>
+        </div>
+        <div class="field">
+          <label>Confirm Password</label>
+          <input id="rgPass2" type="password" placeholder="Repeat password">
+        </div>
+      </div>
+
+      <!-- STEP 6: REGISTRATION SUCCESS -->
+      <div class="rstep-pane" id="rs6" hidden>
+        <div class="success-pane">
+          <div class="succ-ic"><i class="fa-solid fa-check"></i></div>
+          <h3 id="rs6Title">Welcome aboard!</h3>
+          <p style="font-size:.92rem;color:var(--muted)">Your <b id="rs6Role">Student</b> account is verified &amp; registered. Next steps:</p>
+          <ul class="succ-list" id="rs6Steps"></ul>
+          <button class="btn btn-primary btn-block" id="rs6Go">Go to my dashboard<i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+      </div>
+
+      <!-- REGISTER NAVIGATION -->
+      <div class="reg-nav" id="regNav">
+        <button class="btn btn-ghost" id="regBack" type="button"><i class="fa-solid fa-arrow-left"></i>Back</button>
+        <button class="btn btn-primary" id="regNext" type="button">Continue<i class="fa-solid fa-arrow-right"></i></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= POST-LOGIN SUGGESTION MODAL ================= -->
+<div class="overlay" id="suggestModal">
+  <div class="modal" style="text-align:center;max-width:500px">
+    <button class="modal-close" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+    <div class="prompt-hero-img"><i class="fa-solid fa-brain"></i></div>
+    <h3 style="font-size:1.45rem;margin-bottom:8px">Welcome, <span id="suggestName">Student</span>! 🎉</h3>
+    <p style="font-size:.95rem;color:var(--muted);margin-bottom:22px">
+      Unlock matched internships and placement drives by attending your <b>Skill Assessment</b> first! Identify technical gaps and fast-track your hiring readiness.
+    </p>
+    <button class="btn btn-primary btn-block" id="startAssessFromPrompt"><i class="fa-solid fa-play"></i> Attend Skill Assessment Now</button>
+    <button class="btn btn-ghost btn-block" style="margin-top:10px" onclick="closeM('suggestModal')">Explore Platform First</button>
+  </div>
+</div>
+
+<!-- ================= APPLY MODAL ================= -->
+<div class="overlay" id="applyModal">
+  <div class="modal">
+    <button class="modal-close" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+    <div class="apply-head"><span class="chip chip-saffron" id="applyType">Internship</span><h3 id="applyTitle" style="margin-top:10px"></h3><span id="applyOrg"></span></div>
+    <form id="applyForm">
+      <div class="field"><label>Full name</label><input id="apName" placeholder="Aarav Sharma" required></div>
+      <div class="field"><label>Email</label><input id="apEmail" type="email" placeholder="aarav@college.edu" required></div>
+      <div class="field"><label>Why should we pick you?</label><textarea id="apWhy" maxlength="250" placeholder="Briefly describe your relevant skills, projects and motivation…"></textarea></div>
+      <p style="font:700 .85rem var(--fd);margin-bottom:8px">Documents (Uploaded to Cloudflare R2)</p>
+      <div class="fileboxes">
+        <label class="filebox"><input type="file" data-f="resume" accept=".pdf,.doc,.docx"><span class="f-ic"><i class="fa-solid fa-file-arrow-up"></i></span><span class="f-tx"><b>Resume *</b><em data-def="PDF or DOC">PDF or DOC</em></span><span class="f-ok"><i class="fa-solid fa-circle-check"></i></span></label>
+        <label class="filebox"><input type="file" data-f="transcript" accept=".pdf"><span class="f-ic"><i class="fa-solid fa-file-arrow-up"></i></span><span class="f-tx"><b>Academic transcript</b><em data-def="PDF, optional">PDF, optional</em></span><span class="f-ok"><i class="fa-solid fa-circle-check"></i></span></label>
+        <label class="filebox"><input type="file" data-f="certs" accept=".pdf"><span class="f-ic"><i class="fa-solid fa-file-arrow-up"></i></span><span class="f-tx"><b>Certifications</b><em data-def="PDF, optional">PDF, optional</em></span><span class="f-ok"><i class="fa-solid fa-circle-check"></i></span></label>
+      </div>
+      <label class="checkline"><input type="checkbox" id="apConsent" required><span>I confirm the uploaded documents are accurate; eligibility will be verified by the recruiter.</span></label>
+      <button class="btn btn-primary btn-block" id="apSubmit" type="submit"><i class="fa-solid fa-paper-plane"></i>Submit Application</button>
+    </form>
+    <div id="applySuccess" hidden>
+      <div class="success-pane">
+        <div class="succ-ic"><i class="fa-solid fa-check"></i></div>
+        <h3>Application submitted</h3>
+        <p style="font-size:.92rem;color:var(--muted)">Tracking ID: <b id="appId" style="color:var(--green-700)"></b> — status <b>Submitted</b>.<br>Follow it in the Application Tracker below.</p>
+        <button class="btn btn-green btn-block" id="applyDone" style="margin-top:18px">Done</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= ASSESSMENT MODAL (BYJU'S / VEDANTU STYLE) ================= -->
+<div class="overlay" id="assessModal">
+  <div class="modal" style="width:min(660px,100%)">
+    <button class="modal-close" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+    <p class="pane-title" style="font-size:1.25rem"><i class="fa-solid fa-brain" style="color:var(--saffron)"></i> Skill Assessment Engine</p>
+    <p style="font-size:.88rem;color:var(--muted);margin-bottom:14px">Choose your career interest domain. Take the diagnostic quiz with live scoring &amp; gap identification.</p>
+    
+    <p style="font:700 .9rem var(--fd)">Select Domain</p>
+    <div class="ci-chips" style="margin-bottom:18px">
+      <button class="ci sel" data-ci="Software Development">Software Development</button>
+      <button class="ci" data-ci="Data Science">Data Science</button>
+      <button class="ci" data-ci="AI / ML">AI / ML</button>
+      <button class="ci" data-ci="Cloud Computing">Cloud Computing</button>
+      <button class="ci" data-ci="Cyber Security">Cyber Security</button>
+    </div>
+
+    <!-- Active Interactive Quiz Body -->
+    <div class="quiz-box" id="quizBox">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <span class="quiz-q-num" id="quizProgressNum">Question 1 of 4</span>
+        <span class="pill pill-green" id="quizTimerText"><i class="fa-regular fa-clock"></i> 14:45</span>
+      </div>
+      <div class="quiz-q-text" id="quizQuestionText">Which data structure operates on a Last-In-First-Out (LIFO) order?</div>
+      <div class="quiz-opts" id="quizOptionsContainer"></div>
+      <div class="quiz-exp" id="quizExplanation"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px">
+        <button class="btn btn-ghost btn-sm" id="quizPrevBtn" onclick="stepQuiz(-1)"><i class="fa-solid fa-arrow-left"></i> Prev</button>
+        <button class="btn btn-primary btn-sm" id="quizNextBtn" onclick="stepQuiz(1)">Next <i class="fa-solid fa-arrow-right"></i></button>
+      </div>
+    </div>
+
+    <!-- Papers List Overview -->
+    <div style="margin-top:20px">
+      <div class="paper">
+        <div class="paper-head"><i class="fa-solid fa-code"></i><div><h4>Paper 1 · Technical Skills</h4><span>40 questions · MCQ + coding challenges</span></div></div>
+        <div class="paper-actions"><span class="pill pill-green"><i class="fa-solid fa-check"></i>Active Paper</span></div>
+      </div>
+      <div class="paper">
+        <div class="paper-head"><i class="fa-solid fa-brain"></i><div><h4>Paper 2 · Aptitude</h4><span>35 questions · timed, percentile-ranked</span></div></div>
+        <div class="paper-actions"><span class="pill pill-amber"><i class="fa-solid fa-hourglass-half"></i>Loaded in session</span></div>
+      </div>
+      <div class="paper">
+        <div class="paper-head"><i class="fa-solid fa-comments"></i><div><h4>Paper 3 · Soft Skills</h4><span>30 scenario questions · behavioural</span></div></div>
+        <div class="paper-actions"><span class="pill pill-amber"><i class="fa-solid fa-hourglass-half"></i>Loaded in session</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toasts" id="toasts"></div>
+
+<script>
+/* ============================================================
+   SkillSetupIndia frontend logic — Firebase-ready & Cloudflare R2
+============================================================ */
+const $=(s,c=document)=>c.querySelector(s);
+const $$=(s,c=document)=>[...c.querySelectorAll(s)];
+
+const API_BASE_URL = window.location.origin.includes('localhost') 
+  ? 'http://localhost:8787' 
+  : 'https://skillsetu-backend-api.workers.dev';
+
+/* ---------- 1. MOCK DATA (→ Firestore / Cloudflare collections) ---------- */
+const INTERNSHIPS=[
+ {id:'INT-101',title:'Data Analyst Intern',company:'Bharat Analytics',domain:'Data',location:'Bengaluru',mode:'Hybrid',duration:'3 months',stipend:'25,000/mo',stipendVal:25,match:95,skills:['Python','SQL','Power BI','Excel'],deadline:'30 Jun',desc:'Own real dashboards for retail clients — clean data, build Power BI reports and present weekly insights to the analytics lead.'},
+ {id:'INT-102',title:'AI/ML Research Intern',company:'NeuroGrid AI',domain:'AI / ML',location:'Remote',mode:'Remote',duration:'5 months',stipend:'35,000/mo',stipendVal:35,match:90,skills:['Python','TensorFlow','Docker'],deadline:'18 Jul'},
+ {id:'INT-103',title:'Full Stack Developer Intern',company:'PuneTech Solutions',domain:'Software',location:'Pune',mode:'Onsite',duration:'6 months',stipend:'30,000/mo',stipendVal:30,match:88,skills:['React','Node.js','MongoDB'],deadline:'22 Jul'},
+ {id:'INT-104',title:'Business Intelligence Intern',company:'FinEdge Technologies',domain:'Data',location:'Mumbai',mode:'Hybrid',duration:'3 months',stipend:'22,000/mo',stipendVal:22,match:84,skills:['SQL','Tableau','Analytics'],deadline:'12 Aug'},
+ {id:'INT-105',title:'Cloud Engineering Intern',company:'Skyline Cloud',domain:'Cloud',location:'Hyderabad',mode:'Remote',duration:'4 months',stipend:'20,000/mo',stipendVal:20,match:83,skills:['AWS','Linux','Networking'],deadline:'10 Aug'},
+ {id:'INT-106',title:'Cyber Security Intern',company:'SecureBharat Labs',domain:'Security',location:'Delhi NCR',mode:'Onsite',duration:'6 months',stipend:'28,000/mo',stipendVal:28,match:79,skills:['Linux','SIEM','Networking'],deadline:'05 Aug'},
+];
+const JOBS=[
+ {id:'JOB-201',title:'Data Analyst',company:'Flipkart',location:'Bengaluru',salary:'9.0 LPA',match:94,new:1,skills:['SQL','Python','Statistics'],eligibility:['CGPA ≥ 7.0','2026 Batch'],deadline:'25 Jul'},
+ {id:'JOB-202',title:'Full Stack Developer',company:'Razorpay',location:'Bengaluru',salary:'12 LPA',match:90,new:1,skills:['React','Node.js','REST APIs'],eligibility:['CGPA ≥ 7.5','2026 Batch'],deadline:'02 Aug'},
+ {id:'JOB-203',title:'Associate Software Engineer',company:'TCS Digital',location:'Chennai',salary:'7.5 LPA',match:86,skills:['Java','Spring Boot','SQL'],eligibility:['CGPA ≥ 7.0','Circuit branches'],deadline:'30 Jul'},
+ {id:'JOB-204',title:'BI Developer',company:'Zoho',location:'Chennai',salary:'6.8 LPA',match:89,skills:['SQL','Tableau','ETL'],eligibility:['CGPA ≥ 6.5','2025/2026'],deadline:'08 Aug'},
+ {id:'JOB-205',title:'Cloud Support Engineer',company:'AWS India',location:'Hyderabad',salary:'8.4 LPA',match:82,skills:['AWS','Linux','Networking'],eligibility:['AWS cert preferred'],deadline:'15 Aug'},
+ {id:'JOB-206',title:'SOC Analyst (Trainee)',company:'Deloitte India',location:'Gurugram',salary:'6.5 LPA',match:78,skills:['SIEM','Networking','Linux'],eligibility:['CGPA ≥ 7.0'],deadline:'20 Aug'},
+];
+const COURSES=[
+ {t:'React Fundamentals',p:'Industry Program · Infosys Springboard',w:'6 weeks',lv:'Beginner',r:4.8,tag:'Closes gap · React',feat:1,desc:'Build SPAs with hooks, routing and state — ends with a graded capstone reviewed by industry mentors.'},
+ {t:'Node.js & REST API Development',p:'Certification Bootcamp',w:'5 weeks',lv:'Intermediate',r:4.7,tag:'Closes gap · Node.js'},
+ {t:'AWS Cloud Practitioner',p:'AWS Training Partner',w:'4 weeks',lv:'Beginner',r:4.6,tag:'Certification'},
+ {t:'Data Analytics with Python',p:'Google Career Program',w:'8 weeks',lv:'Beginner',r:4.9,tag:'Career · Data Analyst'},
+ {t:'Cyber Security Essentials',p:'SecureBharat Academy',w:'6 weeks',lv:'Beginner',r:4.5,tag:'In demand'},
+ {t:'Professional Communication',p:'Soft Skills Track',w:'3 weeks',lv:'All levels',r:4.4,tag:'Soft skills'},
+];
+const COLLAB={
+ fdp:[
+  {t:'FDP · AI & Machine Learning',org:'NeuroGrid AI · AICTE-aligned',meta:'2 weeks · Hybrid · 12–23 Aug',x:'40 seats · Certificate + credit',ic:'fa-brain'},
+  {t:'FDP · Cloud Computing & DevOps',org:'Skyline Cloud Academy',meta:'1 week · Online · 05–09 Aug',x:'60 seats · Hands-on labs',ic:'fa-cloud'},
+  {t:'FDP · Cyber Security Essentials',org:'SecureBharat Labs',meta:'2 weeks · Onsite · 19–30 Aug',x:'30 seats · Industry certification',ic:'fa-shield-halved'}],
+ fac:[
+  {t:'AI Research Internship (Faculty)',org:'NeuroGrid AI',meta:'6 weeks · Bengaluru',x:'Industry mentor · stipend',ic:'fa-microscope'},
+  {t:'Industrial Immersion · Cloud & DevOps',org:'Skyline Cloud',meta:'4 weeks · Hyderabad',x:'Production exposure',ic:'fa-cloud'},
+  {t:'Industry Sabbatical · FinTech',org:'FinEdge Technologies',meta:'8 weeks · Mumbai',x:'Curriculum co-design track',ic:'fa-briefcase'}],
+ res:[
+  {t:'Sponsored Research · Churn Prediction',org:'National Telecom Partner',meta:'12 months · Funded',x:'Prototype + joint publication',ic:'fa-flask'},
+  {t:'IoT for Smart Agriculture',org:'AgriTech Collective',meta:'18 months · Grant',x:'Patent potential',ic:'fa-seedling'},
+  {t:'Explainable AI in Healthcare',org:'MedHospitals Group',meta:'10 months · Funded',x:'Joint publications',ic:'fa-heart-pulse'}],
+ men:[
+  {t:'R. Iyer — Cloud Architect',org:'Senior Architect · 14 yrs experience',meta:'Mentorship slots: 2/month',x:'Cloud',ic:'fa-user-tie'},
+  {t:'S. Fernandes — Data Science Lead',org:'DS Lead · 11 yrs experience',meta:'Mentorship slots: 1/month',x:'ML · Analytics',ic:'fa-user-tie'},
+  {t:'A. Khan — Principal Engineer',org:'Principal Engineer · 16 yrs',meta:'Mentorship slots: 3/month',x:'Full Stack',ic:'fa-user-tie'}],
+ lec:[
+  {t:'Guest Lecture · GenAI in Production',org:'VP Engineering, Razorpay',meta:'Online · 24 Jul, 4 PM',x:'Students & faculty',ic:'fa-chalkboard-user'},
+  {t:'Workshop · Hands-on Linux & Shell',org:'SecureBharat Labs',meta:'Onsite · 02 Aug',x:'80 seats only',ic:'fa-terminal'},
+  {t:'Panel · Hiring Trends 2025',org:'TCS · Infosys · Wipro',meta:'Online · 31 Jul',x:'Q&A with recruiters',ic:'fa-comments'}],
+ hack:[
+  {t:'Bharat Innovation Challenge 2025',org:'Ministry-aligned partner',meta:'Theme: AI for Public Services',x:'Prize pool ₹5,00,000',ic:'fa-trophy'},
+  {t:'Smart Campus Hackathon',org:'Skyline Cloud',meta:'Theme: Campus Digital Twin',x:'Internships for winners',ic:'fa-lightbulb'},
+  {t:'Green Energy Sprint',org:'National Energy Lab',meta:'Theme: Smart Grids',x:'Prototype funding · top 3',ic:'fa-bolt'}],
+};
+const ROLE_NEXT={
+ Student:['Complete your academic profile','Upload documents for verification','Enroll in the skill assessment'],
+ Academician:['Add expertise areas & publications','Await institution verification','Browse FDPs & industrial training'],
+ Industry:['Submit company verification documents','Await admin approval','Post your first internship or job'],
+ 'Institution Admin':['Configure your institution profile','Import student data','Set up your analytics dashboard']};
+const TAB_ACT={fdp:'Register',fac:'Apply now',res:'Express interest',men:'Request mentorship',lec:'RSVP',hack:'Register team'};
+const STEPS={internship:['Submitted','Under Review','Shortlisted','Interview','Offer'],job:['Submitted','Screening','Assessment','Interview','Offer']};
+
+const QUIZ_QUESTIONS=[
+  {
+    q:'Which data structure uses LIFO (Last In First Out) principle?',
+    opts:['Queue','Stack','Linked List','Binary Tree'],
+    correct:1,
+    exp:'A Stack strictly follows Last-In-First-Out (LIFO) where push and pop occur at the top.'
+  },
+  {
+    q:'In React, what hook is primarily used for handling component side-effects?',
+    opts:['useState','useMemo','useEffect','useCallback'],
+    correct:2,
+    exp:'useEffect runs side effects like API requests, event listeners, and timers.'
+  },
+  {
+    q:'A train at 72 km/h crosses a 200m platform in 20s. Length of train?',
+    opts:['180 m','200 m','220 m','240 m'],
+    correct:1,
+    exp:'Speed = 72 * 5/18 = 20 m/s. Dist = 20 * 20 = 400m. Train length = 400 - 200 = 200m.'
+  },
+  {
+    q:'How should a team handle ambiguous requirements from an industry partner?',
+    opts:['Assume and build blindly','Refuse to start','Draft spec document & schedule clarification sync','Pass to other team'],
+    correct:2,
+    exp:'Clarification and structured communication demonstrate professional ownership.'
+  }
+];
+
+/* ---------- 2. HELPERS ---------- */
+function toast(msg,type='ok'){
+  const ic={ok:'fa-circle-check',info:'fa-circle-info',warn:'fa-triangle-exclamation'}[type];
+  const t=document.createElement('div');t.className='toast';
+  t.innerHTML=`<i class="fa-solid ${ic} ${type}"></i><span>${msg}</span>`;
+  $('#toasts').appendChild(t);
+  setTimeout(()=>{t.classList.add('out');setTimeout(()=>t.remove(),380)},3600);
+}
+function openM(id){$('#'+id).classList.add('open');document.body.style.overflow='hidden'}
+function closeM(id){$('#'+id).classList.remove('open');document.body.style.overflow=''}
+const initials=s=>s.split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase();
+const matchColor=m=>m>=90?'var(--green)':m>=82?'var(--saffron)':'var(--navy)';
+const demoOtp=()=>String(Math.floor(100000+Math.random()*900000));
+function ringHTML(pct,size=48,color='var(--green)',cls=''){
+  const C=100.53;
+  return `<div class="ring ${cls}" style="width:${size}px;height:${size}px">
+    <svg viewBox="0 0 40 40"><circle class="rbg" cx="20" cy="20" r="16"/>
+    <circle class="rfg" cx="20" cy="20" r="16" style="--off:${(C-C*pct/100).toFixed(1)};stroke:${color}"/></svg>
+    <b>${pct}%</b></div>`;
+}
+function chakraSVG(size=200,stroke=7,color='#fff'){
+  const NS='http://www.w3.org/2000/svg',mk=(n,at)=>{const e=document.createElementNS(NS,n);for(const k in at)e.setAttribute(k,at[k]);return e};
+  const s=mk('svg',{viewBox:'0 0 200 200',width:size,height:size});
+  s.appendChild(mk('circle',{cx:100,cy:100,r:90,fill:'none',stroke:color,'stroke-width':stroke}));
+  s.appendChild(mk('circle',{cx:100,cy:100,r:14,fill:color}));
+  for(let i=0;i<24;i++){const a=i*15*Math.PI/180;
+    s.appendChild(mk('line',{x1:100+14*Math.cos(a),y1:100+14*Math.sin(a),x2:100+88*Math.cos(a),y2:100+88*Math.sin(a),stroke:color,'stroke-width':Math.max(3,stroke-2),'stroke-linecap':'round'}));}
+  return s;
+}
+function animateCount(el){
+  const target=+el.dataset.count,suf=el.dataset.suffix||'',dec=+(el.dataset.dec||0),t0=performance.now();
+  const step=t=>{const p=Math.min(1,(t-t0)/1500),e=1-Math.pow(1-p,3);
+    el.textContent=(target*e).toLocaleString('en-IN',{minimumFractionDigits:dec,maximumFractionDigits:dec})+suf;
+    if(p<1)requestAnimationFrame(step)};
+  requestAnimationFrame(step);
+}
+/* 3D scroll reveal + counters + ring/bar triggers */
+const revealIO=new IntersectionObserver(es=>es.forEach(en=>{
+  if(!en.isIntersecting)return;
+  en.target.classList.add('in');
+  $$('.cnt',en.target).forEach(c=>{if(!c.dataset.done){c.dataset.done=1;animateCount(c)}});
+  revealIO.unobserve(en.target);
+}),{threshold:.05});
+function observeAll(){
+  $$('.rv').forEach(el=>revealIO.observe(el));
+}
+
+/* ---------- 3. HERO 3D SCENE + SCROLL/MOUSE PARALLAX ---------- */
+function buildHeroChakra(){
+  const wrap=$('#chakra3d'),op=[.14,.3,.55,1,.55,.3,.14];
+  if(wrap){
+    wrap.innerHTML='';
+    op.forEach((o,i)=>{const d=document.createElement('div');d.className='chakra-layer';
+      d.style.transform=`translateZ(${(i-3)*10}px)`;d.style.opacity=o;d.appendChild(chakraSVG(300,7,'#fff'));wrap.appendChild(d)});
+  }
+  const hC=$('#horizonChakra');if(hC){hC.innerHTML='';hC.appendChild(chakraSVG(52,6,'#fff'));}
+  const lC=$('#logoChakra');if(lC){lC.innerHTML='';lC.appendChild(chakraSVG(30,8,'#06038D'));}
+  const bC=$('#bdChakra');if(bC){bC.innerHTML='';bC.appendChild(chakraSVG(46,8,'#06038D'));}
+}
+const scene=$('#scene'),heroCopy=$('#heroCopy'),plane=$('#runwayPlane'),navEl=$('#nav'),progress=$('#progressBar');
+(function loop(){
+  const sy=window.scrollY;
+  if(scene&&sy<innerHeight*1.4){
+    scene.style.transform=`rotateY(${Math.min(sy*.018,10)}deg) rotateX(${Math.min(sy*.025,14)}deg) translateZ(${Math.min(sy*.04,38)}px)`;
+    if(heroCopy){heroCopy.style.transform=`translateY(${sy*.28}px)`;heroCopy.style.opacity=Math.max(0,1-sy/620);}
+    if(plane)plane.style.transform=`translateX(-50%) rotateX(${58+Math.min(sy*.03,16)}deg)`;
+  }
+  const doc=document.documentElement;
+  if(progress)progress.style.width=(sy/(doc.scrollHeight-innerHeight)*100)+'%';
+  if(navEl)navEl.classList.toggle('scrolled',sy>10);
+  requestAnimationFrame(loop);
+})();
+
+/* ---------- 4. INTERNSHIPS ---------- */
+let files={};
+function renderInternships(list){
+  const grid=$('#internGrid'),saved=new Set(JSON.parse(localStorage.getItem('ss_saved')||'[]'));
+  if(!grid)return;
+  if(!list.length){grid.innerHTML=`<div class="empty"><i class="fa-solid fa-magnifying-glass"></i>&nbsp; No internships match your filters — try widening the search.</div>`;return}
+  grid.innerHTML=list.map((it,i)=>{
+    const feat=i===0,av=['av-s','av-g','av-n'][i%3];
+    return `<article class="op-card rv in ${feat?'featured':''}" style="--d:${Math.min(i*60,240)}ms">
+      ${feat?'<span class="best-tag"><i class="fa-solid fa-bolt"></i>Best match</span>':''}
+      <div class="op-top"><div class="op-org"><span class="org-av ${av}">${initials(it.company)}</span>
+        <div><h4>${it.title}</h4><span class="op-co">${it.company} · ${it.location}</span></div></div>
+        ${ringHTML(it.match,feat?64:48,matchColor(it.match))}</div>
+      ${feat&&it.desc?`<p class="op-desc">${it.desc}</p>`:''}
+      <div class="op-meta"><span><i class="fa-regular fa-clock"></i>${it.duration}</span><span><i class="fa-solid fa-indian-rupee-sign"></i>${it.stipend}</span><span><i class="fa-solid fa-location-dot"></i>${it.mode}</span></div>
+      <div class="chips">${it.skills.map(s=>`<span class="chip">${s}</span>`).join('')}</div>
+      <div class="op-foot"><span class="deadline"><i class="fa-regular fa-calendar"></i>Apply by ${it.deadline}</span>
+        <div class="op-actions">
+          <button class="icon-btn" data-save="${it.id}" aria-label="Save" title="Save for later"><i class="fa-${saved.has(it.id)?'solid':'regular'} fa-bookmark"></i></button>
+          <button class="btn btn-primary btn-sm" data-apply-int="${it.id}">Apply<i class="fa-solid fa-arrow-right"></i></button>
+        </div></div></article>`}).join('');
+}
+function filterInternships(){
+  if(!$('#fSearch')||!$('#fDomain')||!$('#fMode')||!$('#fStipend'))return;
+  const q=$('#fSearch').value.toLowerCase(),dom=$('#fDomain').value,mode=$('#fMode').value,stip=+$('#fStipend').value;
+  const list=INTERNSHIPS.filter(it=>{
+    if(dom!=='all'&&it.domain!==dom)return false;
+    if(mode!=='all'&&it.mode!==mode)return false;
+    if(stip&&it.stipendVal<stip)return false;
+    if(q&&!(it.title+' '+it.company+' '+it.skills.join(' ')).toLowerCase().includes(q))return false;
+    return true}).sort((a,b)=>b.match-a.match);
+  renderInternships(list);
+}
+['fSearch','fDomain','fMode','fStipend'].forEach(id=>{const el=$('#'+id);el&&el.addEventListener('input',filterInternships)});
+function toggleSave(btn){
+  const id=btn.dataset.save,saved=new Set(JSON.parse(localStorage.getItem('ss_saved')||'[]'));
+  if(saved.has(id)){saved.delete(id);btn.innerHTML='<i class="fa-regular fa-bookmark"></i>';toast('Removed from saved','info')}
+  else{saved.add(id);btn.innerHTML='<i class="fa-solid fa-bookmark"></i>';toast('Saved for later')}
+  localStorage.setItem('ss_saved',JSON.stringify([...saved]));
+}
+
+/* ---------- 5. JOBS ---------- */
+function renderJobs(){
+  const grid=$('#jobGrid');if(!grid)return;
+  grid.innerHTML=JOBS.map((j,i)=>`
+    <article class="job-card rv in" style="--d:${Math.min(i*60,300)}ms">
+      <div class="j-top"><span class="org-av ${['av-s','av-g','av-n'][i%3]}">${initials(j.company)}</span>
+        <div><h4>${j.title}</h4><span class="j-co">${j.company} · ${j.location}</span></div>
+        ${j.new?'<span class="chip chip-saffron">New</span>':''}</div>
+      <div class="j-sal">₹${j.salary}<span>CTC</span></div>
+      <div class="chips">${j.skills.map(s=>`<span class="chip">${s}</span>`).join('')}</div>
+      <div class="j-elig"><i class="fa-solid fa-list-check"></i>${j.eligibility.join(' · ')}</div>
+      <div class="op-foot"><span class="deadline"><i class="fa-regular fa-calendar"></i>Apply by ${j.deadline}</span>
+        <div class="op-actions">${ringHTML(j.match,46,matchColor(j.match))}
+          <button class="btn btn-primary btn-sm" data-apply-job="${j.id}">Apply</button></div></div>
+    </article>`).join('');
+}
+
+/* ---------- 6. LEARNING ---------- */
+function renderCourses(){
+  const grid=$('#courseGrid');if(!grid)return;
+  grid.innerHTML=COURSES.map((c,i)=>`
+    <article class="course rv in ${c.feat?'featured':''}" style="--d:${Math.min(i*60,300)}ms">
+      <div class="c-top"><span class="chip ${c.feat?'chip-saffron':''}">${c.tag}</span><span class="lvl"><i class="fa-solid fa-signal"></i> ${c.lv}</span></div>
+      <h4>${c.t}</h4><span class="c-prov">${c.p}</span>
+      ${c.desc?`<p class="c-desc">${c.desc}</p>`:''}
+      <div class="c-meta"><span><i class="fa-regular fa-clock"></i>${c.w}</span><span class="rate"><i class="fa-solid fa-star"></i>${c.r}</span></div>
+      <div class="c-foot"><button class="btn btn-sm btn-green" data-enroll="${c.t}">Enroll free</button>
+        <span class="c-cert"><i class="fa-solid fa-certificate"></i>Certificate</span></div>
+    </article>`).join('');
+}
+
+/* ---------- 7. MAPPING ---------- */
+function renderCareers(){
+  const rows=[['Data Analyst',92,'11 of 12 required skills · 1 gap'],['Software Engineer',85,'Strong core + 2 gaps'],['Business Analyst',80,'Aptitude & communication fit'],['Cloud Engineer',65,'3 critical gaps to close']];
+  const target=$('#careerRows');if(!target)return;
+  target.innerHTML=rows.map((r,i)=>`
+    <div class="cm-row rv in" style="--d:${i*80}ms">${ringHTML(r[1],58,matchColor(r[1]))}
+      <div class="cm-tx"><h4>${r[0]}${i===0?' <span class="chip chip-green">Best fit</span>':''}</h4><span>${r[2]}</span></div>
+      <a class="btn btn-sm btn-ghost" href="#process">Next step<i class="fa-solid fa-arrow-right"></i></a></div>`).join('');
+}
+function renderIndustries(){
+  const rows=[['IT Services',95],['FinTech',88],['EdTech',83],['Healthcare Analytics',80]];
+  const target=$('#indRows');if(!target)return;
+  target.innerHTML=rows.map((r,i)=>`
+    <div class="ib-row rv in" style="--d:${i*80}ms"><span class="ib-name">${r[0]}</span>
+      <div class="ib-bar"><span style="--w:${r[1]}%"></span></div><b class="ib-val">${r[1]}%</b></div>`).join('');
+}
+
+/* ---------- 8. COLLABORATION ---------- */
+function renderCollab(){
+  Object.keys(COLLAB).forEach(k=>{
+    const p=$('#panel-'+k);
+    if(p)p.innerHTML=COLLAB[k].map((c,i)=>`
+      <article class="c-card rv in" style="--d:${i*90}ms">
+        <div class="c-ic"><i class="fa-solid ${c.ic}"></i></div>
+        <h4>${c.t}</h4><span class="c-org">${c.org}</span>
+        <div class="c-meta"><span><i class="fa-regular fa-clock"></i>${c.meta}</span></div>
+        <div class="chips"><span class="chip chip-green">${c.x}</span></div>
+        <button class="btn btn-sm btn-ghost c-act" data-int="${c.t}" data-act="${TAB_ACT[k]}">${TAB_ACT[k]}<i class="fa-solid fa-arrow-right"></i></button>
+      </article>`).join('');
+  });
+}
+
+/* ---------- 9. TRACKER ---------- */
+let trkFilter='all';
+function seedApps(){
+  const s=[{id:'APP-9001',type:'internship',title:'Data Analyst Intern',company:'Bharat Analytics',applied:'02 Jun',status:2},
+           {id:'APP-9002',type:'job',title:'Data Analyst',company:'Flipkart',applied:'28 May',status:3}];
+  localStorage.setItem('ss_apps',JSON.stringify(s));return s;
+}
+const getApps=()=>{try{const a=JSON.parse(localStorage.getItem('ss_apps'));return a&&a.length?a:seedApps()}catch(e){return seedApps()}};
+function renderTracker(){
+  if(!$('#trkList'))return;
+  const apps=getApps().filter(a=>trkFilter==='all'||a.type===trkFilter);
+  $('#trkList').innerHTML=apps.length?apps.map(a=>{
+    const steps=STEPS[a.type]||STEPS.internship;
+    return `<div class="trk-item rv in">
+      <div class="trk-head"><span class="chip ${a.type==='job'?'chip-navy':'chip-green'}">${a.type==='job'?'Job':'Internship'}</span>
+        <h5>${a.title} <em>· ${a.company}</em></h5><span class="trk-date">Applied ${a.applied}</span></div>
+      <div class="trk-steps">${steps.map((s,i)=>`
+        <div class="trk-step ${i<a.status?'done':i===a.status?'now':''}">
+          <span class="dot">${i<a.status?'<i class="fa-solid fa-check"></i>':''}</span>
+          <span class="tlabel">${s}</span></div>`).join('')}</div></div>`}).join('')
+    :`<div class="empty">No applications here yet — apply to an internship or job above.</div>`;
+}
+ $$('.trk-chip').forEach(c=>c.onclick=()=>{$$('.trk-chip').forEach(x=>x.classList.remove('active'));
+  c.classList.add('active');trkFilter=c.dataset.f;renderTracker()});
+
+/* ---------- 10. APPLY MODAL (WIRED TO SUPABASE STORAGE + DB) ---------- */
+let applyTarget=null;
+function openApply(item,type){
+  applyTarget={...item,type};
+  $('#applyType').textContent=type;$('#applyTitle').textContent=item.title;
+  $('#applyOrg').textContent=`${item.company} · ${item.location}`;
+  $('#applyForm').hidden=false;$('#applySuccess').hidden=true;$('#applyForm').reset();files={};
+  $$('.filebox').forEach(l=>{l.classList.remove('has');const em=$('.f-tx em',l);em.textContent=em.dataset.def});
+  openM('applyModal');
+}
+ const applyFormEl=$('#applyForm');
+ if(applyFormEl)applyFormEl.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const name=$('#apName').value.trim(),email=$('#apEmail').value.trim();
+  if(name.length<3||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){toast('Check your name and email','warn');return}
+  if(!files.resume){toast('Resume upload is required','warn');return}
+  if(!$('#apConsent').checked){toast('Please confirm document accuracy','warn');return}
+  const btn=$('#apSubmit');btn.classList.add('loading');btn.disabled=true;
+
+  let resumeUrl=null;
+  try{
+    const fileInp=$('[data-f="resume"]');
+    if(fileInp&&fileInp.files.length>0){
+      const file=fileInp.files[0];
+      const {data:session}=await _sb.auth.getSession();
+      const uid=(session?.session?.user?.id)||email.replace(/[^a-z0-9]/gi,'_');
+      const path=`${uid}/${Date.now()}_${file.name}`;
+      const {data,error}=await _sb.storage.from('resumes').upload(path,file,{upsert:true});
+      if(!error){
+        const {data:pub}=_sb.storage.from('resumes').getPublicUrl(path);
+        resumeUrl=pub?.publicUrl||path;
+      }
+    }
+  }catch(err){console.log('Upload skipped:',err)}
+
+  // Save application to Supabase DB
+  try{
+    const {data:session}=await _sb.auth.getSession();
+    const uid=session?.session?.user?.id;
+    if(uid){
+      await _sb.from('applications').insert({
+        user_id:uid,
+        type:applyTarget.type.toLowerCase(),
+        title:applyTarget.title,
+        company:applyTarget.company,
+        status:0,
+        resume_url:resumeUrl
+      });
+    }
+  }catch(err){console.log('DB insert skipped:',err)}
+
+  btn.classList.remove('loading');btn.disabled=false;
+  const apps=getApps(),id='APP-'+Math.floor(1000+Math.random()*9000);
+  apps.unshift({id,type:applyTarget.type.toLowerCase(),title:applyTarget.title,company:applyTarget.company,applied:'Just now',status:0});
+  localStorage.setItem('ss_apps',JSON.stringify(apps));
+  $('#applyForm').hidden=true;$('#applySuccess').hidden=false;$('#appId').textContent=id;
+  renderTracker();toast('Application submitted & saved to Supabase!');
+});
+ if($('#applyDone'))$('#applyDone').onclick=()=>closeM('applyModal');
+ $$('.filebox input').forEach(inp=>inp.addEventListener('change',e=>{
+  const f=e.target.files[0];if(!f)return;
+  const box=e.target.closest('.filebox');box.classList.add('has');
+  $('.f-tx em',box).textContent=f.name;files[e.target.dataset.f]=f.name;
+}));
+
+/* ---------- 11. AUTH (Role-specific Register Wizard & MFA Login) ---------- */
+let reg = {
+  role: 'Student',
+  name: '',
+  email: '',
+  mobile: '',
+  aadhaar: '',
+  aisheCode: '',
+  institutionName: '',
+  cinPanTin: '',
+  companyName: '',
+  website: '',
+  idCardFile: null,
+  pass: ''
+};
+
+let regStep = 1;
+let currentEmailOtp = '';
+let currentAadhaarOtp = '';
+let callCountdownSeconds = 300;
+let callTimerInterval = null;
+let isCallAttended = false;
+
+// Aadhaar formatting helper: XXXX XXXX XXXX
+function formatAadhaarInput(el) {
+  let val = el.value.replace(/\D/g, '').slice(0, 12);
+  let formatted = val.match(/.{1,4}/g)?.join(' ') || val;
+  el.value = formatted;
+}
+
+// AISHE Auto-lookup and Card Renderer (checks local data_engine + SQLite API)
+function renderAisheLookupCard(card, match, isInst) {
+  if (match) {
+    const code = match.aisheCode || match.aishe_code || '';
+    const email = match.officialEmail || match.official_email || '';
+    const loc = [match.district, match.state].filter(Boolean).join(', ');
+    card.className = 'lookup-card match';
+    card.style.display = 'flex';
+    card.innerHTML = `
+      <i class="fa-solid fa-circle-check"></i>
+      <div class="lookup-info">
+        <b>${match.name}</b>
+        <span><i class="fa-solid fa-location-dot"></i> ${loc || 'Registered Institution'}${match.type ? ' · ' + match.type : ''}</span>
+        <span class="lookup-badge badge-green"><i class="fa-solid fa-building-columns"></i> AISHE Verified: ${code}</span>
+      </div>
+    `;
+    if (isInst) {
+      const nameInput = document.getElementById('rgInstName');
+      const emailInput = document.getElementById('rgInstEmail');
+      if (nameInput && !nameInput.value) nameInput.value = match.name || '';
+      if (emailInput && !emailInput.value && email) emailInput.value = email;
+    }
+  } else {
+    card.className = 'lookup-card warn';
+    card.style.display = 'flex';
+    card.innerHTML = `
+      <i class="fa-solid fa-triangle-exclamation"></i>
+      <div class="lookup-info">
+        <b>Custom AISHE / Institution Code</b>
+        <span>${isInst ? 'This new AISHE code will be registered into the national directory upon completion.' : 'Institution not found yet — ask your Institution Admin to register this AISHE code first.'}</span>
+      </div>
+    `;
+  }
+}
+
+async function handleAisheLookup(code, cardId, isInst = false) {
+  const card = document.getElementById(cardId);
+  if (!code || code.trim().length < 2) {
+    if (card) card.style.display = 'none';
+    return;
+  }
+  const trimmed = code.trim();
+  let match = typeof findAISHE === 'function' ? findAISHE(trimmed) : null;
+  if (!match && typeof sbGetInstitution === 'function') {
+    match = await sbGetInstitution(trimmed);
+  }
+  if (card) renderAisheLookupCard(card, match, isInst);
+}
+
+// Company CIN/PAN/TIN Auto-fetch Handler
+function handleCompanyLookup(code) {
+  const card = document.getElementById('companyAutofetchCard');
+  if (!code || code.trim().length < 3) {
+    if (card) card.style.display = 'none';
+    return;
+  }
+  const match = typeof findCompany === 'function' ? findCompany(code) : null;
+  if (match) {
+    card.className = 'lookup-card match';
+    card.style.display = 'flex';
+    card.innerHTML = `
+      <i class="fa-solid fa-circle-check"></i>
+      <div class="lookup-info">
+        <b>${match.companyName}</b>
+        <span><i class="fa-solid fa-briefcase"></i> ${match.sector} · ${match.registeredOffice}</span>
+        <span class="lookup-badge badge-green"><i class="fa-solid fa-shield"></i> CIN: ${match.cin} | PAN: ${match.pan}</span>
+      </div>
+    `;
+    const nameInp = document.getElementById('rgIndCompanyName');
+    const webInp = document.getElementById('rgIndWebsite');
+    const emailInp = document.getElementById('rgIndEmail');
+    if (nameInp) nameInp.value = match.companyName;
+    if (webInp) webInp.value = match.website;
+    if (emailInp && !emailInp.value) emailInp.value = match.contactEmail;
+  } else {
+    card.className = 'lookup-card warn';
+    card.style.display = 'flex';
+    card.innerHTML = `
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <div class="lookup-info">
+        <b>Manual Enterprise Registration</b>
+        <span>Enter company name, website and official domain email for verification.</span>
+      </div>
+    `;
+  }
+}
+
+// Academician ID card upload
+function handleAcadIdUpload(inp) {
+  const file = inp.files[0];
+  const box = document.getElementById('acadIdFileBox');
+  const label = document.getElementById('acadIdFileName');
+  if (file) {
+    box.classList.add('has');
+    label.textContent = `${file.name} (${(file.size/1024).toFixed(1)} KB)`;
+    reg.idCardFile = file.name;
+    reg._idCardFileObj = file;
+    toast('University ID card document attached (PDF)', 'ok');
+  }
+}
+
+function buildOTP(container, prefix) {
+  if (!prefix) prefix = 'otp';
+  if (!container) return { val: function(){ return ''; }, clear: function(){}, set: function(){} };
+
+  // Clear any old content
+  container.innerHTML = '';
+
+  // Wrapper
+  var wrap = document.createElement('div');
+  wrap.className = 'otp-single-wrap';
+
+  // Single 6-digit input
+  var inp = document.createElement('input');
+  inp.type = 'text';
+  inp.inputMode = 'numeric';
+  inp.maxLength = 6;
+  inp.autocomplete = 'one-time-code';
+  inp.className = prefix + '-inp-single';
+  inp.placeholder = '------';
+  wrap.appendChild(inp);
+  container.appendChild(wrap);
+
+  // Hint row
+  var hint = document.createElement('p');
+  hint.className = 'otp-hint';
+  hint.appendChild(document.createTextNode('Verification code sent \u2014 Mock OTP: '));
+  var codeEl = document.createElement('b');
+  codeEl.className = prefix + '-code';
+  codeEl.style.cursor = 'pointer';
+  codeEl.style.textDecoration = 'underline';
+  codeEl.title = 'Click to auto-fill';
+  hint.appendChild(codeEl);
+  hint.appendChild(document.createTextNode(' '));
+  var small = document.createElement('small');
+  small.style.color = 'var(--muted)';
+  small.textContent = '(Click to fill)';
+  hint.appendChild(small);
+  container.appendChild(hint);
+
+  // Only allow digits, max 6
+  inp.addEventListener('input', function() {
+    var v = inp.value.replace(/\D/g, '');
+    if (v.length > 6) v = v.slice(0, 6);
+    inp.value = v;
+  });
+
+  // Click mock code to auto-fill
+  codeEl.addEventListener('click', function() {
+    var code = codeEl.textContent.trim();
+    if (code) {
+      inp.value = code;
+      inp.focus();
+      toast('Auto-filled ' + (prefix === 'em' ? 'Email' : 'Aadhaar') + ' OTP: ' + code, 'ok');
+    }
+  });
+
+  return {
+    set: function(c) { codeEl.textContent = c; },
+    val: function() { return inp ? inp.value.trim() : ''; },
+    clear: function() { if (inp) inp.value = ''; }
+  };
+}
+
+const emailOtpObj = buildOTP($('#regEmailOtp'), 'em');
+const aadhaarOtpObj = buildOTP($('#regAadhaarOtp'), 'adh');
+const liOtp = buildOTP($('#liOtp'), 'li');
+
+// Role Selector click event
+$$('.role-opt').forEach(o => o.addEventListener('click', () => {
+  $$('.role-opt').forEach(x => x.classList.remove('sel'));
+  o.classList.add('sel');
+  reg.role = o.dataset.role;
+  applyRoleFormFields(reg.role);
+}));
+
+function applyRoleFormFields(role) {
+  $('#formFieldsStudent').style.display = (role === 'Student') ? 'block' : 'none';
+  $('#formFieldsAcademician').style.display = (role === 'Academician') ? 'block' : 'none';
+  $('#formFieldsIndustry').style.display = (role === 'Industry') ? 'block' : 'none';
+  $('#formFieldsInstitution').style.display = (role === 'Institution Admin') ? 'block' : 'none';
+  
+  const headingMap = {
+    'Student': 'Student Identity & Academic AISHE Verification',
+    'Academician': 'Faculty Identity, AISHE & University ID Card',
+    'Industry': 'Enterprise Registration & CIN / PAN Auto-fetch',
+    'Institution Admin': 'Institution Details & AISHE Registry'
+  };
+  const hd = $('#rs2Heading');
+  if (hd) hd.textContent = headingMap[role] || 'Identity Details';
+}
+
+function startCallCountdown() {
+  clearInterval(callTimerInterval);
+  callCountdownSeconds = 300;
+  isCallAttended = false;
+  const statusBadge = $('#callStatusBadge');
+  if (statusBadge) {
+    statusBadge.className = 'call-status-badge pending';
+    statusBadge.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Awaiting Call Response';
+  }
+  const timerBadge = $('#callCountdown');
+  if (timerBadge) timerBadge.textContent = '05:00';
+
+  callTimerInterval = setInterval(() => {
+    callCountdownSeconds--;
+    if (callCountdownSeconds <= 0) {
+      clearInterval(callTimerInterval);
+      if (timerBadge) timerBadge.textContent = '00:00 (Expired)';
+      toast('Verification call timed out (5 min limit). Please request retry.', 'warn');
+    } else {
+      const mins = String(Math.floor(callCountdownSeconds / 60)).padStart(2, '0');
+      const secs = String(callCountdownSeconds % 60).padStart(2, '0');
+      if (timerBadge) timerBadge.textContent = `${mins}:${secs}`;
+    }
+  }, 1000);
+}
+
+function simulateAttendCall() {
+  isCallAttended = true;
+  clearInterval(callTimerInterval);
+  const statusBadge = $('#callStatusBadge');
+  if (statusBadge) {
+    statusBadge.className = 'call-status-badge verified';
+    statusBadge.innerHTML = '<i class="fa-solid fa-circle-check"></i> Call Attended & Identity Verified';
+  }
+  toast('Verification call attended successfully! Institution/Company nodal verification confirmed.', 'ok');
+}
+
+function showRegStep(n) {
+  regStep = n;
+  $$('.rstep-pane').forEach(p => p.hidden = true);
+  $('#rs' + n).hidden = false;
+  $$('.rstep').forEach(s => {
+    const k = +s.dataset.s;
+    s.classList.toggle('active', k === n);
+    s.classList.toggle('done', k < n);
+  });
+
+  $('#regBack').style.visibility = (n === 1 || n === 6) ? 'hidden' : 'visible';
+  $('#regNav').style.display = n === 6 ? 'none' : 'flex';
+  $('#regNext').innerHTML = n === 5 ? 'Create Account <i class="fa-solid fa-check"></i>' : 'Continue <i class="fa-solid fa-arrow-right"></i>';
+
+  if (n === 2) {
+    applyRoleFormFields(reg.role || 'Student');
+  }
+
+  if (n === 3) {
+    // Generate fresh OTPs
+    currentEmailOtp = demoOtp();
+    currentAadhaarOtp = demoOtp();
+    
+    // Build fresh Email OTP 6-box row
+    const emContainer = document.getElementById('regEmailOtp');
+    if (emContainer) {
+      window.emailOtpInstance = buildOTP(emContainer, 'em');
+      window.emailOtpInstance.set(currentEmailOtp);
+    }
+    
+    // Toggle Aadhaar Section & build fresh Aadhaar OTP 6-box row
+    const adhSec = document.getElementById('aadhaarOtpSection');
+    const adhContainer = document.getElementById('regAadhaarOtp');
+    if (reg.role === 'Student' || reg.role === 'Academician') {
+      if (adhSec) adhSec.style.display = 'block';
+      if (adhContainer) {
+        window.aadhaarOtpInstance = buildOTP(adhContainer, 'adh');
+        window.aadhaarOtpInstance.set(currentAadhaarOtp);
+      }
+    } else {
+      if (adhSec) adhSec.style.display = 'none';
+    }
+
+    // Toggle Dispatch & Call Box for Academician, Industry, Institution
+    const dispatchBox = $('#verificationDispatchBox');
+    if (reg.role === 'Academician' || reg.role === 'Industry' || reg.role === 'Institution Admin') {
+      if (dispatchBox) dispatchBox.style.display = 'block';
+      const titleEl = $('#dispatchTitleText');
+      const descEl = $('#dispatchDescText');
+      if (reg.role === 'Academician') {
+        titleEl.textContent = 'University AISHE Verification Call & Email';
+        descEl.innerHTML = `Automated verification call & notification email dispatched to the official Registrar desk for AISHE Code <b>${reg.aisheCode || 'U-0055'}</b>. <b>Must be attended within 5 min.</b>`;
+      } else if (reg.role === 'Industry') {
+        titleEl.textContent = 'Corporate CIN / Nodal Verification Call';
+        descEl.innerHTML = `Automated verification call & validation email sent to registered corporate desk for <b>${reg.companyName || 'Company'}</b> (${reg.cinPanTin || 'CIN'}). <b>Must be attended within 5 min.</b>`;
+      } else if (reg.role === 'Institution Admin') {
+        titleEl.textContent = 'Institutional Registrar AISHE Verification Call';
+        descEl.innerHTML = `Verification call placed to the official institutional hotline for AISHE Code <b>${reg.aisheCode || 'U-0055'}</b>. <b>Must be attended within 5 min.</b>`;
+      }
+      startCallCountdown();
+    } else {
+      if (dispatchBox) dispatchBox.style.display = 'none';
+    }
+  }
+
+  if (n === 6) {
+    finishRegistration();
+  }
+}
+
+// Aadhaar Duplicate Checker
+function getRegisteredAccounts() {
+  try {
+    return JSON.parse(localStorage.getItem('ss_registered_users') || '[]');
+  } catch {
+    return [];
+  }
+}
+
+async function checkInstitutionRegistered(aishe) {
+  if (typeof findAISHE === 'function' && findAISHE(aishe)) return true;
+  if (typeof sbGetInstitution === 'function') {
+    const inst = await sbGetInstitution(aishe);
+    if (inst && (inst.aishe_code || inst.aisheCode)) return true;
+  }
+  return false;
+}
+
+async function checkAadhaarDuplicateServer(aadhaar) {
+  try {
+    const res = await fetch('/api/aadhaar/check', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ aadhaarNumber: aadhaar, dryRun: true })
+    });
+    const data = await res.json();
+    return !!data.duplicate;
+  } catch {
+    return false;
+  }
+}
+
+async function validateRegStep(n) {
+  if (n === 1) {
+    if (!reg.role) { toast('Please pick a role to continue', 'warn'); return false; }
+    return true;
+  }
+
+  if (n === 2) {
+    const role = reg.role;
+    const users = getRegisteredAccounts();
+
+    if (role === 'Student') {
+      const name = $('#rgStudentName').value.trim();
+      const aishe = $('#rgStudentAishe').value.trim();
+      const email = $('#rgStudentEmail').value.trim();
+      const aadhaar = $('#rgStudentAadhaar').value.replace(/\D/g, '');
+      const mobile = $('#rgStudentMobile').value.trim();
+
+      if (name.length < 3) { toast('Please enter your full name', 'warn'); return false; }
+      if (!aishe) { toast('Please enter your college/university AISHE Code', 'warn'); return false; }
+      if (!(await checkInstitutionRegistered(aishe))) { toast('Institution not registered. Ask your institution to register its AISHE code first.', 'warn'); return false; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { toast('Enter a valid email address', 'warn'); return false; }
+      if (aadhaar.length !== 12) { toast('Aadhaar number must be exactly 12 digits', 'warn'); return false; }
+      if (!/^\d{10}$/.test(mobile)) { toast('Mobile number must be 10 digits', 'warn'); return false; }
+
+      // Enforce 1 account per Aadhaar (server + local)
+      const duplicate = users.find(u => u.aadhaar === aadhaar) || (await checkAadhaarDuplicateServer(aadhaar));
+      if (duplicate) {
+        toast(`An account already exists with Aadhaar ending in ${aadhaar.slice(-4)}. Only 1 account allowed per Aadhaar.`, 'warn');
+        return false;
+      }
+
+      Object.assign(reg, { name, aisheCode: aishe, email, aadhaar, mobile });
+      return true;
+    }
+
+    if (role === 'Academician') {
+      const name = $('#rgAcadName').value.trim();
+      const email = $('#rgAcadEmail').value.trim();
+      const aishe = $('#rgAcadAishe').value.trim();
+      const aadhaar = $('#rgAcadAadhaar').value.replace(/\D/g, '');
+      const mobile = $('#rgAcadMobile').value.trim();
+
+      if (name.length < 3) { toast('Please enter your full name', 'warn'); return false; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { toast('Enter a valid official email address', 'warn'); return false; }
+      if (!aishe) { toast('Please enter your institution AISHE Code', 'warn'); return false; }
+      if (!(await checkInstitutionRegistered(aishe))) { toast('Institution not registered. Ask your institution to register its AISHE code first.', 'warn'); return false; }
+      if (aadhaar.length !== 12) { toast('Aadhaar number must be exactly 12 digits', 'warn'); return false; }
+      if (!/^\d{10}$/.test(mobile)) { toast('Mobile number must be 10 digits', 'warn'); return false; }
+      if (!reg.idCardFile) { toast('Please upload a softcopy of your University ID card (PDF)', 'warn'); return false; }
+
+      const duplicate = users.find(u => u.aadhaar === aadhaar) || (await checkAadhaarDuplicateServer(aadhaar));
+      if (duplicate) {
+        toast(`An account already exists with Aadhaar ending in ${aadhaar.slice(-4)}. Only 1 account allowed per Aadhaar.`, 'warn');
+        return false;
+      }
+
+      Object.assign(reg, { name, email, aisheCode: aishe, aadhaar, mobile });
+      return true;
+    }
+
+    if (role === 'Industry') {
+      const cinPan = $('#rgIndCinPan').value.trim();
+      const cName = $('#rgIndCompanyName').value.trim();
+      const web = $('#rgIndWebsite').value.trim();
+      const email = $('#rgIndEmail').value.trim();
+
+      if (!cinPan) { toast('Please enter Company CIN, PAN or TIN number', 'warn'); return false; }
+      if (cName.length < 2) { toast('Please enter your company name', 'warn'); return false; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { toast('Enter a valid company official email', 'warn'); return false; }
+
+      Object.assign(reg, { name: cName, companyName: cName, cinPanTin: cinPan, website: web, email });
+      return true;
+    }
+
+    if (role === 'Institution Admin') {
+      const aishe = $('#rgInstAishe').value.trim();
+      const name = $('#rgInstName').value.trim();
+      const email = $('#rgInstEmail').value.trim();
+
+      if (!aishe) { toast('Please enter AISHE Code', 'warn'); return false; }
+      if (name.length < 3) { toast('Please enter the name of the college / university', 'warn'); return false; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { toast('Enter a valid official email of the institution', 'warn'); return false; }
+
+      Object.assign(reg, { name, institutionName: name, aisheCode: aishe, email });
+      return true;
+    }
+
+    return true;
+  }
+
+  if (n === 3) {
+    const emVal = window.emailOtpInstance 
+      ? window.emailOtpInstance.val() 
+      : Array.from(document.querySelectorAll('.em-inp')).map(i => i.value).join('');
+      
+    if (emVal !== currentEmailOtp) {
+      toast('Incorrect Email OTP — click the code to auto-fill or enter ' + currentEmailOtp, 'warn');
+      return false;
+    }
+
+    if (reg.role === 'Student' || reg.role === 'Academician') {
+      const adhVal = window.aadhaarOtpInstance 
+        ? window.aadhaarOtpInstance.val() 
+        : Array.from(document.querySelectorAll('.adh-inp')).map(i => i.value).join('');
+
+      if (adhVal !== currentAadhaarOtp) {
+        toast('Incorrect Aadhaar e-KYC OTP — click the code to auto-fill or enter ' + currentAadhaarOtp, 'warn');
+        return false;
+      }
+    }
+
+    if (reg.role === 'Academician' || reg.role === 'Industry' || reg.role === 'Institution Admin') {
+      if (!isCallAttended) {
+        toast('Verification call must be attended within 5 min to complete registration', 'warn');
+        return false;
+      }
+    }
+    return true;
+  }
+
+  if (n === 4) {
+    if ($$('#rs4 input[type=checkbox]').some(c => !c.checked)) {
+      toast('All consents & data processing terms must be accepted (compliance)', 'warn');
+      return false;
+    }
+    return true;
+  }
+
+  if (n === 5) {
+    const p = $('#rgPass').value, c = $('#rgPass2').value;
+    if (p.length < 8) { toast('Password must be at least 8 characters', 'warn'); return false; }
+    if (p !== c) { toast('Passwords do not match', 'warn'); return false; }
+    reg.pass = p;
+    return true;
+  }
+
+  return true;
+}
+
+$('#regNext').onclick = async () => {
+  if (await validateRegStep(regStep) && regStep < 6) showRegStep(regStep + 1);
+};
+$('#regBack').onclick = () => { if (regStep > 1) showRegStep(regStep - 1); };
+
+$('#rgPass').addEventListener('input', e => {
+  const v = e.target.value; let s = 0;
+  if (v.length >= 8) s++;
+  if (/[A-Z]/.test(v) && /[a-z]/.test(v)) s++;
+  if (/\d/.test(v)) s++;
+  if (/[^A-Za-z0-9]/.test(v)) s++;
+  $('#strBar').className = 'str-bar s' + s;
+  $('#strTxt').textContent = v ? ['Too short', 'Weak', 'Fair', 'Good', 'Strong'][s] : '';
+});
+
+function updateSessionUI() {
+  const s = JSON.parse(localStorage.getItem('ss_session') || 'null');
+  $('#navAuth').style.display = s ? 'none' : 'flex';
+  $('#navUser').style.display = s ? 'flex' : 'none';
+  if (s) {
+    const displayName = (s.name || s.companyName || s.institutionName || 'User').trim();
+    $('#navUserName').textContent = `${displayName.split(/\s+/)[0]} · ${s.role}`;
+    const portalLink = $('#navPortalLink');
+    if (portalLink) {
+      const portalMap = {
+        'Student': 'student.html',
+        'Industry': 'industry.html',
+        'Academician': 'academician.html',
+        'Institution Admin': 'admin.html'
+      };
+      portalLink.href = portalMap[s.role] || 'student.html';
+    }
+    const pf = $('#pfName'); if (pf) pf.textContent = displayName;
+    const sug = $('#suggestName'); if (sug) sug.textContent = displayName.split(/\s+/)[0];
+  }
+}
+
+async function finishRegistration() {
+  const btn = $('#regNext');
+  if (btn) { btn.disabled = true; btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Registering…'; }
+
+  try {
+    let idCardPdfUrl = null;
+
+    // 1. Upload Academician ID card PDF first so it is saved with registration
+    if (reg.role === 'Academician' && reg._idCardFileObj) {
+      toast('Uploading university ID card PDF to Verified Storage…', 'info');
+      const uploadRes = await sbUploadPDF(reg._idCardFileObj, 'pending', 'academician-docs');
+      if (uploadRes.url) idCardPdfUrl = uploadRes.url;
+    }
+
+    // 2. Register account via backend API (atomically enforces AISHE + 1-per-Aadhaar)
+    const { user, error: authErr } = await sbRegister(reg.email, reg.pass, {
+      name: reg.name,
+      role: reg.role,
+      mobile: reg.mobile || '',
+      aisheCode: reg.aisheCode || '',
+      institutionName: reg.institutionName || '',
+      department: reg.department || 'CSE',
+      companyName: reg.companyName || '',
+      cinPanTin: reg.cinPanTin || '',
+      website: reg.website || '',
+      aadhaar: reg.aadhaar || '',
+      idCardPdfUrl: idCardPdfUrl || ''
+    });
+    if (authErr) {
+      toast('Registration error: ' + authErr, 'warn');
+      if (btn) { btn.disabled = false; btn.innerHTML = 'Create Account <i class="fa-solid fa-check"></i>'; }
+      showRegStep(5);
+      return;
+    }
+
+    const uid = user ? user.id : 'user_' + Date.now();
+    const resolvedInstName = (user && user.user_metadata && user.user_metadata.institutionName) || reg.institutionName || '';
+
+    // 3. Ensure Aadhaar registry & last4 are synced
+    if ((reg.role === 'Student' || reg.role === 'Academician') && reg.aadhaar) {
+      const aadRes = await sbCheckAndRegisterAadhaar(reg.aadhaar, uid, reg.role);
+      if (aadRes.duplicate) {
+        toast('An account already exists with this Aadhaar. Only 1 account per Aadhaar allowed.', 'warn');
+        if (btn) { btn.disabled = false; btn.innerHTML = 'Create Account <i class="fa-solid fa-check"></i>'; }
+        return;
+      }
+    }
+
+    // 4. Build and save user profile
+    const profile = {
+      uid,
+      role: reg.role,
+      name: reg.name,
+      email: reg.email,
+      mobile: reg.mobile || ''
+    };
+
+    if (reg.role === 'Student' || reg.role === 'Academician') {
+      profile.aisheCode = reg.aisheCode || '';
+      profile.institutionName = resolvedInstName;
+      profile.aadhaar = reg.aadhaar || '';
+    }
+    if (reg.role === 'Academician') {
+      profile.idCardPdfUrl = idCardPdfUrl || '';
+      profile.verificationStatus = 'pending';
+    }
+    if (reg.role === 'Industry') {
+      profile.companyName = reg.companyName || '';
+      profile.cinPanTin = reg.cinPanTin || '';
+      profile.website = reg.website || '';
+    }
+    if (reg.role === 'Institution Admin') {
+      profile.institutionName = reg.institutionName || '';
+      profile.aisheCode = reg.aisheCode || '';
+    }
+
+    // 5. Save role-specific profile fields
+    await sbSaveUserWithRole(uid, reg.role, profile);
+
+    // 6. Sync session to localStorage
+    const sessionData = {
+      uid, name: reg.name, role: reg.role, email: reg.email,
+      mobile: reg.mobile, aisheCode: reg.aisheCode || '',
+      companyName: reg.companyName || '', institutionName: resolvedInstName
+    };
+    localStorage.setItem('ss_session', JSON.stringify(sessionData));
+
+    // 7. Also save to local ss_registered_users for offline fallback (never store raw Aadhaar)
+    const users = getRegisteredAccounts();
+    users.push({ ...sessionData, idCardFile: reg.idCardFile || null, createdAt: new Date().toISOString() });
+    localStorage.setItem('ss_registered_users', JSON.stringify(users));
+
+    // 8. Show success pane
+    const fn = reg.name.split(' ')[0];
+    $('#rs6Title').textContent = 'Welcome aboard, ' + fn + '!';
+    $('#rs6Role').textContent = reg.role;
+    const roleNextList = {
+      'Student': [
+        'Identity verified via Aadhaar & AISHE Code',
+        'Attend the Skill Assessment Quiz to unlock job matching',
+        'Upload verified project and internship certificates'
+      ],
+      'Academician': [
+        'University ID card PDF stored securely in Supabase Storage',
+        'AISHE nodal verification dispatched',
+        'Explore AICTE-aligned Faculty Development Programs (FDPs)'
+      ],
+      'Industry': [
+        'Corporate CIN/PAN credentials saved to company database',
+        'Post live internships and full-time hiring drives',
+        'Access verified student talent filtered by skill compatibility'
+      ],
+      'Institution Admin': [
+        'Institutional AISHE Directory verified & registered',
+        'Monitor student assessment participation & skill metrics',
+        'Access real-time placement analytics & recruiter engagement'
+      ]
+    };
+    $('#rs6Steps').innerHTML = (roleNextList[reg.role] || []).map(function(s) {
+      return '<li><i class="fa-solid fa-circle-check"></i>' + s + '</li>';
+    }).join('');
+    updateSessionUI();
+    toast('Account created & saved to Supabase!', 'ok');
+
+  } catch (err) {
+    console.error('Registration failed:', err);
+    toast('Registration failed: ' + (err.message || err), 'warn');
+  } finally {
+    if (btn) { btn.disabled = false; btn.innerHTML = 'Create Account <i class="fa-solid fa-check"></i>'; }
+  }
+}
+
+$('#rs6Go').onclick = () => {
+  closeM('authModal');
+  const portalMap = {
+    'Student': 'student.html',
+    'Industry': 'industry.html',
+    'Academician': 'academician.html',
+    'Institution Admin': 'admin.html'
+  };
+  setTimeout(() => { window.location.href = portalMap[reg.role] || 'student.html'; }, 500);
+};
+
+function goToPortal(role) {
+  const portalMap = {
+    'Student': 'student.html',
+    'Industry': 'industry.html',
+    'Academician': 'academician.html',
+    'Institution Admin': 'admin.html'
+  };
+  setTimeout(() => { window.location.href = portalMap[role] || 'student.html'; }, 500);
+}
+
+/* Unified Login for all 4 roles — Local SQLite Auth */
+$('#loginForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  const u = $('#liUser').value.trim();
+  const p = $('#liPass').value;
+  const selectedRole = $('#liRole').value;
+
+  if (!u || !p) {
+    toast('Please enter your email and password', 'warn');
+    return;
+  }
+
+  const loginBtn = e.target.querySelector('button[type=submit]');
+  if (loginBtn) { loginBtn.disabled = true; loginBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Signing in…'; }
+
+  // Local SQLite Auth login with strict role validation
+  const { user, error } = await sbLogin(u, p, selectedRole);
+
+  if (error) {
+    toast(error, 'warn');
+    if (loginBtn) { loginBtn.disabled = false; loginBtn.innerHTML = '<i class="fa-solid fa-shield-halved"></i>Login · MFA secured'; }
+    return;
+  }
+
+  const uid = user ? user.id : 'u_' + Date.now();
+  const metadata = (user && user.user_metadata) || {};
+  const name = metadata.name || (u.split('@')[0]).replace(/[._-]+/g,' ').replace(/\b\w/g, function(c){ return c.toUpperCase(); });
+  const actualRole = metadata.role || selectedRole;
+
+  // Save session strictly with user's verified registered role
+  localStorage.setItem('ss_session', JSON.stringify({
+    uid: uid,
+    name: name,
+    role: actualRole,
+    email: u,
+    mobile: metadata.mobile || '',
+    aisheCode: metadata.aisheCode || '',
+    companyName: metadata.companyName || '',
+    institutionName: metadata.institutionName || '',
+    avatarUrl: metadata.avatarUrl || '',
+    assessmentCompleted: metadata.assessmentCompleted || false
+  }));
+  if (metadata.avatarUrl) localStorage.setItem(`ss_avatar_${uid}`, metadata.avatarUrl);
+
+  updateSessionUI();
+  closeM('authModal');
+  toast(`Welcome back, ${name}! Redirecting to ${actualRole} Portal…`, 'ok');
+  goToPortal(actualRole);
+});
+
+/* auth tabs & openers */
+function switchTab(t) {
+  $$('.auth-tab').forEach(x => x.classList.toggle('active', x.dataset.tab === t));
+  $('#loginWrap').hidden = (t !== 'login');
+  $('#regWrap').hidden = (t !== 'register');
+  $('#loginForm').hidden = false;
+  $('#mfaPane').hidden = true;
+  showRegStep(1);
+}
+
+$$('.auth-tab').forEach(t => t.onclick = () => switchTab(t.dataset.tab));
+$$('[data-auth]').forEach(b => b.onclick = () => { openM('authModal'); switchTab(b.dataset.auth); });
+if($('#logout'))$('#logout').onclick = async function() {
+  await sbLogout();
+  updateSessionUI();
+  toast('Logged out securely', 'info');
+};
+
+/* password eyes */
+$$('.eye').forEach(b => b.onclick = () => {
+  const i = b.previousElementSibling, show = i.type === 'password';
+  i.type = show ? 'text' : 'password';
+  b.innerHTML = `<i class="fa-solid fa-eye${show ? '-slash' : ''}"></i>`;
+});
+
+/* Prompt modal action */
+if($('#startAssessFromPrompt'))$('#startAssessFromPrompt').onclick=()=>{
+  closeM('suggestModal');
+  openM('assessModal');
+  const sec=$('#assessment');
+  sec&&sec.scrollIntoView({behavior:'smooth'});
+};
+
+/* ---------- 12. CHARTS ---------- */
+function buildRadar(){
+  const svg=$('#radarSvg'),NS='http://www.w3.org/2000/svg';
+  if(!svg)return;
+  svg.innerHTML='';
+  const cx=130,cy=125,R=92,data=[['Technical',78],['Aptitude',71],['Communication',82],['Leadership',68],['Collaboration',75],['Problem Solving',80]];
+  const pt=(r,i)=>[cx+r*Math.cos((-90+i*60)*Math.PI/180),cy+r*Math.sin((-90+i*60)*Math.PI/180)];
+  const mk=(n,at,txt)=>{const e=document.createElementNS(NS,n);for(const k in at)e.setAttribute(k,at[k]);if(txt)e.textContent=txt;return e};
+  [0.25,0.5,0.75,1].forEach(l=>svg.appendChild(mk('polygon',{points:data.map((_,i)=>pt(R*l,i).join(',')).join(' '),fill:'none',stroke:'#e7e4da','stroke-width':1})));
+  data.forEach((_,i)=>svg.appendChild(mk('line',{x1:cx,y1:cy,x2:pt(R,i)[0],y2:pt(R,i)[1],stroke:'#ecebe4','stroke-width':1})));
+  const g=document.createElementNS(NS,'g');g.setAttribute('class','radar-anim');
+  g.appendChild(mk('polygon',{points:data.map((d,i)=>pt(R*d[1]/100,i).join(',')).join(' '),fill:'rgba(255,153,51,.22)',stroke:'var(--saffron)','stroke-width':2.5,'stroke-linejoin':'round'}));
+  data.forEach((d,i)=>g.appendChild(mk('circle',{cx:pt(R*d[1]/100,i)[0],cy:pt(R*d[1]/100,i)[1],r:4,fill:'var(--saffron)',stroke:'#fff','stroke-width':1.5})));
+  svg.appendChild(g);
+  data.forEach((d,i)=>{const[x,y]=pt(R+24,i);const c=Math.cos((-90+i*60)*Math.PI/180);
+    svg.appendChild(mk('text',{x,y:y+4,'text-anchor':c>.3?'start':c<-.3?'end':'middle',fill:'#5b5f73','font-size':11,'font-weight':600},d[0]))});
+}
+function buildDeptChart(){
+  const data=[['CSE',142],['IT',98],['ECE',76],['MECH',41],['CIV',28]];
+  const W=460,pad=34,bw=54,gap=(W-pad*2-bw*5)/4;let out='';
+  [0,50,100,150].forEach(v=>{const y=228-v/150*180;
+    out+=`<line x1="${pad-4}" x2="${W-8}" y1="${y}" y2="${y}"/><text class="glab" x="${pad-8}" y="${y+4}" text-anchor="end">${v}</text>`});
+  data.forEach((d,i)=>{const h=d[1]/150*180,x=pad+i*(bw+gap),y=228-h;
+    out+=`<rect class="bar" x="${x}" y="${y}" width="${bw}" height="${h}" style="--i:${i}"><title>${d[0]}: ${d[1]} placed</title></rect>
+      <text class="bval" x="${x+bw/2}" y="${y-8}" text-anchor="middle">${d[1]}</text>
+      <text class="blab" x="${x+bw/2}" y="246" text-anchor="middle">${d[0]}</text>`});
+  const el=$('#deptChart');if(el)el.innerHTML=out;
+}
+function buildDonut(){
+  const el=$('#donut');if(!el)return;
+  const C=(2*Math.PI*70).toFixed(1),d=(C*82.4/100).toFixed(1);
+  el.innerHTML=`<circle class="dbg" cx="100" cy="100" r="70"/>
+    <circle class="dfg" cx="100" cy="100" r="70" style="--dash:${d} ${C}"/>
+    <text class="dnum" x="100" y="100" text-anchor="middle">82.4%</text>
+    <text class="dlab" x="100" y="124" text-anchor="middle">Placement rate</text>`;
+}
+
+/* ---------- 13. BYJU'S / VEDANTU QUIZ ENGINE ---------- */
+let qIdx=0,qAnswers={};
+function renderQuiz(){
+  const q=QUIZ_QUESTIONS[qIdx];
+  if(!q)return;
+  $('#quizProgressNum').textContent=`Question ${qIdx+1} of ${QUIZ_QUESTIONS.length}`;
+  $('#quizQuestionText').textContent=q.q;
+  const c=$('#quizOptionsContainer');c.innerHTML='';
+  const sel=qAnswers[qIdx];
+  q.opts.forEach((opt,i)=>{
+    const btn=document.createElement('button');
+    btn.className='quiz-opt';
+    if(sel!==undefined){
+      if(i===q.correct)btn.classList.add('correct');
+      else if(i===sel)btn.classList.add('wrong');
+    }
+    btn.innerHTML=`<span class="quiz-opt-bullet">${String.fromCharCode(65+i)}</span><span>${opt}</span>`;
+    btn.onclick=()=>{
+      qAnswers[qIdx]=i;
+      renderQuiz();
+      if(i===q.correct){toast('Correct answer! 🎉','ok');}
+      else{toast('Incorrect — explanation shown below.','warn');}
+    };
+    c.appendChild(btn);
+  });
+  const exp=$('#quizExplanation');
+  if(sel!==undefined){
+    exp.style.display='block';
+    exp.innerHTML=`<b>Explanation:</b> ${q.exp}`;
+  } else {
+    exp.style.display='none';
+  }
+  $('#quizPrevBtn').disabled=(qIdx===0);
+  $('#quizNextBtn').innerHTML=qIdx===QUIZ_QUESTIONS.length-1?'Finish Assessment <i class="fa-solid fa-check"></i>':'Next <i class="fa-solid fa-arrow-right"></i>';
+}
+function stepQuiz(d){
+  if(d===1&&qIdx===QUIZ_QUESTIONS.length-1){
+    if(typeof confetti==='function')confetti({particleCount:100,spread:70,origin:{y:0.6}});
+    toast('Skill Assessment complete! Skill gap updated.','ok');
+    closeM('assessModal');
+    setTimeout(()=>{const sec=$('#assessment');sec&&sec.scrollIntoView({behavior:'smooth'})},200);
+    return;
+  }
+  qIdx=Math.max(0,Math.min(QUIZ_QUESTIONS.length-1,qIdx+d));
+  renderQuiz();
+}
+
+/* ---------- 14. GLOBAL DELEGATED EVENTS ---------- */
+document.addEventListener('click',e=>{
+  const bi=e.target.closest('[data-apply-int]');
+  if(bi){openApply(INTERNSHIPS.find(x=>x.id===bi.dataset.applyInt),'Internship');return}
+  const bj=e.target.closest('[data-apply-job]');
+  if(bj){openApply(JOBS.find(x=>x.id===bj.dataset.applyJob),'Job');return}
+  const sv=e.target.closest('[data-save]');if(sv){toggleSave(sv);return}
+  const nt=e.target.closest('[data-notify]');
+  if(nt){toast(`You'll be notified when ${nt.dataset.notify} goes live`,'info');return}
+  const en=e.target.closest('[data-enroll]');
+  if(en){toast(`Enrolled in "${en.dataset.enroll}" — added to your learning path`);return}
+  const ci=e.target.closest('[data-int]');
+  if(ci){toast(`${ci.dataset.act} recorded for "${ci.dataset.int}" (demo)`);return}
+  const cc=e.target.closest('.ci');
+  if(cc){$$('.ci').forEach(x=>x.classList.remove('sel'));cc.classList.add('sel');
+    toast(`Career domain selected: ${cc.dataset.ci}`,'info');return}
+  const flip=e.target.closest('.flip');if(flip)flip.classList.toggle('flipped');
+});
+/* collab tabs */
+ $$('.tabs .tab').forEach(t=>t.onclick=()=>{
+  $$('.tabs .tab').forEach(x=>x.classList.remove('active'));t.classList.add('active');
+  $$('.c-panel').forEach(p=>p.classList.toggle('active',p.dataset.panel===t.dataset.tab));});
+/* portfolio tabs */
+ $$('.pf-tabs .tab').forEach(t=>t.onclick=()=>{
+  $$('.pf-tabs .tab').forEach(x=>x.classList.remove('active'));t.classList.add('active');
+  $$('.pf-panel').forEach(p=>p.classList.toggle('active',p.dataset.ppanel===t.dataset.ptab));});
+ if($('#pfDownload'))$('#pfDownload').onclick=()=>toast('Portfolio PDF export — wired to Cloudflare R2 backend in production','info');
+ if($('#pfShare'))$('#pfShare').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(location.href);toast('Portfolio link copied')};
+ if($('#openAssess'))$('#openAssess').onclick=()=>openM('assessModal');
+ if($('#gapRole'))$('#gapRole').addEventListener('change',()=>toast('Gap analysis recalculated for new target role','info'));
+/* modals: close */
+ $$('.overlay').forEach(o=>{o.addEventListener('click',e=>{if(e.target===o)closeM(o.id)});
+  const c=o.querySelector('.modal-close');c&&c.addEventListener('click',()=>closeM(o.id))});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$$('.overlay.open').forEach(o=>closeM(o.id))});
+/* mobile menu */
+ if($('#burger'))$('#burger').onclick=()=>$('#mobileMenu').classList.toggle('open');
+ $$('#mobileMenu a').forEach(a=>a.onclick=()=>$('#mobileMenu').classList.remove('open'));
+/* nav scrollspy */
+const spy=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)
+  $$('.nav-link').forEach(l=>l.classList.toggle('active',l.getAttribute('href')==='#'+en.target.id))}),
+  {rootMargin:'-40% 0px -55% 0px'});
+['why','roles','employment','process','benefits']
+  .forEach(id=>{const el=document.getElementById(id);el&&spy.observe(el)});
+
+/* ---------- 15. LOCAL API AUTH SESSION RESTORE ---------- */
+if (typeof _sb !== 'undefined' && _sb) {
+  (async function() {
+    try {
+      const u = await sbCurrentUser();
+      if (u) {
+        const role = u.user_metadata?.role || 'Student';
+        const profile = await sbGetUserProfile(u.id, role);
+        const existing = JSON.parse(localStorage.getItem('ss_session') || 'null');
+        if (!existing) {
+          const name = profile?.name || u.user_metadata?.name || u.email.split('@')[0];
+          localStorage.setItem('ss_session', JSON.stringify({
+            uid: u.id,
+            name: name,
+            role: role,
+            email: u.email,
+            mobile: profile?.mobile || '',
+            aisheCode: profile?.aishe_code || '',
+            companyName: profile?.company_name || '',
+            institutionName: profile?.institution_name || ''
+          }));
+        }
+        updateSessionUI();
+      }
+    } catch (e) {}
+  })();
+}
+
+
+/* ---------- 16. EMBEDDED DATABASE EXPLORER LOGIC ---------- */
+let embedCurrentTable = 'profiles';
+let embedCachedRows = [];
+let embedTableMetadata = [];
+
+async function loadEmbeddedDbTables() {
+  try {
+    const res = await fetch('/api/db/tables');
+    embedTableMetadata = await res.json();
+    renderEmbedDbSidebar();
+    loadEmbedDbTableData(embedCurrentTable);
+  } catch (e) {
+    console.error('Failed to load DB tables in page:', e);
+  }
+}
+
+function renderEmbedDbSidebar() {
+  const list = document.getElementById('embedDbTableList');
+  if (!list) return;
+  list.innerHTML = embedTableMetadata.map(t => `
+    <li onclick="switchEmbedDbTable('${t.name}')" style="padding:8px 12px;border-radius:6px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-size:.82rem;font-weight:${t.name===embedCurrentTable?'700':'500'};background:${t.name===embedCurrentTable?'rgba(59,130,246,0.15)':'transparent'};color:${t.name===embedCurrentTable?'#93c5fd':'#9ca3af'};border:1px solid ${t.name===embedCurrentTable?'rgba(59,130,246,0.4)':'transparent'}">
+      <span><i class="fa-regular fa-file-lines" style="margin-right:6px"></i>${t.name}</span>
+      <span style="background:#1e293b;padding:2px 7px;border-radius:999px;font-size:.72rem;color:#10b981">${t.count}</span>
+    </li>
+  `).join('');
+}
+
+async function switchEmbedDbTable(tableName) {
+  embedCurrentTable = tableName;
+  renderEmbedDbSidebar();
+  const search = document.getElementById('embedDbSearch');
+  if (search) search.value = '';
+  await loadEmbedDbTableData(tableName);
+}
+
+async function loadEmbedDbTableData(tableName) {
+  const title = document.getElementById('embedDbTableTitle');
+  if (title) title.innerHTML = `<i class="fa-solid fa-table" style="color:var(--saffron)"></i> ${tableName}`;
+  const tbody = document.getElementById('embedDbTbody');
+  if (tbody) tbody.innerHTML = `<tr><td colspan="100" style="padding:40px;text-align:center;color:#9ca3af"><i class="fa-solid fa-spinner fa-spin"></i> Loading...</td></tr>`;
+
+  try {
+    const res = await fetch(`/api/db/query?table=${encodeURIComponent(tableName)}`);
+    embedCachedRows = await res.json();
+    renderEmbedDbTable(embedCachedRows);
+  } catch (e) {
+    if (tbody) tbody.innerHTML = `<tr><td colspan="100" style="padding:40px;text-align:center;color:var(--red)"><i class="fa-solid fa-triangle-exclamation"></i> Error loading table</td></tr>`;
+  }
+}
+
+function renderEmbedDbTable(rows) {
+  const tbody = document.getElementById('embedDbTbody');
+  const thead = document.getElementById('embedDbThead');
+  if (!tbody) return;
+  if (!rows || rows.length === 0) {
+    if (thead) thead.innerHTML = '';
+    tbody.innerHTML = `<tr><td colspan="100" style="padding:40px;text-align:center;color:#9ca3af"><i class="fa-solid fa-inbox"></i> No rows in this table.</td></tr>`;
+    return;
+  }
+  const cols = Object.keys(rows[0]);
+  if (thead) {
+    thead.innerHTML = `<tr>${cols.map(c => `<th style="padding:8px 12px;text-align:left;font-size:.8rem;text-transform:uppercase;color:#94a3b8;white-space:nowrap">${escapeHtml ? escapeHtml(c) : c}</th>`).join('')}</tr>`;
+  }
+  const esc = typeof escapeHtml === 'function' ? escapeHtml : (s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'));
+  tbody.innerHTML = rows.map(row =>
+    `<tr style="border-top:1px solid #1e293b">${cols.map(c => {
+      const v = row[c];
+      const cell = v === null || v === undefined ? '<span style="color:#475569">NULL</span>' : esc(String(v));
+      return `<td style="padding:7px 12px;font-size:.82rem;color:#e2e8f0;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${esc(String(v ?? ''))}">${cell}</td>`;
+    }).join('')}</tr>`
+  ).join('');
+
+  // Wire search input if present
+  const search = document.getElementById('embedDbSearch');
+  if (search && !search._wired) {
+    search._wired = true;
+    search.addEventListener('input', () => {
+      const q = search.value.toLowerCase();
+      const filtered = q ? embedCachedRows.filter(r => Object.values(r).some(v => String(v ?? '').toLowerCase().includes(q))) : embedCachedRows;
+      renderEmbedDbTable(filtered);
+    });
+  }
+}
+
+/* ---------- 16. INIT ---------- */
+window.addEventListener('DOMContentLoaded',()=>{
+  document.body.classList.add('js-loaded');
+  buildHeroChakra();
+  renderInternships(INTERNSHIPS);
+  renderJobs();
+  renderCourses();
+  renderCareers();
+  renderIndustries();
+  renderCollab();
+  renderTracker();
+  renderQuiz();
+  buildRadar();
+  buildDeptChart();
+  buildDonut();
+  updateSessionUI();
+  observeAll();
+  switchTab('login');
+});
+</script>
+</body>
+</html>

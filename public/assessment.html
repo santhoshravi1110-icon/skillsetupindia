@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SkillSetupIndia · 50-Question National Skill Assessment</title>
+<meta name="description" content="Official Skill Assessment Engine — 50 Questions across 8 Domains, Responsive, AI Skill Gap Analysis.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Mukta:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+<script src="shared.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{min-height:100%;font-family:'Mukta',sans-serif;color:#141430;background:#faf8f2}
+.exam-layout{display:flex;min-height:100vh}
+.exam-sidebar{width:320px;background:#fff;border-right:1px solid #e7e4da;display:flex;flex-direction:column;flex:none;height:100vh;position:sticky;top:0}
+.exam-content{flex:1;display:flex;flex-direction:column;min-height:100vh;background:#faf8f2}
+.exam-topbar{padding:16px 28px;background:#fff;border-bottom:1px solid #e7e4da;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:40}
+.timer-badge{background:#fdeaea;color:#d64545;font:700 1.2rem 'Baloo 2',sans-serif;padding:6px 16px;border-radius:999px;border:1.5px solid #fad2d2;display:flex;align-items:center;gap:8px}
+.q-palette{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;padding:16px;overflow-y:auto;flex:1}
+.palette-btn{width:46px;height:46px;border-radius:10px;border:1.5px solid #e7e4da;background:#fff;font:700 .95rem 'Baloo 2',sans-serif;cursor:pointer;display:grid;place-items:center;transition:.15s}
+.palette-btn:hover{border-color:#FF9933}
+.palette-btn.active{border-color:#06038D;background:#06038D;color:#fff}
+.palette-btn.answered{background:#138808;color:#fff;border-color:#138808}
+.q-body{max-width:860px;margin:28px auto;width:100%;padding:0 20px;flex:1}
+.q-card{background:#fff;border:1px solid #e7e4da;border-radius:18px;padding:32px;box-shadow:0 1px 2px rgba(20,20,48,.05),0 10px 30px -18px rgba(20,20,48,.2)}
+.q-domain{font:700 .82rem 'Mukta',sans-serif;color:#FF9933;text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
+.q-title{font:700 1.25rem 'Baloo 2',sans-serif;line-height:1.4;margin-bottom:20px}
+.q-opt{display:flex;align-items:center;gap:14px;width:100%;padding:14px 18px;border:1.5px solid #e7e4da;border-radius:12px;background:#fff;margin-bottom:12px;cursor:pointer;transition:.18s;text-align:left;font:500 1rem 'Mukta',sans-serif}
+.q-opt:hover{border-color:#FF9933;background:#fff1de}
+.q-opt.selected{border-color:#06038D;background:#e8e9f7;font-weight:600}
+.q-opt-bullet{width:28px;height:28px;border-radius:50%;border:1.5px solid #e7e4da;display:grid;place-items:center;font:700 .85rem 'Baloo 2',sans-serif;flex:none}
+.q-opt.selected .q-opt-bullet{background:#06038D;color:#fff;border-color:#06038D}
+.code-block{background:#141430;color:#3fbf53;padding:16px;border-radius:10px;font-family:Consolas,Monaco,monospace;font-size:.9rem;margin-bottom:18px;white-space:pre-wrap;overflow-x:auto}
+.result-card{background:#fff;border-radius:18px;padding:36px;max-width:840px;margin:32px auto;box-shadow:0 1px 2px rgba(20,20,48,.05),0 10px 30px -18px rgba(20,20,48,.25)}
+.skill-row{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.skill-row .sk-label{width:180px;font:600 .85rem 'Mukta',sans-serif;color:#5b5f73;flex:none}
+.skill-row .sk-bar-wrap{flex:1;background:#e7e4da;border-radius:999px;height:10px;overflow:hidden}
+.skill-row .sk-bar{height:100%;border-radius:999px;background:linear-gradient(90deg,#FF9933,#138808)}
+.skill-row .sk-val{width:80px;text-align:right;font:700 .85rem 'Baloo 2',sans-serif;color:#141430}
+
+/* Mobile & Tablet Responsiveness */
+@media(max-width:850px){
+  .exam-layout{flex-direction:column}
+  .exam-sidebar{width:100%;height:auto;position:relative;border-right:none;border-bottom:1px solid #e7e4da}
+  .q-palette{grid-template-columns:repeat(10,1fr);max-height:160px}
+  .q-card{padding:20px}
+  .skill-row{flex-direction:column;align-items:flex-start;gap:6px}
+  .skill-row .sk-label{width:100%}
+  .skill-row .sk-bar-wrap{width:100%}
+}
+@media(max-width:500px){
+  .q-palette{grid-template-columns:repeat(5,1fr)}
+  .palette-btn{width:40px;height:40px;font-size:.85rem}
+}
+</style>
+</head>
+<body>
+
+<!-- EXAM SCREEN -->
+<div class="exam-layout" id="examScreen">
+  <aside class="exam-sidebar">
+    <div style="padding:20px;border-bottom:1px solid #e7e4da">
+      <h2 style="font:700 1.15rem 'Baloo 2',sans-serif"><i class="fa-solid fa-list-check" style="color:#FF9933"></i> Question Palette</h2>
+      <div style="display:flex;gap:12px;margin-top:8px;font-size:.82rem;color:#5b5f73">
+        <span><b id="answeredCount" style="color:#138808">0</b> Answered</span> ·
+        <span><b id="remainingCount">50</b> Left</span>
+      </div>
+    </div>
+    <div class="q-palette" id="paletteGrid"></div>
+    <div style="padding:16px;border-top:1px solid #e7e4da">
+      <button class="btn btn-green btn-block" onclick="submitAssessment()"><i class="fa-solid fa-flag-checkered"></i> Submit Final Exam</button>
+    </div>
+  </aside>
+
+  <main class="exam-content">
+    <header class="exam-topbar">
+      <div>
+        <span style="font:700 1rem 'Baloo 2',sans-serif;color:#06038D" id="qNumberHead">Question 1 of 50</span>
+      </div>
+      <div class="timer-badge">
+        <i class="fa-solid fa-clock"></i>
+        <span id="timerDisplay">45:00</span>
+      </div>
+    </header>
+
+    <div class="q-body">
+      <div class="q-card">
+        <div class="q-domain">
+          <span id="qDomain">Domain: Loading...</span>
+          <span class="badge badge-amber" id="qDiff">Medium</span>
+        </div>
+        <div id="qCodeBlock" style="display:none" class="code-block"></div>
+        <h2 class="q-title" id="qQuestionText">Loading 50 Randomized Questions from Question Bank...</h2>
+        <div id="qOptionsContainer"></div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:24px;border-top:1px solid #e7e4da;padding-top:20px;flex-wrap:wrap;gap:10px">
+          <button class="btn btn-ghost btn-sm" id="prevBtn" onclick="navQ(-1)"><i class="fa-solid fa-arrow-left"></i> Previous</button>
+          <button class="btn btn-ghost btn-sm" onclick="clearAnswer()"><i class="fa-solid fa-rotate-left"></i> Clear Selection</button>
+          <button class="btn btn-primary btn-sm" id="nextBtn" onclick="navQ(1)">Next <i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- RESULT SCREEN -->
+<div id="resultScreen" style="display:none;min-height:100vh;padding:32px 16px;background:#faf8f2">
+  <div class="result-card">
+    <div style="text-align:center;margin-bottom:28px">
+      <div style="font-size:3.5rem;margin-bottom:8px">🎉</div>
+      <h1 style="font:700 2.2rem 'Baloo 2',sans-serif">Skill Assessment Completed!</h1>
+      <p style="color:#5b5f73;font-size:1.05rem">Your score out of 50 and category-wise skill gap analysis have been saved to your profile</p>
+    </div>
+
+    <!-- Score Overview Cards -->
+    <div class="stat-grid" style="margin-bottom:28px">
+      <div class="stat-card">
+        <div class="st-icon st-saffron"><i class="fa-solid fa-trophy"></i></div>
+        <div class="st-val" id="resScore">0 / 50</div>
+        <div class="st-lab">Assessment Score</div>
+      </div>
+      <div class="stat-card">
+        <div class="st-icon st-green"><i class="fa-solid fa-percent"></i></div>
+        <div class="st-val" id="resPct">0%</div>
+        <div class="st-lab">Proficiency Ratio</div>
+      </div>
+      <div class="stat-card">
+        <div class="st-icon st-navy"><i class="fa-solid fa-brain"></i></div>
+        <div class="st-val" id="resAvgGap">0%</div>
+        <div class="st-lab">Overall Skill Gap</div>
+      </div>
+    </div>
+
+    <!-- Category-Wise Skill Gap Analysis -->
+    <div class="portal-card" style="margin-bottom:24px">
+      <div class="section-title"><i class="fa-solid fa-chart-pie" style="color:#06038D"></i> Domain-Wise Skill Gap & Competency Breakdown</div>
+      <div id="domainBreakdownContainer" style="margin-top:14px"></div>
+    </div>
+
+    <div style="text-align:center;margin-top:32px">
+      <a href="profile.html" class="btn btn-primary btn-block" style="max-width:320px;margin:0 auto"><i class="fa-solid fa-user-circle"></i> Continue to Custom Profile <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+  </div>
+</div>
+
+<script>
+let QUESTIONS = [];
+let currentIndex = 0;
+let userAnswers = {};
+let timeRemaining = 45 * 60; // 45 minutes
+let timerInterval = null;
+let session = null;
+
+async function initAssessment() {
+  session = requireRole(['Student']);
+  if (!session) return;
+
+  // Check if student has already completed assessment (single attempt rule)
+  try {
+    const res = await fetch(`/api/assessment/status/${session.uid}`);
+    const status = await res.json();
+    if (status.completed) {
+      displayResults(status);
+      return;
+    }
+  } catch (e) {
+    console.warn('Status check fallback:', e);
+  }
+
+  // Fetch 50 random questions across all domains
+  try {
+    const res = await fetch('/api/assessment/random-50');
+    const data = await res.json();
+    if (data.success && data.questions && data.questions.length > 0) {
+      QUESTIONS = data.questions;
+      renderPalette();
+      loadQuestion(0);
+      startTimer();
+    } else {
+      showToast('Error loading question bank', 'warn');
+    }
+  } catch (err) {
+    console.error('Failed to fetch questions:', err);
+    showToast('Failed to connect to backend assessment engine', 'warn');
+  }
+}
+
+function renderPalette() {
+  const grid = document.getElementById('paletteGrid');
+  grid.innerHTML = QUESTIONS.map((q, i) => `
+    <button class="palette-btn ${i === 0 ? 'active' : ''} ${userAnswers[q.id] !== undefined ? 'answered' : ''}" 
+      id="pal-${i}" onclick="loadQuestion(${i})">${i + 1}</button>
+  `).join('');
+  updateCounts();
+}
+
+function updateCounts() {
+  const answered = Object.keys(userAnswers).length;
+  document.getElementById('answeredCount').textContent = answered;
+  document.getElementById('remainingCount').textContent = QUESTIONS.length - answered;
+}
+
+function loadQuestion(idx) {
+  if (idx < 0 || idx >= QUESTIONS.length) return;
+  const q = QUESTIONS[idx];
+  if (!q) return;
+  currentIndex = idx;
+  document.getElementById('qNumberHead').textContent = `Question ${idx + 1} of ${QUESTIONS.length}`;
+  document.getElementById('qDomain').textContent = `Domain: ${q.domain}`;
+  document.getElementById('qDiff').textContent = q.difficulty || 'Medium';
+
+  // Display pure question text without internal IDs or prefixes
+  const cleanQText = (q.question || '')
+    .replace(/^\[(Q#|Var #|Set )\d+\]\s*/i, '')
+    .replace(/\s*\(Scenario \d+\)/i, '');
+  document.getElementById('qQuestionText').textContent = cleanQText;
+
+  const codeBox = document.getElementById('qCodeBlock');
+  if (q.code_snippet) {
+    codeBox.style.display = 'block';
+    codeBox.textContent = q.code_snippet;
+  } else {
+    codeBox.style.display = 'none';
+  }
+
+  const optBox = document.getElementById('qOptionsContainer');
+  const opts = Array.isArray(q.options) ? q.options : JSON.parse(q.options || '[]');
+  
+  optBox.innerHTML = opts.map((opt, i) => {
+    const isSelected = userAnswers[q.id] === i;
+    const bullet = String.fromCharCode(65 + i);
+    return `
+      <div class="q-opt ${isSelected ? 'selected' : ''}" onclick="selectOption(${q.id}, ${i})">
+        <div class="q-opt-bullet">${bullet}</div>
+        <span>${escapeHtml(opt)}</span>
+      </div>
+    `;
+  }).join('');
+
+  // Update palette active states
+  document.querySelectorAll('.palette-btn').forEach((btn, i) => {
+    btn.classList.toggle('active', i === idx);
+  });
+
+  // Nav buttons
+  document.getElementById('prevBtn').disabled = (idx === 0);
+  document.getElementById('nextBtn').innerHTML = (idx === QUESTIONS.length - 1)
+    ? 'Review &amp; Submit <i class="fa-solid fa-flag-checkered"></i>'
+    : 'Next <i class="fa-solid fa-arrow-right"></i>';
+}
+
+function selectOption(qId, optIdx) {
+  userAnswers[qId] = optIdx;
+  const q = QUESTIONS[currentIndex];
+  loadQuestion(currentIndex);
+  
+  const palBtn = document.getElementById(`pal-${currentIndex}`);
+  if (palBtn) palBtn.classList.add('answered');
+  updateCounts();
+}
+
+function clearAnswer() {
+  const q = QUESTIONS[currentIndex];
+  delete userAnswers[q.id];
+  loadQuestion(currentIndex);
+  const palBtn = document.getElementById(`pal-${currentIndex}`);
+  if (palBtn) palBtn.classList.remove('answered');
+  updateCounts();
+}
+
+function navQ(delta) {
+  const nextIdx = currentIndex + delta;
+  if (nextIdx >= QUESTIONS.length) {
+    if (confirm('You have reached the end of the assessment. Would you like to submit your answers now?')) {
+      submitAssessment();
+    }
+    return;
+  }
+  loadQuestion(nextIdx);
+}
+
+let isSubmitting = false;
+
+function startTimer() {
+  const display = document.getElementById('timerDisplay');
+  clearInterval(timerInterval);
+  timerInterval = setInterval(() => {
+    timeRemaining--;
+    if (timeRemaining <= 0) {
+      clearInterval(timerInterval);
+      alert('Time expired! Auto-submitting assessment.');
+      submitAssessment(true);
+      return;
+    }
+    const mins = Math.floor(timeRemaining / 60);
+    const secs = timeRemaining % 60;
+    display.textContent = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+  }, 1000);
+}
+
+async function submitAssessment(autoSubmit = false) {
+  if (isSubmitting) return;
+  if (!autoSubmit && Object.keys(userAnswers).length < 10) {
+    if (!confirm(`You have only answered ${Object.keys(userAnswers).length} out of ${QUESTIONS.length} questions. Are you sure you want to submit?`)) {
+      return;
+    }
+  }
+
+  isSubmitting = true;
+  clearInterval(timerInterval);
+
+  try {
+    const payload = {
+      userId: session.uid,
+      userName: session.name,
+      answers: userAnswers,
+      autoSubmit
+    };
+
+    const res = await fetch('/api/assessment/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+
+    const data = await res.json();
+    if (data.success) {
+      // Update local session
+      session.assessmentCompleted = true;
+      session.assessmentScore = data.score;
+      setSession(session);
+
+      displayResults(data);
+    } else {
+      isSubmitting = false;
+      if (timeRemaining > 0) startTimer();
+      alert(data.error || 'Submission failed');
+    }
+  } catch (e) {
+    isSubmitting = false;
+    if (timeRemaining > 0) startTimer();
+    console.error('Submit error:', e);
+    alert('Failed to submit assessment to server');
+  }
+}
+
+function displayResults(data) {
+  document.getElementById('examScreen').style.display = 'none';
+  document.getElementById('resultScreen').style.display = 'block';
+
+  document.getElementById('resScore').textContent = `${data.score} / 50`;
+  document.getElementById('resPct').textContent = `${data.percentage}%`;
+
+  const breakdown = data.domain_breakdown || {};
+  let totalGap = 0;
+  let catCount = 0;
+
+  const container = document.getElementById('domainBreakdownContainer');
+  let html = '';
+
+  for (const [dom, stats] of Object.entries(breakdown)) {
+    const gap = stats.skillGap !== undefined ? stats.skillGap : (100 - (stats.scorePct || 0));
+    totalGap += gap;
+    catCount++;
+    const badgeClass = gap > 40 ? 'badge-red' : (gap > 20 ? 'badge-amber' : 'badge-green');
+    
+    html += `
+      <div class="skill-row">
+        <div class="sk-label">${dom}</div>
+        <div class="sk-bar-wrap">
+          <div class="sk-bar" style="width:${stats.scorePct || 0}%"></div>
+        </div>
+        <div class="sk-val"><span class="badge ${badgeClass}">${gap}% Gap</span> (${stats.correct || 0}/${stats.total || 0})</div>
+      </div>
+    `;
+  }
+
+  if (catCount > 0) {
+    const avgGap = Math.round(totalGap / catCount);
+    document.getElementById('resAvgGap').textContent = `${avgGap}%`;
+  } else {
+    document.getElementById('resAvgGap').textContent = `${Math.max(0, Math.round(100 - (data.percentage || 0)))}%`;
+  }
+
+  container.innerHTML = html || '<p style="color:#5b5f73">Skill gap data analyzed and synchronized.</p>';
+
+  if (typeof confetti === 'function') {
+    confetti({ particleCount: 120, spread: 80, origin: { y: 0.6 } });
+  }
+}
+
+window.addEventListener('DOMContentLoaded', initAssessment);
+</script>
+</body>
+</html>

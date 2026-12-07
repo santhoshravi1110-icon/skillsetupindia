@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SkillSetupIndia · Verified Internship Portal</title>
+<meta name="description" content="Search verified internships with AI eligibility validation, stipend, and direct application submission.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Mukta:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<script src="shared.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;font-family:'Mukta',sans-serif;color:#141430;background:#faf8f2}
+.filter-bar{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:24px;background:#fff;padding:16px 20px;border-radius:14px;border:1px solid #e7e4da}
+.filter-bar input, .filter-bar select{padding:9px 14px;border:1.5px solid #e7e4da;border-radius:10px;font:500 .9rem 'Mukta',sans-serif;outline:none}
+.filter-bar input:focus, .filter-bar select:focus{border-color:#FF9933}
+.int-card{background:#fff;border:1px solid #e7e4da;border-radius:16px;padding:24px;box-shadow:0 1px 2px rgba(20,20,48,.05);display:flex;flex-direction:column;justify-content:space-between;transition:.2s}
+.int-card:hover{border-color:#FF9933;transform:translateY(-2px);box-shadow:0 10px 24px -8px rgba(20,20,48,.15)}
+</style>
+</head>
+<body>
+<div class="portal-layout">
+  <div id="navMount"></div>
+  <main class="portal-main">
+    <header class="portal-header">
+      <div>
+        <h1>National Internship Portal</h1>
+        <div class="sub">Verified stipend internships directly posted by industry recruiters</div>
+      </div>
+      <a href="student.html" class="btn btn-ghost btn-sm"><i class="fa-solid fa-arrow-left"></i> My Dashboard</a>
+    </header>
+    <div class="portal-body">
+      <!-- Search & Filters -->
+      <div class="filter-bar">
+        <input type="text" id="searchInput" placeholder="Search internships (e.g. AI, React, Cloud)..." style="flex:1;min-width:200px" oninput="filterInternships()">
+        <select id="domainSelect" onchange="filterInternships()">
+          <option value="all">All Domains</option>
+          <option value="Web">Web & Cloud</option>
+          <option value="AI">AI & Machine Learning</option>
+          <option value="Cyber">Cyber Security</option>
+          <option value="Data">Data Engineering</option>
+          <option value="Core">Core Systems</option>
+        </select>
+      </div>
+
+      <!-- Internship Cards Grid -->
+      <div class="card-grid" id="internshipsGrid"></div>
+    </div>
+  </main>
+</div>
+
+<!-- Apply Modal -->
+<div class="modal-overlay" id="applyModal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h2>Apply for Internship</h2>
+      <button class="modal-close" onclick="closeModal('applyModal')"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <form id="applyForm" onsubmit="handleApplySubmit(event)">
+      <div style="background:#fff1de;padding:14px;border-radius:10px;margin-bottom:16px">
+        <h4 id="mTitle" style="font:700 1.1rem 'Baloo 2',sans-serif;color:#33200a">Title</h4>
+        <p id="mCompany" style="font-size:.85rem;color:#5b5f73">Company · Location</p>
+      </div>
+      <input type="hidden" id="selectedJobId">
+      <input type="hidden" id="selectedIndUid">
+      <div class="form-group">
+        <label>Full Name</label>
+        <input id="apName" required placeholder="Aarav Sharma">
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input id="apEmail" type="email" required placeholder="aarav@college.edu">
+      </div>
+      <div class="form-group">
+        <label>Current CGPA (Eligibility Check)</label>
+        <input id="apCGPA" type="number" step="0.1" required placeholder="e.g. 8.5" min="1" max="10">
+      </div>
+      <div class="form-group">
+        <label>Upload Verified Document / Resume (PDF or Image)</label>
+        <input type="file" id="apFile" accept=".pdf,image/jpeg,image/png" required style="padding:8px">
+      </div>
+      <div style="display:flex;align-items:flex-start;gap:8px;margin:16px 0">
+        <input type="checkbox" id="apConsent" required style="margin-top:4px">
+        <label for="apConsent" style="font-size:.83rem;color:#5b5f73">I declare that my academic qualifications and uploaded documents are authentic and should be submitted to the recruiting industry.</label>
+      </div>
+      <button class="btn btn-green btn-block" type="submit"><i class="fa-solid fa-paper-plane"></i> Submit Application to Recruiter</button>
+    </form>
+  </div>
+</div>
+
+<script>
+let currentPostings = [];
+let appliedJobIds = new Set();
+let session = null;
+
+async function loadInternships() {
+  session = requireRole(['Student']);
+  if (!session) return;
+  renderNav('navMount', 'Internships');
+
+  try {
+    const [postRes, appRes] = await Promise.all([
+      fetch('/api/postings?type=internship'),
+      fetch(`/api/applications/student/${encodeURIComponent(session.uid)}`)
+    ]);
+    currentPostings = postRes.ok ? await postRes.json() : [];
+    const apps = appRes.ok ? await appRes.json() : [];
+    appliedJobIds = new Set(apps.map(a => a.job_id));
+    renderInternshipGrid(currentPostings);
+  } catch (e) {
+    console.error('Failed to fetch postings:', e);
+  }
+}
+
+function renderInternshipGrid(list) {
+  const grid = document.getElementById('internshipsGrid');
+  if (list.length === 0) {
+    grid.innerHTML = '<div class="empty-state"><p>No internships currently match your filters.</p></div>';
+    return;
+  }
+
+  grid.innerHTML = list.map(item => {
+    const isApplied = appliedJobIds.has(item.id);
+    return `
+      <div class="int-card">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
+            <span class="badge badge-saffron">${escapeHtml(item.stipend_salary)}</span>
+            <span class="badge ${isApplied ? 'badge-navy' : 'badge-green'}">${isApplied ? 'Applied' : 'Verified Post'}</span>
+          </div>
+          <h3 style="font:700 1.2rem 'Baloo 2',sans-serif;margin:12px 0 4px">${escapeHtml(item.title)}</h3>
+          <p style="color:#5b5f73;font-size:.9rem;margin-bottom:12px"><i class="fa-solid fa-building"></i> ${escapeHtml(item.company_name)} · <i class="fa-solid fa-location-dot"></i> ${escapeHtml(item.location)}</p>
+          <p style="font-size:.85rem;color:#141430;margin-bottom:12px">${escapeHtml(item.description || 'Industry-led practical immersion with full mentorship.')}</p>
+          <p style="font-size:.82rem;color:#06038D;font-weight:600;margin-bottom:10px"><i class="fa-solid fa-graduation-cap"></i> ${escapeHtml(item.eligibility)}</p>
+          <div class="chip-row">
+            ${(Array.isArray(item.skills) ? item.skills : []).map(s=>`<span class="chip">${escapeHtml(s)}</span>`).join('')}
+          </div>
+        </div>
+        <div style="margin-top:22px">
+          <button class="btn ${isApplied ? 'btn-ghost' : 'btn-primary'} btn-sm btn-block" ${isApplied ? 'disabled' : ''} onclick="openApplyModal('${escapeHtml(item.id)}')">
+            <i class="fa-solid ${isApplied ? 'fa-circle-check' : 'fa-paper-plane'}"></i> ${isApplied ? 'Already Applied' : 'Apply for Internship'}
+          </button>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function openApplyModal(id) {
+  if (!session) {
+    showToast('Please login to apply', 'warn');
+    return;
+  }
+  const item = currentPostings.find(x => x.id === id);
+  if (!item) return;
+  document.getElementById('selectedJobId').value = item.id;
+  document.getElementById('selectedIndUid').value = item.industry_uid || 'ind_demo';
+  document.getElementById('mTitle').textContent = item.title;
+  document.getElementById('mCompany').textContent = `${item.company_name} · ${item.location}`;
+  document.getElementById('apName').value = session.name || '';
+  document.getElementById('apEmail').value = session.email || '';
+  openModal('applyModal');
+}
+
+async function handleApplySubmit(e) {
+  e.preventDefault();
+  const jobId = document.getElementById('selectedJobId').value;
+  const indUid = document.getElementById('selectedIndUid').value;
+  const title = document.getElementById('mTitle').textContent;
+  const name = document.getElementById('apName').value;
+  const email = document.getElementById('apEmail').value;
+  const cgpa = document.getElementById('apCGPA').value;
+  const fileInput = document.getElementById('apFile');
+
+  if (!fileInput.files[0]) {
+    showToast('Please upload your resume/document', 'warn');
+    return;
+  }
+
+  showToast('Submitting application to industry recruiter...', 'info');
+
+  try {
+    const fd = new FormData();
+    fd.append('file', fileInput.files[0]);
+    const uploadRes = await fetch('/api/uploads', { method: 'POST', body: fd });
+    const uploadData = await uploadRes.json();
+    if (!uploadRes.ok || !uploadData.url) throw new Error(uploadData.error || 'Document upload failed');
+
+    const applyRes = await fetch('/api/applications/apply', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        jobId,
+        jobTitle: title,
+        industryUid: indUid,
+        studentUid: session.uid,
+        studentName: name,
+        studentEmail: email,
+        cgpa,
+        resumeUrl: uploadData.url
+      })
+    });
+
+    const applyData = await applyRes.json();
+    if (!applyRes.ok || !applyData.success) {
+      throw new Error(applyData.error || 'Application was not accepted');
+    }
+    if (applyData.success) {
+      appliedJobIds.add(jobId);
+      filterInternships();
+      showToast('Application sent successfully to industry recruiter!', 'ok');
+      closeModal('applyModal');
+      document.getElementById('applyForm').reset();
+    }
+  } catch (err) {
+    showToast(err.message || 'Failed to submit application', 'warn');
+  }
+}
+
+function filterInternships() {
+  const q = document.getElementById('searchInput').value.toLowerCase();
+  const dom = document.getElementById('domainSelect').value;
+
+  const filtered = currentPostings.filter(item => {
+    const matchQ = !q || item.title.toLowerCase().includes(q) || item.company_name.toLowerCase().includes(q);
+    const matchDom = (dom === 'all') || (item.domain && item.domain.toLowerCase().includes(dom.toLowerCase()));
+    return matchQ && matchDom;
+  });
+
+  renderInternshipGrid(filtered);
+}
+
+window.addEventListener('DOMContentLoaded', loadInternships);
+</script>
+</body>
+</html>

@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SkillSetupIndia · Academician Collaboration Portal</title>
+<meta name="description" content="Academician Portal — Faculty Development Programs, Industrial Immersion, Joint Research, and Mentorship.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Mukta:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<script src="supabase_config.js"></script>
+<script src="shared.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;font-family:'Mukta',sans-serif;color:#141430;background:#faf8f2}
+.welcome-banner{background:linear-gradient(135deg,#138808 0%,#06038D 100%);border-radius:18px;padding:28px 32px;color:#fff;margin-bottom:28px;}
+.welcome-banner h2{font:700 1.6rem 'Baloo 2',sans-serif;margin-bottom:4px}
+.tab-btns{display:flex;gap:10px;margin-bottom:24px;border-bottom:1px solid #e7e4da;padding-bottom:12px;overflow-x:auto}
+.tab-btn{padding:9px 18px;border-radius:999px;font:600 .92rem 'Mukta',sans-serif;border:1.5px solid #e7e4da;background:#fff;cursor:pointer;transition:.2s;white-space:nowrap}
+.tab-btn.active{background:#138808;color:#fff;border-color:#138808}
+</style>
+</head>
+<body>
+<div class="portal-layout">
+  <div id="navMount"></div>
+  <main class="portal-main">
+    <header class="portal-header">
+      <div>
+        <h1 id="welcomeHead">Academician Portal</h1>
+        <div class="sub">Faculty development, industrial training, sponsored research, and guest mentorship</div>
+      </div>
+    </header>
+    <div class="portal-body">
+      <!-- Welcome Banner -->
+      <div class="welcome-banner">
+        <h2>Faculty & Research Hub</h2>
+        <p>AICTE-Aligned FDPs · Corporate Immersion · Joint Patents & Publications</p>
+      </div>
+
+      <!-- Verified Faculty ID Card Status Sector -->
+      <div class="portal-card" style="margin-bottom:24px;border-left:4px solid var(--green)">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+          <div>
+            <h3 style="display:flex;align-items:center;gap:8px">
+              <i class="fa-solid fa-id-card" style="color:var(--green)"></i>
+              <span>Verified Faculty Identity &amp; AISHE Credentials</span>
+              <span class="badge badge-green"><i class="fa-solid fa-circle-check"></i> AISHE &amp; Aadhaar Verified</span>
+            </h3>
+            <p class="meta" id="acadIdStatusText" style="margin-top:4px">
+              Registered University ID Card (PDF) is archived on secure document storage.
+            </p>
+          </div>
+          <div style="display:flex;gap:10px">
+            <button class="btn btn-ghost btn-sm" onclick="viewFacultyDoc()"><i class="fa-solid fa-file-pdf"></i> View ID Card PDF</button>
+            <button class="btn btn-primary btn-sm" onclick="showToast('Document verified with National AISHE Nodal authority','ok')"><i class="fa-solid fa-shield"></i> Nodal Status</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="st-icon st-green"><i class="fa-solid fa-chalkboard-user"></i></div>
+          <div class="st-val" id="statFdpCount">0</div>
+          <div class="st-lab">Live FDP Programs</div>
+        </div>
+        <div class="stat-card">
+          <div class="st-icon st-navy"><i class="fa-solid fa-flask"></i></div>
+          <div class="st-val" id="statGrantCount">0</div>
+          <div class="st-lab">Sponsored Research</div>
+        </div>
+        <div class="stat-card">
+          <div class="st-icon st-saffron"><i class="fa-solid fa-handshake"></i></div>
+          <div class="st-val" id="statImmersionCount">0</div>
+          <div class="st-lab">Immersion &amp; Mentorship</div>
+        </div>
+        <div class="stat-card">
+          <div class="st-icon st-red"><i class="fa-solid fa-award"></i></div>
+          <div class="st-val" id="statMyAppsCount">0</div>
+          <div class="st-lab">My Applications</div>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="tab-btns">
+        <button class="tab-btn active" data-cat="fdp" onclick="switchAcadTab('fdp', this)"><i class="fa-solid fa-brain"></i> Faculty Development (FDP)</button>
+        <button class="tab-btn" data-cat="fac" onclick="switchAcadTab('fac', this)"><i class="fa-solid fa-microscope"></i> Industrial Immersion</button>
+        <button class="tab-btn" data-cat="res" onclick="switchAcadTab('res', this)"><i class="fa-solid fa-flask"></i> Sponsored Research</button>
+        <button class="tab-btn" data-cat="men" onclick="switchAcadTab('men', this)"><i class="fa-solid fa-user-tie"></i> Industry Mentorship</button>
+      </div>
+
+      <!-- Tab Content Grid -->
+      <div class="card-grid" id="collabGrid"></div>
+    </div>
+  </main>
+</div>
+
+<script>
+const COLLAB_DATA = {
+  fdp: [
+    { t:'FDP · AI & Deep Learning Systems', org:'NeuroGrid AI · AICTE aligned', meta:'2 weeks · Hybrid · 12–23 Aug', x:'40 seats · Certificate + 2 NEP Credits', badge:'Featured' },
+    { t:'FDP · Cloud Architecture & Kubernetes', org:'Skyline Cloud Academy', meta:'1 week · Online · 05–09 Aug', x:'60 seats · Hands-on Labs', badge:'Live' },
+    { t:'FDP · Next-Gen Cyber Defense & SIEM', org:'SecureBharat Labs', meta:'2 weeks · Onsite · 19–30 Aug', x:'30 seats · Industry Certification', badge:'Enrolling' }
+  ],
+  fac: [
+    { t:'Faculty Immersion · AI in FinTech', org:'FinEdge Technologies', meta:'6 weeks · Bengaluru', x:'Stipend ₹45,000/mo · Curriculum Co-Design', badge:'Industry Sponsored' },
+    { t:'Industrial Sabbatical · Cloud DevOps', org:'Skyline Cloud Systems', meta:'8 weeks · Hyderabad', x:'Production Infra Exposure', badge:'Full Sabbatical' }
+  ],
+  res: [
+    { t:'Joint Research · Telecom Churn Models', org:'National Telecom Partner', meta:'12 months · ₹15 Lakh Grant', x:'Joint Publication & Patent', badge:'Funded' },
+    { t:'IoT Smart Grid Optimization', org:'AgriTech & Green Grid Collective', meta:'18 months · ₹22 Lakh Grant', x:'Prototype Testing', badge:'Grant Ready' }
+  ],
+  men: [
+    { t:'R. Iyer — Senior Cloud Architect', org:'AWS Certified Ambassador · 14 yrs exp', meta:'Mentorship slots: 2/month', x:'Cloud Architecture & System Design', badge:'Available' },
+    { t:'Dr. S. Fernandes — Data Science Lead', org:'Ph.D. ML Lead · 12 yrs exp', meta:'Mentorship slots: 3/month', x:'Applied AI & Computer Vision', badge:'Available' }
+  ]
+};
+
+function switchAcadTab(cat, btn){
+  currentAcadCat = cat;
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  else {
+    const match = document.querySelector(`.tab-btn[data-cat="${cat}"]`);
+    if (match) match.classList.add('active');
+  }
+  renderAcadCards(cat);
+}
+
+let currentAcadCat = 'fdp';
+let collaborationPosts = [];
+let myCollabAppsMap = {};
+const TAB_TYPES = { fdp: 'fdp', fac: 'immersion', res: 'sponsored_research', men: 'mentorship' };
+const TYPE_BADGES = {
+  fdp: 'FDP Program',
+  immersion: 'Industrial Immersion',
+  sponsored_research: 'Sponsored Research',
+  mentorship: 'Industry Mentorship'
+};
+
+function renderAcadCards(cat){
+  const items = collaborationPosts.length ? collaborationPosts.filter(item => item.type === TAB_TYPES[cat]) : (COLLAB_DATA[cat] || []);
+  const grid = document.getElementById('collabGrid');
+  if (!items.length) { grid.innerHTML = '<div class="empty-state"><p>No live opportunities in this category yet.</p></div>'; return; }
+  grid.innerHTML = items.map(item => {
+    const badgeLabel = item.badge || TYPE_BADGES[item.type] || 'Live Opportunity';
+    const appInfo = item.id ? myCollabAppsMap[item.id] : null;
+    const isApplied = !!appInfo;
+    return `
+      <div class="portal-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px">
+          <span class="badge badge-green">${escapeHtml(badgeLabel)}</span>
+          ${isApplied ? `<span class="badge badge-navy">${escapeHtml(appInfo.status || 'Submitted')}</span>` : ''}
+        </div>
+        <h3>${escapeHtml(item.title || item.t)}</h3>
+        <p style="font-weight:600;font-size:.9rem;color:#06038D;margin-top:2px">${escapeHtml(item.owner_name || item.org)}</p>
+        <p class="meta" style="margin-top:6px">${escapeHtml(item.location || item.meta || 'Hybrid')}${item.compensation ? ' · ' + escapeHtml(item.compensation) : ''}</p>
+        <p style="color:#5b5f73;font-size:.85rem;margin-bottom:14px"><i class="fa-solid fa-circle-check" style="color:#138808;margin-right:6px"></i>${escapeHtml(item.description || item.x || item.eligibility || 'Faculty collaboration opportunity')}</p>
+        <button class="btn ${isApplied ? 'btn-ghost' : 'btn-primary'} btn-sm btn-block" ${isApplied ? 'disabled' : ''} onclick="${item.id ? `applyForCollaboration('${escapeHtml(item.id)}')` : `showToast('Live opportunities will appear here when posted.','info')`}">
+          <i class="fa-solid ${isApplied ? 'fa-circle-check' : 'fa-paper-plane'}"></i> ${isApplied ? 'Already Applied' : 'Apply / Register'}
+        </button>
+      </div>
+    `;
+  }).join('');
+}
+
+async function loadCollaborations() {
+  const s = getSession();
+  try {
+    const [postsRes, appsRes] = await Promise.all([
+      fetch('/api/collaborations'),
+      s && s.uid ? fetch(`/api/collaborations/applicant/${encodeURIComponent(s.uid)}`) : Promise.resolve(null)
+    ]);
+    collaborationPosts = postsRes.ok ? await postsRes.json() : [];
+    const myApps = (appsRes && appsRes.ok) ? await appsRes.json() : [];
+    myCollabAppsMap = {};
+    myApps.forEach(a => { myCollabAppsMap[a.posting_id] = a; });
+
+    document.getElementById('statFdpCount').textContent = collaborationPosts.filter(x => x.type === 'fdp').length;
+    document.getElementById('statGrantCount').textContent = collaborationPosts.filter(x => x.type === 'sponsored_research').length;
+    document.getElementById('statImmersionCount').textContent = collaborationPosts.filter(x => x.type === 'immersion' || x.type === 'mentorship').length;
+    document.getElementById('statMyAppsCount').textContent = myApps.length;
+
+    renderAcadCards(currentAcadCat);
+  } catch {
+    collaborationPosts = [];
+    renderAcadCards(currentAcadCat);
+  }
+}
+
+async function applyForCollaboration(postingId) {
+  const s = getSession();
+  try {
+    const res = await fetch('/api/collaborations/apply', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ postingId, applicantUid: s.uid, applicantName: s.name, applicantEmail: s.email })
+    });
+    const data = await res.json();
+    if (!res.ok || !data.success) throw new Error(data.error || 'Application was not accepted');
+    showToast('Application submitted successfully to the posting organization.', 'ok');
+    loadCollaborations();
+  } catch (error) { showToast(error.message || 'Failed to submit application', 'warn'); }
+}
+
+async function viewFacultyDoc(){
+  const s = getSession();
+  let pdfUrl = null;
+  let docName = 'Faculty_University_ID_Card.pdf';
+
+  if (s && s.uid && typeof sbGetUserProfile === 'function') {
+    const profile = await sbGetUserProfile(s.uid, 'Academician');
+    if (profile && profile.id_card_pdf_url) {
+      pdfUrl = profile.id_card_pdf_url;
+    }
+  }
+
+  if (pdfUrl) {
+    window.open(pdfUrl, '_blank');
+    showToast('Opening Faculty ID Card PDF from Verified Document Storage', 'ok');
+  } else {
+    const regUsers = JSON.parse(localStorage.getItem('ss_registered_users') || '[]');
+    const u = regUsers.find(x => x.email === s?.email);
+    docName = u?.idCardFile || docName;
+    showToast(`No uploaded PDF found yet (${docName})`, 'info');
+  }
+}
+
+function handleAcadHash() {
+  const h = window.location.hash.replace('#', '').toLowerCase();
+  if (h === 'fdp') switchAcadTab('fdp');
+  else if (h === 'research') switchAcadTab('res');
+  else if (h === 'mentorship') switchAcadTab('men');
+  else if (h === 'immersion') switchAcadTab('fac');
+}
+window.addEventListener('hashchange', handleAcadHash);
+
+(async function(){
+  const s = requireRole(['Academician']);
+  if (!s) return;
+  renderNav('navMount', 'Dashboard');
+  handleAcadHash();
+  loadCollaborations();
+  
+  let aishe = s.aisheCode || '';
+  let docName = 'ID_Card.pdf';
+  let verStatus = 'Verified';
+
+  if (s.uid && typeof sbGetUserProfile === 'function') {
+    const profile = await sbGetUserProfile(s.uid, 'Academician');
+    if (profile) {
+      aishe = profile.aishe_code || aishe;
+      if (profile.id_card_pdf_url) docName = profile.id_card_pdf_url.split('/').pop() || 'Verified_ID_Card.pdf';
+      if (profile.verification_status) verStatus = profile.verification_status.toUpperCase();
+    }
+  }
+  if (!aishe) {
+    const regUsers = JSON.parse(localStorage.getItem('ss_registered_users') || '[]');
+    const u = regUsers.find(x => x.email === s.email);
+    aishe = u?.aisheCode || 'U-0055';
+    docName = u?.idCardFile || docName;
+  }
+  const el = document.getElementById('acadIdStatusText');
+  if (el) el.innerHTML = `Affiliated AISHE Code: <b>${escapeHtml(aishe)}</b> · Softcopy: <b>${escapeHtml(docName)}</b> · Nodal status: <b>${escapeHtml(verStatus)}</b>`;
+})();
+</script>
+</body>
+</html>

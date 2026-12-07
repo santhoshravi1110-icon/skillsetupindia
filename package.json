@@ -1,0 +1,39 @@
+{
+  "name": "skillsetu-backend",
+  "version": "1.0.0",
+  "description": "Academia-Industry Collaboration Platform - Cloudflare R2 & Worker Backend with Firebase Frontend",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "db": "node view_db.js",
+    "wrangler:dev": "wrangler dev",
+    "wrangler:deploy": "wrangler deploy",
+    "firebase:deploy": "firebase deploy --only hosting"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.550.0",
+    "@aws-sdk/s3-request-presigner": "^3.550.0",
+    "bcrypt": "^6.0.0",
+    "better-sqlite3": "^13.0.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.3",
+    "multer": "^1.4.5-lts.1",
+    "pptxgenjs": "^4.0.1"
+  },
+  "devDependencies": {
+    "wrangler": "^4.127.1"
+  },
+  "keywords": [
+    "sih",
+    "academia-industry",
+    "cloudflare-r2",
+    "firebase",
+    "skill-assessment"
+  ],
+  "author": "SkillSetu Team",
+  "license": "MIT"
+}

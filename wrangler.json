@@ -1,0 +1,18 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "skillsetu-backend-api",
+  "main": "worker.js",
+  "compatibility_date": "2024-06-01",
+  "r2_buckets": [
+    {
+      "binding": "BUCKET",
+      "bucket_name": "sih-project-files",
+      "preview_bucket_name": "sih-project-files-preview"
+    }
+  ],
+  "vars": {
+    "ENVIRONMENT": "production",
+    "CORS_ORIGIN": "*",
+    "MAX_FILE_SIZE_MB": "25"
+  }
+}

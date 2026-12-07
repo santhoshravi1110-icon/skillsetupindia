@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SkillSetupIndia · Student Portal</title>
+<meta name="description" content="Student dashboard — assessments, internships, placements, learning, and portfolio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Mukta:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<script src="shared.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;font-family:'Mukta',sans-serif;color:#141430;background:#faf8f2}
+a{text-decoration:none;color:inherit}
+.welcome-banner{background:linear-gradient(135deg,#06038D 0%,#FF9933 100%);border-radius:18px;padding:28px 32px;color:#fff;margin-bottom:28px;position:relative;overflow:hidden}
+.welcome-banner::after{content:'⊕';position:absolute;right:24px;top:50%;transform:translateY(-50%) rotate(20deg);font-size:6rem;opacity:.1}
+.welcome-banner h2{font:700 1.6rem 'Baloo 2',sans-serif;margin-bottom:4px}
+.welcome-banner p{opacity:.85;font-size:.97rem}
+.quick-actions{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px;margin-bottom:28px}
+.qa-btn{background:#fff;border:1.5px solid #e7e4da;border-radius:14px;padding:18px 16px;text-align:center;cursor:pointer;transition:.2s;display:flex;flex-direction:column;align-items:center;gap:10px;text-decoration:none;color:#141430}
+.qa-btn:hover{border-color:#FF9933;background:#fff1de;transform:translateY(-2px)}
+.qa-btn i{font-size:1.5rem}
+.qa-btn span{font:700 .88rem 'Baloo 2',sans-serif}
+.app-row{display:flex;align-items:center;gap:14px;padding:13px 0;border-bottom:1px solid #e7e4da}
+.app-row:last-child{border-bottom:none}
+.app-dot{width:10px;height:10px;border-radius:50%;flex:none;background:#138808}
+.app-title{font:600 .95rem 'Baloo 2',sans-serif;flex:1}
+.app-status{font-size:.8rem;font-weight:700;padding:3px 10px;border-radius:999px;background:#e9f5e9;color:#0f6f06}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:900px){.two-col{grid-template-columns:1fr}}
+
+/* Compulsory Assessment Modal Overlay */
+#compulsoryModal {
+  position: fixed; inset: 0; background: rgba(7, 7, 34, 0.9); z-index: 9999;
+  display: none; align-items: center; justify-content: center; padding: 20px; backdrop-filter: blur(8px);
+}
+.compulsory-box {
+  background: #fff; border-radius: 20px; max-width: 540px; width: 100%; padding: 36px; text-align: center;
+  box-shadow: 0 25px 60px rgba(0,0,0,0.4); animation: compIn 0.3s ease;
+}
+@keyframes compIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+</style>
+</head>
+<body>
+<div class="portal-layout">
+  <div id="navMount"></div>
+  <main class="portal-main">
+    <header class="portal-header">
+      <div>
+        <h1 id="welcomeHead">Student Dashboard</h1>
+        <div class="sub">Your personalised learning & career hub</div>
+      </div>
+      <a href="assessment.html" class="btn btn-primary btn-sm"><i class="fa-solid fa-clipboard-question"></i> Take Assessment</a>
+    </header>
+    <div class="portal-body">
+
+      <!-- Welcome Banner -->
+      <div class="welcome-banner">
+        <h2>Hello, <span id="studentFirstName">Student</span>! 👋</h2>
+        <p>Complete your 50-Question Assessment to calculate domain skill gaps and unlock corporate placements.</p>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="quick-actions">
+        <a href="assessment.html" class="qa-btn"><i class="fa-solid fa-clipboard-question" style="color:#FF9933"></i><span>Assessment</span></a>
+        <a href="internships.html" class="qa-btn"><i class="fa-solid fa-briefcase" style="color:#06038D"></i><span>Browse Internships</span></a>
+        <a href="placements.html" class="qa-btn"><i class="fa-solid fa-building" style="color:#138808"></i><span>Browse Jobs</span></a>
+        <a href="profile.html" class="qa-btn"><i class="fa-solid fa-user-circle" style="color:#d97706"></i><span>My Profile</span></a>
+      </div>
+
+      <!-- Stats Row -->
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="st-icon st-saffron"><i class="fa-solid fa-trophy"></i></div>
+          <div class="st-val" id="empScore">— / 50</div>
+          <div class="st-lab">Skill Assessment Score</div>
+        </div>
+        <div class="stat-card">
+          <div class="st-icon st-green"><i class="fa-solid fa-briefcase"></i></div>
+          <div class="st-val" id="appsCount">0</div>
+          <div class="st-lab">Applications Submitted</div>
+        </div>
+        <div class="stat-card">
+          <div class="st-icon st-navy"><i class="fa-solid fa-certificate"></i></div>
+          <div class="st-val" id="certsCount">0</div>
+          <div class="st-lab">Certificates Uploaded</div>
+        </div>
+        <div class="stat-card">
+          <div class="st-icon st-red"><i class="fa-solid fa-bullseye"></i></div>
+          <div class="st-val" id="matchPct">—</div>
+          <div class="st-lab">Avg. Match Rate</div>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <!-- Live Applications Status -->
+        <div class="portal-card">
+          <div class="section-title"><i class="fa-solid fa-paper-plane" style="color:#06038D"></i> Active Internship & Placement Applications</div>
+          <div id="studentAppsList">
+            <div class="empty-state">
+              <i class="fa-solid fa-inbox"></i>
+              <p>No active applications submitted yet.</p>
+              <a href="internships.html" class="btn btn-primary btn-sm" style="margin-top:10px">Explore Opportunities</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Assessment Status Snapshot -->
+        <div class="portal-card">
+          <div class="section-title"><i class="fa-solid fa-award" style="color:#138808"></i> National Assessment Status</div>
+          <div id="assessmentBannerCard" style="padding:10px 0">
+            <div style="background:#fff1de;border-radius:14px;padding:20px;border:1px solid #f5d5ae">
+              <h3 style="font:700 1.15rem 'Baloo 2',sans-serif;color:#33200a;margin-bottom:6px">Compulsory Skill Assessment</h3>
+              <p style="font-size:.9rem;color:#5b5f73;margin-bottom:14px">50 Domain Questions in C++, Java, DSA, Cloud, AI & Security with instant skill gap analysis.</p>
+              <a href="assessment.html" class="btn btn-primary btn-sm"><i class="fa-solid fa-play"></i> Start Assessment</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<!-- Compulsory 1st Time Assessment Modal -->
+<div id="compulsoryModal">
+  <div class="compulsory-box">
+    <div style="font-size:3.5rem;margin-bottom:12px">🎯</div>
+    <h2 style="font:700 1.6rem 'Baloo 2',sans-serif;color:#06038D;margin-bottom:10px">Welcome to SkillSetupIndia!</h2>
+    <p style="color:#5b5f73;font-size:1rem;line-height:1.6;margin-bottom:24px">
+      As a first-time registered student, completing your <strong>50-Question National Skill Assessment</strong> is compulsory. This evaluates your domain readiness, calculates skill gaps, and unlocks direct internship and placement applications to top industries.
+    </p>
+    <div style="background:#faf8f2;border-radius:12px;padding:14px;margin-bottom:24px;border:1px solid #e7e4da;text-align:left;font-size:.88rem">
+      <div style="margin-bottom:6px"><i class="fa-solid fa-check text-green" style="color:#138808"></i> 50 Randomized questions across 8 domains</div>
+      <div style="margin-bottom:6px"><i class="fa-solid fa-check text-green" style="color:#138808"></i> C++ & Java Coding Problems included</div>
+      <div><i class="fa-solid fa-check text-green" style="color:#138808"></i> Evaluated out of 50 · Single Attempt Only</div>
+    </div>
+    <a href="assessment.html" class="btn btn-primary btn-block" style="font-size:1.05rem;padding:14px">
+      <i class="fa-solid fa-clipboard-question"></i> Take Compulsory Assessment Now
+    </a>
+  </div>
+</div>
+
+<script>
+async function loadStudentData() {
+  const session = requireRole(['Student']);
+  if (!session) return;
+  renderNav('navMount', 'Dashboard');
+
+  const firstName = session.name ? session.name.split(' ')[0] : 'Student';
+  document.getElementById('studentFirstName').textContent = firstName;
+  document.getElementById('welcomeHead').textContent = `${firstName}'s Dashboard`;
+
+  // 1. Check assessment status
+  try {
+    const res = await fetch(`/api/assessment/status/${session.uid}`);
+    const data = await res.json();
+    if (!data.completed) {
+      // Show compulsory assessment modal
+      document.getElementById('compulsoryModal').style.display = 'flex';
+    } else {
+      document.getElementById('empScore').textContent = `${data.score} / 50`;
+      document.getElementById('matchPct').textContent = `${data.percentage}%`;
+      
+      const bCard = document.getElementById('assessmentBannerCard');
+      bCard.innerHTML = `
+        <div style="background:#e9f5e9;border-radius:14px;padding:20px;border:1px solid #cde8cd">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <h3 style="font:700 1.15rem 'Baloo 2',sans-serif;color:#0f6f06">Assessment Completed ✅</h3>
+            <span class="badge badge-green" style="font-size:.9rem">${data.score} / 50 Marks</span>
+          </div>
+          <p style="font-size:.88rem;color:#5b5f73;margin:8px 0 14px">Your skill gap snapshot is active on your digital profile and visible to recruiters.</p>
+          <a href="profile.html" class="btn btn-green btn-sm"><i class="fa-solid fa-user-circle"></i> View Profile & Skill Gap</a>
+        </div>
+      `;
+    }
+  } catch (e) {
+    console.error('Error fetching assessment status:', e);
+  }
+
+  // 2. Fetch live student applications
+  try {
+    const res = await fetch(`/api/applications/student/${session.uid}`);
+    const apps = await res.json();
+    document.getElementById('appsCount').textContent = apps.length;
+    
+    const appsListEl = document.getElementById('studentAppsList');
+    if (apps.length > 0) {
+      const esc = typeof escapeHtml === 'function' ? escapeHtml : (s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'));
+      const statusColor = { Submitted:'#06038D', Shortlisted:'#d97706', Approved:'#138808', Rejected:'#c0392b' };
+      appsListEl.innerHTML = apps.map(a => {
+        const dotClr = statusColor[a.status] || '#5b5f73';
+        return `
+        <div class="app-row">
+          <div class="app-dot" style="background:${dotClr}"></div>
+          <div class="app-title">
+            <div>${esc(a.job_title || 'Opportunity')}</div>
+            <div style="font-size:.8rem;color:#5b5f73;font-family:'Mukta',sans-serif">Applied ${timeAgo(a.applied_at)} · Match: ${a.match_score || 0}%</div>
+          </div>
+          <span class="app-status" style="background:${dotClr}22;color:${dotClr}">${esc(a.status)}</span>
+        </div>
+        `;
+      }).join('');
+    }
+  } catch (e) {
+    console.error('Error fetching student applications:', e);
+  }
+
+  // 3. Fetch certificates count
+  try {
+    const res = await fetch(`/api/profile/custom/${session.uid}`);
+    const ext = await res.json();
+    if (ext.certificates) {
+      document.getElementById('certsCount').textContent = ext.certificates.length;
+    }
+  } catch (e) {}
+}
+
+window.addEventListener('DOMContentLoaded', loadStudentData);
+</script>
+</body>
+</html>

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SkillSetupIndia · Firestore Database Seeder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Mukta:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<!-- Firebase SDK -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-storage-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+<script src="firebase_config.js"></script>
+<script src="data_engine.js"></script>
+
+<style>
+  :root {
+    --saffron:#FF9933; --green:#138808; --navy:#06038D; --navy-deep:#070722;
+    --ink:#141430; --muted:#5b5f73; --line:#e7e4da; --paper:#ffffff; --paper-2:#faf8f2;
+    --fd:'Baloo 2',sans-serif; --fb:'Mukta',sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--fb); background: var(--paper-2); color: var(--ink); padding: 40px 20px; }
+  .container { max-width: 800px; margin: 0 auto; background: #fff; border-radius: 16px; border: 1px solid var(--line); padding: 32px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+  h1 { font-family: var(--fd); font-size: 2rem; color: var(--navy); margin-bottom: 8px; display: flex; align-items: center; gap: 12px; }
+  p.desc { color: var(--muted); margin-bottom: 24px; font-size: 1.05rem; }
+  .btn-row { display: flex; gap: 12px; margin-bottom: 24px; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 24px; border-radius: 999px; font-weight: 600; border: none; cursor: pointer; transition: 0.2s; font-size: 0.95rem; }
+  .btn-primary { background: var(--saffron); color: #33200a; }
+  .btn-primary:hover { background: #f08a1e; }
+  .btn-green { background: var(--green); color: #fff; }
+  .btn-green:hover { background: #0f6f06; }
+  .btn-ghost { background: var(--paper-2); border: 1.5px solid var(--line); color: var(--ink); }
+  .btn-ghost:hover { border-color: var(--navy); }
+  .log-box { background: #141430; color: #a5b4fc; font-family: monospace; padding: 16px; border-radius: 12px; height: 320px; overflow-y: auto; font-size: 0.88rem; line-height: 1.5; white-space: pre-wrap; }
+  .stat-badge { display: inline-block; padding: 4px 12px; border-radius: 999px; background: #e8e9f7; color: var(--navy); font-weight: 700; font-size: 0.82rem; margin-right: 8px; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1><i class="fa-solid fa-database" style="color:var(--saffron)"></i> SkillSetupIndia Firestore Data Seeder</h1>
+  <p class="desc">Populate Firestore collections (<code>institutions</code> and <code>companies</code>) with nationwide AISHE directory and MCA corporate registry.</p>
+  
+  <div style="margin-bottom: 20px;">
+    <span class="stat-badge" id="aisheCount">AISHE: 0</span>
+    <span class="stat-badge" id="companyCount">Companies: 0</span>
+    <span class="stat-badge" style="background:#e9f5e9; color:var(--green);" id="dbStatus">Firestore: Checking...</span>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn btn-primary" id="seedAllBtn" onclick="seedAll()"><i class="fa-solid fa-cloud-arrow-up"></i> Seed All to Firestore</button>
+    <button class="btn btn-green" id="seedAisheBtn" onclick="seedInstitutions()"><i class="fa-solid fa-university"></i> Seed AISHE Only</button>
+    <button class="btn btn-ghost" id="seedCompBtn" onclick="seedCompanies()"><i class="fa-solid fa-building"></i> Seed Companies Only</button>
+    <button class="btn btn-ghost" id="seedRolesBtn" onclick="seedSampleRoles()"><i class="fa-solid fa-users-gear"></i> Seed 4 Role Databases</button>
+    <button class="btn btn-ghost" onclick="clearLog()"><i class="fa-solid fa-eraser"></i> Clear Log</button>
+  </div>
+
+  <div class="log-box" id="logBox">Ready. Click a button to begin seeding Firestore...</div>
+</div>
+
+<script>
+function log(msg) {
+  const b = document.getElementById('logBox');
+  b.textContent += '\n' + msg;
+  b.scrollTop = b.scrollHeight;
+}
+function clearLog() {
+  document.getElementById('logBox').textContent = 'Log cleared.';
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  const aisheLen = (typeof AISHE_DIRECTORY !== 'undefined') ? AISHE_DIRECTORY.length : 0;
+  const compLen = (typeof COMPANY_DIRECTORY !== 'undefined') ? COMPANY_DIRECTORY.length : 0;
+  document.getElementById('aisheCount').textContent = `AISHE Directory: ${aisheLen} records`;
+  document.getElementById('companyCount').textContent = `Company Directory: ${compLen} records`;
+  
+  if (typeof _db !== 'undefined' && _db) {
+    document.getElementById('dbStatus').textContent = 'Firestore: Connected (skillsetupindia)';
+  } else {
+    document.getElementById('dbStatus').textContent = 'Firestore: Not Connected';
+    document.getElementById('dbStatus').style.background = '#fdeaea';
+    document.getElementById('dbStatus').style.color = '#d64545';
+  }
+});
+
+async function seedInstitutions() {
+  if (typeof _db === 'undefined' || !_db) {
+    log('❌ Error: Firestore is not initialized.');
+    return;
+  }
+  log(`🚀 Starting AISHE institutions seeding (${AISHE_DIRECTORY.length} records)...`);
+  let count = 0;
+  for (const inst of AISHE_DIRECTORY) {
+    try {
+      await _db.collection('institutions').doc(inst.aisheCode.toUpperCase()).set({
+        ...inst,
+        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+      }, { merge: true });
+      count++;
+      log(`  ✓ [${count}/${AISHE_DIRECTORY.length}] ${inst.aisheCode} — ${inst.name} (${inst.state})`);
+    } catch (e) {
+      log(`  ✗ Error on ${inst.aisheCode}: ${e.message}`);
+    }
+  }
+  log(`✅ Finished seeding ${count} institutions into Firestore collection 'institutions'.\n`);
+}
+
+async function seedCompanies() {
+  if (typeof _db === 'undefined' || !_db) {
+    log('❌ Error: Firestore is not initialized.');
+    return;
+  }
+  log(`🚀 Starting Companies seeding (${COMPANY_DIRECTORY.length} records)...`);
+  let count = 0;
+  for (const comp of COMPANY_DIRECTORY) {
+    try {
+      const docId = comp.cin.replace(/[^a-zA-Z0-9]/g, '_').toUpperCase();
+      await _db.collection('companies').doc(docId).set({
+        ...comp,
+        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+      }, { merge: true });
+      count++;
+      log(`  ✓ [${count}/${COMPANY_DIRECTORY.length}] ${comp.cin} — ${comp.companyName}`);
+    } catch (e) {
+      log(`  ✗ Error on ${comp.cin}: ${e.message}`);
+    }
+  }
+  log(`✅ Finished seeding ${count} companies into Firestore collection 'companies'.\n`);
+}
+
+async function seedSampleRoles() {
+  if (typeof _db === 'undefined' || !_db) {
+    log('❌ Error: Firestore is not initialized.');
+    return;
+  }
+  log('🚀 Seeding 4 Role Collections (student_profiles, academician_profiles, industry_profiles, institution_profiles)...');
+
+  // 1. Student Collection Seed
+  await _db.collection('student_profiles').doc('demo_student_01').set({
+    uid: 'demo_student_01',
+    role: 'Student',
+    name: 'Aarav Sharma',
+    email: 'student.demo@skillsetu.gov.in',
+    mobile: '9876543210',
+    aisheCode: 'U-0055',
+    institutionName: 'Indian Institute of Technology Delhi (IIT Delhi)',
+    aadhaarLast4: '4321',
+    degree: 'B.Tech Computer Science',
+    graduationYear: 2026,
+    skills: ['Python', 'Full Stack Development', 'Data Structures', 'Machine Learning'],
+    assessmentCompleted: true,
+    skillScore: 84,
+    updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+  }, { merge: true });
+  log('  ✓ student_profiles created');
+
+  // 2. Academician Collection Seed
+  await _db.collection('academician_profiles').doc('demo_academician_01').set({
+    uid: 'demo_academician_01',
+    role: 'Academician',
+    name: 'Dr. Priya Sundaram',
+    email: 'faculty.demo@skillsetu.gov.in',
+    mobile: '9876543211',
+    aisheCode: 'U-0108',
+    institutionName: 'Indian Institute of Technology Madras (IIT Madras)',
+    aadhaarLast4: '9876',
+    department: 'Department of Electrical & Computer Engineering',
+    designation: 'Associate Professor',
+    idCardPdfUrl: 'https://skillsetupindia.firebasestorage.app/demo/faculty_id.pdf',
+    verificationStatus: 'verified',
+    researchAreas: ['Artificial Intelligence', 'Cyber-Physical Systems', 'IoT'],
+    updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+  }, { merge: true });
+  log('  ✓ academician_profiles created');
+
+  // 3. Industry Collection Seed
+  await _db.collection('industry_profiles').doc('demo_industry_01').set({
+    uid: 'demo_industry_01',
+    role: 'Industry',
+    companyName: 'Bharat Analytics Private Limited',
+    cinPanTin: 'U72200KA2010PTC054321',
+    email: 'recruiter.demo@bharatanalytics.in',
+    website: 'https://www.bharatanalytics.in',
+    sector: 'Data Analytics & Enterprise AI',
+    activeHiringDrives: 3,
+    internshipOpenings: 5,
+    updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+  }, { merge: true });
+  log('  ✓ industry_profiles created');
+
+  // 4. Institution Admin Collection Seed
+  await _db.collection('institution_profiles').doc('demo_institution_01').set({
+    uid: 'demo_institution_01',
+    role: 'Institution Admin',
+    name: 'Registrar Nodal Office',
+    institutionName: 'Indian Institute of Technology Delhi (IIT Delhi)',
+    aisheCode: 'U-0055',
+    email: 'admin.demo@admin.iitd.ac.in',
+    nodalOfficer: 'Dr. R. K. Verma',
+    totalStudentsEnrolled: 1240,
+    placementDrivesActive: 18,
+    updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+  }, { merge: true });
+  log('  ✓ institution_profiles created');
+
+  log('✅ Finished seeding all 4 role collections!\n');
+}
+
+async function seedAll() {
+  await seedInstitutions();
+  await seedCompanies();
+  await seedSampleRoles();
+  log('🎉 All databases successfully seeded to Firebase Firestore!');
+}
+</script>
+</body>
+</html>
