@@ -155,8 +155,11 @@ let timerInterval = null;
 let session = null;
 
 async function initAssessment() {
-  session = requireRole(['Student']);
-  if (!session) return;
+  session = getSession();
+  if (!session) {
+    window.location.href = 'index.html';
+    return;
+  }
 
   // Check if student has already completed assessment (single attempt rule)
   try {
@@ -205,8 +208,6 @@ function updateCounts() {
 
 function loadQuestion(idx) {
   if (idx < 0 || idx >= QUESTIONS.length) return;
-  const q = QUESTIONS[idx];
-  if (!q) return;
   currentIndex = idx;
   document.getElementById('qNumberHead').textContent = `Question ${idx + 1} of ${QUESTIONS.length}`;
   document.getElementById('qDomain').textContent = `Domain: ${q.domain}`;
@@ -235,7 +236,7 @@ function loadQuestion(idx) {
     return `
       <div class="q-opt ${isSelected ? 'selected' : ''}" onclick="selectOption(${q.id}, ${i})">
         <div class="q-opt-bullet">${bullet}</div>
-        <span>${escapeHtml(opt)}</span>
+        <span>${opt}</span>
       </div>
     `;
   }).join('');
@@ -247,9 +248,7 @@ function loadQuestion(idx) {
 
   // Nav buttons
   document.getElementById('prevBtn').disabled = (idx === 0);
-  document.getElementById('nextBtn').innerHTML = (idx === QUESTIONS.length - 1)
-    ? 'Review &amp; Submit <i class="fa-solid fa-flag-checkered"></i>'
-    : 'Next <i class="fa-solid fa-arrow-right"></i>';
+  document.getElementById('nextBtn').textContent = (idx === QUESTIONS.length - 1) ? 'Review & Submit' : 'Next';
 }
 
 function selectOption(qId, optIdx) {
@@ -282,17 +281,14 @@ function navQ(delta) {
   loadQuestion(nextIdx);
 }
 
-let isSubmitting = false;
-
 function startTimer() {
   const display = document.getElementById('timerDisplay');
-  clearInterval(timerInterval);
   timerInterval = setInterval(() => {
     timeRemaining--;
     if (timeRemaining <= 0) {
       clearInterval(timerInterval);
       alert('Time expired! Auto-submitting assessment.');
-      submitAssessment(true);
+      submitAssessment();
       return;
     }
     const mins = Math.floor(timeRemaining / 60);
@@ -301,23 +297,20 @@ function startTimer() {
   }, 1000);
 }
 
-async function submitAssessment(autoSubmit = false) {
-  if (isSubmitting) return;
-  if (!autoSubmit && Object.keys(userAnswers).length < 10) {
+async function submitAssessment() {
+  if (Object.keys(userAnswers).length < 10) {
     if (!confirm(`You have only answered ${Object.keys(userAnswers).length} out of ${QUESTIONS.length} questions. Are you sure you want to submit?`)) {
       return;
     }
   }
 
-  isSubmitting = true;
   clearInterval(timerInterval);
 
   try {
     const payload = {
       userId: session.uid,
       userName: session.name,
-      answers: userAnswers,
-      autoSubmit
+      answers: userAnswers
     };
 
     const res = await fetch('/api/assessment/submit', {
@@ -335,13 +328,9 @@ async function submitAssessment(autoSubmit = false) {
 
       displayResults(data);
     } else {
-      isSubmitting = false;
-      if (timeRemaining > 0) startTimer();
       alert(data.error || 'Submission failed');
     }
   } catch (e) {
-    isSubmitting = false;
-    if (timeRemaining > 0) startTimer();
     console.error('Submit error:', e);
     alert('Failed to submit assessment to server');
   }
@@ -381,8 +370,6 @@ function displayResults(data) {
   if (catCount > 0) {
     const avgGap = Math.round(totalGap / catCount);
     document.getElementById('resAvgGap').textContent = `${avgGap}%`;
-  } else {
-    document.getElementById('resAvgGap').textContent = `${Math.max(0, Math.round(100 - (data.percentage || 0)))}%`;
   }
 
   container.innerHTML = html || '<p style="color:#5b5f73">Skill gap data analyzed and synchronized.</p>';

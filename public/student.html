@@ -188,21 +188,16 @@ async function loadStudentData() {
     
     const appsListEl = document.getElementById('studentAppsList');
     if (apps.length > 0) {
-      const esc = typeof escapeHtml === 'function' ? escapeHtml : (s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'));
-      const statusColor = { Submitted:'#06038D', Shortlisted:'#d97706', Approved:'#138808', Rejected:'#c0392b' };
-      appsListEl.innerHTML = apps.map(a => {
-        const dotClr = statusColor[a.status] || '#5b5f73';
-        return `
+      appsListEl.innerHTML = apps.map(a => `
         <div class="app-row">
-          <div class="app-dot" style="background:${dotClr}"></div>
+          <div class="app-dot"></div>
           <div class="app-title">
-            <div>${esc(a.job_title || 'Opportunity')}</div>
-            <div style="font-size:.8rem;color:#5b5f73;font-family:'Mukta',sans-serif">Applied ${timeAgo(a.applied_at)} · Match: ${a.match_score || 0}%</div>
+            <div>${a.job_title}</div>
+            <div style="font-size:.8rem;color:#5b5f73;font-family:'Mukta',sans-serif">Applied ${timeAgo(a.applied_at)} · Match: ${a.match_score}%</div>
           </div>
-          <span class="app-status" style="background:${dotClr}22;color:${dotClr}">${esc(a.status)}</span>
+          <span class="app-status">${a.status}</span>
         </div>
-        `;
-      }).join('');
+      `).join('');
     }
   } catch (e) {
     console.error('Error fetching student applications:', e);

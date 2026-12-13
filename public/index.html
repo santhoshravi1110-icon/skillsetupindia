@@ -744,7 +744,7 @@ footer{background:var(--navy-deep);color:rgba(255,255,255,.62)}
       <button class="btn btn-primary btn-sm" data-auth="register">Register</button>
     </div>
     <div class="nav-actions" id="navUser" style="display:none">
-      <a class="user-chip" id="navPortalLink" href="student.html" title="Go to my portal"><i class="fa-solid fa-circle-user"></i><span id="navUserName"></span><i class="fa-solid fa-arrow-up-right-from-square" style="font-size:.75rem;margin-left:2px"></i></a>
+      <span class="user-chip"><i class="fa-solid fa-circle-user"></i><span id="navUserName"></span></span>
       <button class="icon-btn" id="logout" aria-label="Logout"><i class="fa-solid fa-right-from-bracket"></i></button>
     </div>
     <button id="burger" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
@@ -1781,27 +1781,30 @@ function formatAadhaarInput(el) {
   el.value = formatted;
 }
 
-// AISHE Auto-lookup and Card Renderer (checks local data_engine + SQLite API)
-function renderAisheLookupCard(card, match, isInst) {
+// AISHE Auto-lookup and Card Renderer
+function handleAisheLookup(code, cardId, isInst = false) {
+  const card = document.getElementById(cardId);
+  if (!code || code.trim().length < 2) {
+    if (card) card.style.display = 'none';
+    return;
+  }
+  const match = typeof findAISHE === 'function' ? findAISHE(code) : null;
   if (match) {
-    const code = match.aisheCode || match.aishe_code || '';
-    const email = match.officialEmail || match.official_email || '';
-    const loc = [match.district, match.state].filter(Boolean).join(', ');
     card.className = 'lookup-card match';
     card.style.display = 'flex';
     card.innerHTML = `
       <i class="fa-solid fa-circle-check"></i>
       <div class="lookup-info">
         <b>${match.name}</b>
-        <span><i class="fa-solid fa-location-dot"></i> ${loc || 'Registered Institution'}${match.type ? ' · ' + match.type : ''}</span>
-        <span class="lookup-badge badge-green"><i class="fa-solid fa-building-columns"></i> AISHE Verified: ${code}</span>
+        <span><i class="fa-solid fa-location-dot"></i> ${match.district}, ${match.state} · ${match.type}</span>
+        <span class="lookup-badge badge-green"><i class="fa-solid fa-building-columns"></i> AISHE Verified: ${match.aisheCode}</span>
       </div>
     `;
     if (isInst) {
       const nameInput = document.getElementById('rgInstName');
       const emailInput = document.getElementById('rgInstEmail');
-      if (nameInput && !nameInput.value) nameInput.value = match.name || '';
-      if (emailInput && !emailInput.value && email) emailInput.value = email;
+      if (nameInput && !nameInput.value) nameInput.value = match.name;
+      if (emailInput && !emailInput.value) emailInput.value = match.officialEmail;
     }
   } else {
     card.className = 'lookup-card warn';
@@ -1810,24 +1813,10 @@ function renderAisheLookupCard(card, match, isInst) {
       <i class="fa-solid fa-triangle-exclamation"></i>
       <div class="lookup-info">
         <b>Custom AISHE / Institution Code</b>
-        <span>${isInst ? 'This new AISHE code will be registered into the national directory upon completion.' : 'Institution not found yet — ask your Institution Admin to register this AISHE code first.'}</span>
+        <span>Directory lookup in progress — code will be verified during institution validation.</span>
       </div>
     `;
   }
-}
-
-async function handleAisheLookup(code, cardId, isInst = false) {
-  const card = document.getElementById(cardId);
-  if (!code || code.trim().length < 2) {
-    if (card) card.style.display = 'none';
-    return;
-  }
-  const trimmed = code.trim();
-  let match = typeof findAISHE === 'function' ? findAISHE(trimmed) : null;
-  if (!match && typeof sbGetInstitution === 'function') {
-    match = await sbGetInstitution(trimmed);
-  }
-  if (card) renderAisheLookupCard(card, match, isInst);
 }
 
 // Company CIN/PAN/TIN Auto-fetch Handler
@@ -2089,30 +2078,7 @@ function getRegisteredAccounts() {
   }
 }
 
-async function checkInstitutionRegistered(aishe) {
-  if (typeof findAISHE === 'function' && findAISHE(aishe)) return true;
-  if (typeof sbGetInstitution === 'function') {
-    const inst = await sbGetInstitution(aishe);
-    if (inst && (inst.aishe_code || inst.aisheCode)) return true;
-  }
-  return false;
-}
-
-async function checkAadhaarDuplicateServer(aadhaar) {
-  try {
-    const res = await fetch('/api/aadhaar/check', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ aadhaarNumber: aadhaar, dryRun: true })
-    });
-    const data = await res.json();
-    return !!data.duplicate;
-  } catch {
-    return false;
-  }
-}
-
-async function validateRegStep(n) {
+function validateRegStep(n) {
   if (n === 1) {
     if (!reg.role) { toast('Please pick a role to continue', 'warn'); return false; }
     return true;
@@ -2131,13 +2097,13 @@ async function validateRegStep(n) {
 
       if (name.length < 3) { toast('Please enter your full name', 'warn'); return false; }
       if (!aishe) { toast('Please enter your college/university AISHE Code', 'warn'); return false; }
-      if (!(await checkInstitutionRegistered(aishe))) { toast('Institution not registered. Ask your institution to register its AISHE code first.', 'warn'); return false; }
+      if (typeof findAISHE === 'function' && !findAISHE(aishe)) { toast('Institution not registered. Ask your institution to register its AISHE code first.', 'warn'); return false; }
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { toast('Enter a valid email address', 'warn'); return false; }
       if (aadhaar.length !== 12) { toast('Aadhaar number must be exactly 12 digits', 'warn'); return false; }
       if (!/^\d{10}$/.test(mobile)) { toast('Mobile number must be 10 digits', 'warn'); return false; }
 
-      // Enforce 1 account per Aadhaar (server + local)
-      const duplicate = users.find(u => u.aadhaar === aadhaar) || (await checkAadhaarDuplicateServer(aadhaar));
+      // Enforce 1 account per Aadhaar
+      const duplicate = users.find(u => u.aadhaar === aadhaar);
       if (duplicate) {
         toast(`An account already exists with Aadhaar ending in ${aadhaar.slice(-4)}. Only 1 account allowed per Aadhaar.`, 'warn');
         return false;
@@ -2157,12 +2123,12 @@ async function validateRegStep(n) {
       if (name.length < 3) { toast('Please enter your full name', 'warn'); return false; }
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { toast('Enter a valid official email address', 'warn'); return false; }
       if (!aishe) { toast('Please enter your institution AISHE Code', 'warn'); return false; }
-      if (!(await checkInstitutionRegistered(aishe))) { toast('Institution not registered. Ask your institution to register its AISHE code first.', 'warn'); return false; }
+      if (typeof findAISHE === 'function' && !findAISHE(aishe)) { toast('Institution not registered. Ask your institution to register its AISHE code first.', 'warn'); return false; }
       if (aadhaar.length !== 12) { toast('Aadhaar number must be exactly 12 digits', 'warn'); return false; }
       if (!/^\d{10}$/.test(mobile)) { toast('Mobile number must be 10 digits', 'warn'); return false; }
       if (!reg.idCardFile) { toast('Please upload a softcopy of your University ID card (PDF)', 'warn'); return false; }
 
-      const duplicate = users.find(u => u.aadhaar === aadhaar) || (await checkAadhaarDuplicateServer(aadhaar));
+      const duplicate = users.find(u => u.aadhaar === aadhaar);
       if (duplicate) {
         toast(`An account already exists with Aadhaar ending in ${aadhaar.slice(-4)}. Only 1 account allowed per Aadhaar.`, 'warn');
         return false;
@@ -2251,9 +2217,7 @@ async function validateRegStep(n) {
   return true;
 }
 
-$('#regNext').onclick = async () => {
-  if (await validateRegStep(regStep) && regStep < 6) showRegStep(regStep + 1);
-};
+$('#regNext').onclick = () => { if (validateRegStep(regStep) && regStep < 6) showRegStep(regStep + 1); };
 $('#regBack').onclick = () => { if (regStep > 1) showRegStep(regStep - 1); };
 
 $('#rgPass').addEventListener('input', e => {
@@ -2271,20 +2235,9 @@ function updateSessionUI() {
   $('#navAuth').style.display = s ? 'none' : 'flex';
   $('#navUser').style.display = s ? 'flex' : 'none';
   if (s) {
-    const displayName = (s.name || s.companyName || s.institutionName || 'User').trim();
-    $('#navUserName').textContent = `${displayName.split(/\s+/)[0]} · ${s.role}`;
-    const portalLink = $('#navPortalLink');
-    if (portalLink) {
-      const portalMap = {
-        'Student': 'student.html',
-        'Industry': 'industry.html',
-        'Academician': 'academician.html',
-        'Institution Admin': 'admin.html'
-      };
-      portalLink.href = portalMap[s.role] || 'student.html';
-    }
-    const pf = $('#pfName'); if (pf) pf.textContent = displayName;
-    const sug = $('#suggestName'); if (sug) sug.textContent = displayName.split(/\s+/)[0];
+    $('#navUserName').textContent = `${s.name.split(' ')[0]} · ${s.role}`;
+    const pf = $('#pfName'); if (pf) pf.textContent = s.name;
+    const sug = $('#suggestName'); if (sug) sug.textContent = s.name.split(' ')[0];
   }
 }
 
@@ -2293,16 +2246,7 @@ async function finishRegistration() {
   if (btn) { btn.disabled = true; btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Registering…'; }
 
   try {
-    let idCardPdfUrl = null;
-
-    // 1. Upload Academician ID card PDF first so it is saved with registration
-    if (reg.role === 'Academician' && reg._idCardFileObj) {
-      toast('Uploading university ID card PDF to Verified Storage…', 'info');
-      const uploadRes = await sbUploadPDF(reg._idCardFileObj, 'pending', 'academician-docs');
-      if (uploadRes.url) idCardPdfUrl = uploadRes.url;
-    }
-
-    // 2. Register account via backend API (atomically enforces AISHE + 1-per-Aadhaar)
+    // 1. Supabase Auth — create account
     const { user, error: authErr } = await sbRegister(reg.email, reg.pass, {
       name: reg.name,
       role: reg.role,
@@ -2312,21 +2256,25 @@ async function finishRegistration() {
       department: reg.department || 'CSE',
       companyName: reg.companyName || '',
       cinPanTin: reg.cinPanTin || '',
-      website: reg.website || '',
-      aadhaar: reg.aadhaar || '',
-      idCardPdfUrl: idCardPdfUrl || ''
+      website: reg.website || ''
     });
     if (authErr) {
       toast('Registration error: ' + authErr, 'warn');
       if (btn) { btn.disabled = false; btn.innerHTML = 'Create Account <i class="fa-solid fa-check"></i>'; }
-      showRegStep(5);
       return;
     }
 
     const uid = user ? user.id : 'user_' + Date.now();
-    const resolvedInstName = (user && user.user_metadata && user.user_metadata.institutionName) || reg.institutionName || '';
+    let idCardPdfUrl = null;
 
-    // 3. Ensure Aadhaar registry & last4 are synced
+    // 2. Upload Academician ID card PDF to Supabase Storage bucket 'academician-docs'
+    if (reg.role === 'Academician' && reg._idCardFileObj) {
+      toast('Uploading university ID card PDF to Supabase Storage…', 'info');
+      const uploadRes = await sbUploadPDF(reg._idCardFileObj, uid, 'academician-docs');
+      if (uploadRes.url) idCardPdfUrl = uploadRes.url;
+    }
+
+    // 3. Aadhaar duplicate check via Supabase aadhaar_registry (Student/Academician)
     if ((reg.role === 'Student' || reg.role === 'Academician') && reg.aadhaar) {
       const aadRes = await sbCheckAndRegisterAadhaar(reg.aadhaar, uid, reg.role);
       if (aadRes.duplicate) {
@@ -2336,7 +2284,7 @@ async function finishRegistration() {
       }
     }
 
-    // 4. Build and save user profile
+    // 4. Build Supabase user profile
     const profile = {
       uid,
       role: reg.role,
@@ -2347,7 +2295,7 @@ async function finishRegistration() {
 
     if (reg.role === 'Student' || reg.role === 'Academician') {
       profile.aisheCode = reg.aisheCode || '';
-      profile.institutionName = resolvedInstName;
+      profile.institutionName = reg.institutionName || '';
       profile.aadhaar = reg.aadhaar || '';
     }
     if (reg.role === 'Academician') {
@@ -2364,20 +2312,20 @@ async function finishRegistration() {
       profile.aisheCode = reg.aisheCode || '';
     }
 
-    // 5. Save role-specific profile fields
+    // 5. Save profile to Supabase master profiles + role-specific tables
     await sbSaveUserWithRole(uid, reg.role, profile);
 
     // 6. Sync session to localStorage
     const sessionData = {
       uid, name: reg.name, role: reg.role, email: reg.email,
       mobile: reg.mobile, aisheCode: reg.aisheCode || '',
-      companyName: reg.companyName || '', institutionName: resolvedInstName
+      companyName: reg.companyName || '', institutionName: reg.institutionName || ''
     };
     localStorage.setItem('ss_session', JSON.stringify(sessionData));
 
-    // 7. Also save to local ss_registered_users for offline fallback (never store raw Aadhaar)
+    // 7. Also save to local ss_registered_users for offline fallback
     const users = getRegisteredAccounts();
-    users.push({ ...sessionData, idCardFile: reg.idCardFile || null, createdAt: new Date().toISOString() });
+    users.push({ ...sessionData, createdAt: new Date().toISOString() });
     localStorage.setItem('ss_registered_users', JSON.stringify(users));
 
     // 8. Show success pane
@@ -2461,7 +2409,7 @@ $('#loginForm').addEventListener('submit', async function(e) {
 
   if (error) {
     toast(error, 'warn');
-    if (loginBtn) { loginBtn.disabled = false; loginBtn.innerHTML = '<i class="fa-solid fa-shield-halved"></i>Login · MFA secured'; }
+    if (loginBtn) { loginBtn.disabled = false; loginBtn.innerHTML = 'Login <i class="fa-solid fa-arrow-right"></i>'; }
     return;
   }
 
@@ -2480,10 +2428,8 @@ $('#loginForm').addEventListener('submit', async function(e) {
     aisheCode: metadata.aisheCode || '',
     companyName: metadata.companyName || '',
     institutionName: metadata.institutionName || '',
-    avatarUrl: metadata.avatarUrl || '',
     assessmentCompleted: metadata.assessmentCompleted || false
   }));
-  if (metadata.avatarUrl) localStorage.setItem(`ss_avatar_${uid}`, metadata.avatarUrl);
 
   updateSessionUI();
   closeM('authModal');
@@ -2728,40 +2674,6 @@ async function loadEmbedDbTableData(tableName) {
     renderEmbedDbTable(embedCachedRows);
   } catch (e) {
     if (tbody) tbody.innerHTML = `<tr><td colspan="100" style="padding:40px;text-align:center;color:var(--red)"><i class="fa-solid fa-triangle-exclamation"></i> Error loading table</td></tr>`;
-  }
-}
-
-function renderEmbedDbTable(rows) {
-  const tbody = document.getElementById('embedDbTbody');
-  const thead = document.getElementById('embedDbThead');
-  if (!tbody) return;
-  if (!rows || rows.length === 0) {
-    if (thead) thead.innerHTML = '';
-    tbody.innerHTML = `<tr><td colspan="100" style="padding:40px;text-align:center;color:#9ca3af"><i class="fa-solid fa-inbox"></i> No rows in this table.</td></tr>`;
-    return;
-  }
-  const cols = Object.keys(rows[0]);
-  if (thead) {
-    thead.innerHTML = `<tr>${cols.map(c => `<th style="padding:8px 12px;text-align:left;font-size:.8rem;text-transform:uppercase;color:#94a3b8;white-space:nowrap">${escapeHtml ? escapeHtml(c) : c}</th>`).join('')}</tr>`;
-  }
-  const esc = typeof escapeHtml === 'function' ? escapeHtml : (s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'));
-  tbody.innerHTML = rows.map(row =>
-    `<tr style="border-top:1px solid #1e293b">${cols.map(c => {
-      const v = row[c];
-      const cell = v === null || v === undefined ? '<span style="color:#475569">NULL</span>' : esc(String(v));
-      return `<td style="padding:7px 12px;font-size:.82rem;color:#e2e8f0;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${esc(String(v ?? ''))}">${cell}</td>`;
-    }).join('')}</tr>`
-  ).join('');
-
-  // Wire search input if present
-  const search = document.getElementById('embedDbSearch');
-  if (search && !search._wired) {
-    search._wired = true;
-    search.addEventListener('input', () => {
-      const q = search.value.toLowerCase();
-      const filtered = q ? embedCachedRows.filter(r => Object.values(r).some(v => String(v ?? '').toLowerCase().includes(q))) : embedCachedRows;
-      renderEmbedDbTable(filtered);
-    });
   }
 }
 

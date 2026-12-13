@@ -21,11 +21,7 @@ async function _apiFetch(path, opts = {}) {
   const token = _getToken();
   if (token) headers['Authorization'] = 'Bearer ' + token;
   const res = await fetch(API_BASE + path, { ...opts, headers });
-  try {
-    return await res.json();
-  } catch {
-    return { error: `Server returned status ${res.status}` };
-  }
+  return res.json();
 }
 
 // ── SHA-256 Hashing for Aadhaar DPDP Privacy ──────────────────

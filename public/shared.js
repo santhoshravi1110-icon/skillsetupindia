@@ -84,8 +84,7 @@ function renderNav(containerId, activeItem = '') {
   };
 
   const items = roleNavItems[s.role] || [];
-  const displayName = (s.name || s.companyName || s.institutionName || 'User').trim();
-  const initials = displayName.split(/\s+/).map(w => w[0]).slice(0, 2).join('').toUpperCase() || 'U';
+  const initials = s.name.split(' ').map(w => w[0]).slice(0, 2).join('').toUpperCase();
 
   const el = document.getElementById(containerId);
   if (!el) return;
@@ -97,7 +96,7 @@ function renderNav(containerId, activeItem = '') {
           <span class="chakra-mini">⊕</span>
           <span>Skill<b>SetupIndia</b></span>
         </a>
-        <span class="role-badge">${escapeHtml(s.role)}</span>
+        <span class="role-badge">${s.role}</span>
       </div>
       <ul class="pnav-links">
         ${items.map(it => `
@@ -111,10 +110,10 @@ function renderNav(containerId, activeItem = '') {
       </ul>
       <div class="pnav-footer">
         <div class="pnav-user">
-          <div class="pnav-avatar" id="navAvatarEl">${escapeHtml(initials)}</div>
+          <div class="pnav-avatar" id="navAvatarEl">${initials}</div>
           <div>
-            <div class="pnav-name">${escapeHtml(displayName.split(/\s+/)[0])}</div>
-            <div class="pnav-role">${escapeHtml(s.role)}</div>
+            <div class="pnav-name">${s.name.split(' ')[0]}</div>
+            <div class="pnav-role">${s.role}</div>
           </div>
         </div>
         <button class="pnav-logout" onclick="logout()" title="Logout">
@@ -124,11 +123,11 @@ function renderNav(containerId, activeItem = '') {
     </nav>
   `;
 
-  // Load saved avatar for the current user if any
-  const savedAvatar = localStorage.getItem(`ss_avatar_${s.uid}`) || s.avatarUrl || '';
+  // Load saved avatar if any
+  const savedAvatar = localStorage.getItem('ss_avatar');
   const avatarEl = document.getElementById('navAvatarEl');
   if (savedAvatar && avatarEl) {
-    avatarEl.style.background = `url("${savedAvatar}") center/cover`;
+    avatarEl.style.background = `url(${savedAvatar}) center/cover`;
     avatarEl.textContent = '';
   }
 }
@@ -247,7 +246,6 @@ function injectNavCSS() {
     .btn-ghost:hover { border-color:var(--saffron); background:var(--saffron-50); }
     .btn-danger { background:var(--red); color:#fff; }
     .btn-sm { padding:7px 16px; font-size:.85rem; }
-    .btn-block { width:100%; justify-content:center; }
     .badge { display:inline-flex; align-items:center; gap:5px; padding:3px 10px; border-radius:999px; font-size:.73rem; font-weight:700; }
     .badge-green { background:var(--green-50); color:var(--green-700); }
     .badge-saffron { background:var(--saffron-50); color:var(--saffron-700); }
@@ -316,44 +314,23 @@ function showToast(msg, type = 'ok') {
 
 /* ---- 7. LOGOUT ---- */
 async function logout() {
-  const s = getSession();
   try {
-    if (typeof sbLogout === 'function') {
-      await sbLogout();
-    } else if (typeof fsLogout === 'function') {
+    if (typeof fsLogout === 'function') {
       await fsLogout();
-    } else if (typeof _sb !== 'undefined' && _sb && _sb.auth) {
+    } else if (typeof _sb !== 'undefined' && _sb.auth) {
       await _sb.auth.signOut();
     }
   } catch (e) {}
-  localStorage.removeItem('ss_token');
-  localStorage.removeItem('ss_avatar');
-  if (s && s.uid) localStorage.removeItem(`ss_avatar_${s.uid}`);
   clearSession();
   window.location.href = 'index.html';
 }
 
-/* ---- 8. DATE/TIME & HTML HELPERS ---- */
-function escapeHtml(str) {
-  return String(str ?? '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;');
-}
-function _parseUtcDate(d) {
-  if (!d) return new Date();
-  if (typeof d === 'string' && /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/.test(d.trim())) {
-    return new Date(d.trim().replace(' ', 'T') + 'Z');
-  }
-  return new Date(d);
-}
+/* ---- 8. DATE/TIME HELPERS ---- */
 function fmtDate(d) {
-  return _parseUtcDate(d).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+  return new Date(d).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
 }
 function timeAgo(d) {
-  const diff = Math.max(0, Date.now() - _parseUtcDate(d).getTime());
+  const diff = Date.now() - new Date(d).getTime();
   const m = Math.floor(diff / 60000);
   if (m < 1) return 'just now';
   if (m < 60) return `${m}m ago`;

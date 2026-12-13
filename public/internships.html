@@ -92,22 +92,15 @@ html,body{height:100%;font-family:'Mukta',sans-serif;color:#141430;background:#f
 
 <script>
 let currentPostings = [];
-let appliedJobIds = new Set();
 let session = null;
 
 async function loadInternships() {
-  session = requireRole(['Student']);
-  if (!session) return;
-  renderNav('navMount', 'Internships');
+  session = getSession();
+  if (session) renderNav('navMount', 'Internships');
 
   try {
-    const [postRes, appRes] = await Promise.all([
-      fetch('/api/postings?type=internship'),
-      fetch(`/api/applications/student/${encodeURIComponent(session.uid)}`)
-    ]);
-    currentPostings = postRes.ok ? await postRes.json() : [];
-    const apps = appRes.ok ? await appRes.json() : [];
-    appliedJobIds = new Set(apps.map(a => a.job_id));
+    const res = await fetch('/api/postings?type=internship');
+    currentPostings = await res.json();
     renderInternshipGrid(currentPostings);
   } catch (e) {
     console.error('Failed to fetch postings:', e);
@@ -121,44 +114,43 @@ function renderInternshipGrid(list) {
     return;
   }
 
-  grid.innerHTML = list.map(item => {
-    const isApplied = appliedJobIds.has(item.id);
-    return `
-      <div class="int-card">
-        <div>
-          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
-            <span class="badge badge-saffron">${escapeHtml(item.stipend_salary)}</span>
-            <span class="badge ${isApplied ? 'badge-navy' : 'badge-green'}">${isApplied ? 'Applied' : 'Verified Post'}</span>
-          </div>
-          <h3 style="font:700 1.2rem 'Baloo 2',sans-serif;margin:12px 0 4px">${escapeHtml(item.title)}</h3>
-          <p style="color:#5b5f73;font-size:.9rem;margin-bottom:12px"><i class="fa-solid fa-building"></i> ${escapeHtml(item.company_name)} · <i class="fa-solid fa-location-dot"></i> ${escapeHtml(item.location)}</p>
-          <p style="font-size:.85rem;color:#141430;margin-bottom:12px">${escapeHtml(item.description || 'Industry-led practical immersion with full mentorship.')}</p>
-          <p style="font-size:.82rem;color:#06038D;font-weight:600;margin-bottom:10px"><i class="fa-solid fa-graduation-cap"></i> ${escapeHtml(item.eligibility)}</p>
-          <div class="chip-row">
-            ${(Array.isArray(item.skills) ? item.skills : []).map(s=>`<span class="chip">${escapeHtml(s)}</span>`).join('')}
-          </div>
+  grid.innerHTML = list.map(item => `
+    <div class="int-card">
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:flex-start">
+          <span class="badge badge-saffron">${item.stipend_salary}</span>
+          <span class="badge badge-green">Verified Post</span>
         </div>
-        <div style="margin-top:22px">
-          <button class="btn ${isApplied ? 'btn-ghost' : 'btn-primary'} btn-sm btn-block" ${isApplied ? 'disabled' : ''} onclick="openApplyModal('${escapeHtml(item.id)}')">
-            <i class="fa-solid ${isApplied ? 'fa-circle-check' : 'fa-paper-plane'}"></i> ${isApplied ? 'Already Applied' : 'Apply for Internship'}
-          </button>
+        <h3 style="font:700 1.2rem 'Baloo 2',sans-serif;margin:12px 0 4px">${item.title}</h3>
+        <p style="color:#5b5f73;font-size:.9rem;margin-bottom:12px"><i class="fa-solid fa-building"></i> ${item.company_name} · <i class="fa-solid fa-location-dot"></i> ${item.location}</p>
+        <p style="font-size:.85rem;color:#141430;margin-bottom:12px">${item.description || 'Industry-led practical immersion with full mentorship.'}</p>
+        <p style="font-size:.82rem;color:#06038D;font-weight:600;margin-bottom:10px"><i class="fa-solid fa-graduation-cap"></i> ${item.eligibility}</p>
+        <div class="chip-row">
+          ${(Array.isArray(item.skills) ? item.skills : []).map(s=>`<span class="chip">${s}</span>`).join('')}
         </div>
       </div>
-    `;
-  }).join('');
+      <div style="margin-top:22px">
+        <button class="btn btn-primary btn-sm btn-block" onclick="openApplyModal('${item.id}', '${escapeQuotes(item.title)}', '${escapeQuotes(item.company_name)}', '${escapeQuotes(item.location)}', '${item.industry_uid}')">
+          <i class="fa-solid fa-paper-plane"></i> Apply for Internship
+        </button>
+      </div>
+    </div>
+  `).join('');
 }
 
-function openApplyModal(id) {
+function escapeQuotes(str) {
+  return (str || '').replace(/'/g, "\\'");
+}
+
+function openApplyModal(id, title, company, loc, indUid) {
   if (!session) {
     showToast('Please login to apply', 'warn');
     return;
   }
-  const item = currentPostings.find(x => x.id === id);
-  if (!item) return;
-  document.getElementById('selectedJobId').value = item.id;
-  document.getElementById('selectedIndUid').value = item.industry_uid || 'ind_demo';
-  document.getElementById('mTitle').textContent = item.title;
-  document.getElementById('mCompany').textContent = `${item.company_name} · ${item.location}`;
+  document.getElementById('selectedJobId').value = id;
+  document.getElementById('selectedIndUid').value = indUid || 'ind_demo';
+  document.getElementById('mTitle').textContent = title;
+  document.getElementById('mCompany').textContent = `${company} · ${loc}`;
   document.getElementById('apName').value = session.name || '';
   document.getElementById('apEmail').value = session.email || '';
   openModal('applyModal');
@@ -208,8 +200,6 @@ async function handleApplySubmit(e) {
       throw new Error(applyData.error || 'Application was not accepted');
     }
     if (applyData.success) {
-      appliedJobIds.add(jobId);
-      filterInternships();
       showToast('Application sent successfully to industry recruiter!', 'ok');
       closeModal('applyModal');
       document.getElementById('applyForm').reset();

@@ -64,13 +64,16 @@ html,body{height:100%;font-family:'Mukta',sans-serif;color:#141430;background:#f
           <div class="st-val" id="verifiedOrgBadge">Verified</div>
           <div class="st-lab">Corporate Status</div>
         </div>
+        <div class="portal-card" style="margin-top:20px">
+          <div class="section-title"><i class="fa-solid fa-chalkboard-user" style="color:#138808"></i> Academician Applications for Immersion & Mentorship</div>
+          <div id="collaborationApplications"><p style="color:#5b5f73">Loading academician applications...</p></div>
+        </div>
       </div>
 
       <!-- Tabs -->
-      <div class="tab-btns" style="overflow-x:auto">
-        <button class="tab-btn active" data-tab="candidates" onclick="switchIndTab('candidates', this)"><i class="fa-solid fa-user-graduate"></i> Candidates Pipeline (<span id="candTabCount">0</span>)</button>
-        <button class="tab-btn" data-tab="postings" onclick="switchIndTab('postings', this)"><i class="fa-solid fa-list"></i> Active Postings (<span id="postTabCount">0</span>)</button>
-        <button class="tab-btn" data-tab="faculty" onclick="switchIndTab('faculty', this)"><i class="fa-solid fa-chalkboard-user"></i> Faculty Applications (<span id="acadTabCount">0</span>)</button>
+      <div class="tab-btns">
+        <button class="tab-btn active" onclick="switchIndTab('candidates', this)"><i class="fa-solid fa-user-graduate"></i> Candidates Pipeline (<span id="candTabCount">0</span>)</button>
+        <button class="tab-btn" onclick="switchIndTab('postings', this)"><i class="fa-solid fa-list"></i> Active Postings</button>
       </div>
 
       <!-- Tab 1: Candidates Pipeline -->
@@ -102,16 +105,8 @@ html,body{height:100%;font-family:'Mukta',sans-serif;color:#141430;background:#f
       <!-- Tab 2: Postings -->
       <div id="tabPostings" style="display:none">
         <div class="portal-card">
-          <div class="section-title"><i class="fa-solid fa-bullhorn" style="color:#FF9933"></i> Active Corporate Listings (Jobs, Internships &amp; Faculty Programs)</div>
+          <div class="section-title"><i class="fa-solid fa-bullhorn" style="color:#FF9933"></i> Active Corporate Listings (Internships & Placements)</div>
           <div id="postingsList"></div>
-        </div>
-      </div>
-
-      <!-- Tab 3: Faculty Collaboration Applications -->
-      <div id="tabFaculty" style="display:none">
-        <div class="portal-card">
-          <div class="section-title"><i class="fa-solid fa-chalkboard-user" style="color:#138808"></i> Academician Applications for Immersion &amp; Mentorship</div>
-          <div id="collaborationApplications"><p style="color:#5b5f73">Loading academician applications...</p></div>
         </div>
       </div>
 
@@ -186,65 +181,25 @@ async function initIndustry() {
   const compName = session.companyName || session.name;
   document.getElementById('welcomeHead').textContent = `${compName} Recruiter Portal`;
 
-  handleIndHash();
   loadApplications();
   loadCollaborationApplications();
   loadPostings();
 }
 
-function handleIndHash() {
-  const h = window.location.hash.replace('#', '').toLowerCase();
-  if (h === 'post-job') {
-    const sel = document.getElementById('pType');
-    if (sel) sel.value = 'job';
-    openModal('postModal');
-  } else if (h === 'post-internship') {
-    const sel = document.getElementById('pType');
-    if (sel) sel.value = 'internship';
-    openModal('postModal');
-  } else if (h === 'candidates') {
-    switchIndTab('candidates');
-  }
-}
-window.addEventListener('hashchange', handleIndHash);
-
 async function loadCollaborationApplications() {
   try {
-    const res = await fetch(`/api/collaborations/owner/${encodeURIComponent(session.uid)}/applications`);
+    const res = await fetch(`/api/collaborations/owner/${session.uid}/applications`);
     const apps = await res.json();
-    const countEl = document.getElementById('acadTabCount');
-    if (countEl) countEl.textContent = apps.length;
     const target = document.getElementById('collaborationApplications');
-    target.innerHTML = apps.length ? `<div class="table-wrap"><table><thead><tr><th>Academician</th><th>Email</th><th>AISHE</th><th>Opportunity</th><th>Status</th><th>Action</th></tr></thead><tbody>${apps.map(a => `<tr><td><strong>${escapeHtml(a.applicant_name)}</strong></td><td>${escapeHtml(a.applicant_email)}</td><td>${escapeHtml(a.applicant_aishe_code || '—')}</td><td>${escapeHtml(a.title)}</td><td><span class="badge ${a.status === 'Approved' || a.status === 'Shortlisted' ? 'badge-green' : (a.status === 'Rejected' ? 'badge-red' : 'badge-amber')}">${escapeHtml(a.status)}</span></td><td><select onchange="updateCollabAppStatus('${escapeHtml(a.id)}', this.value)" style="padding:4px 8px;border-radius:6px;border:1px solid #e7e4da;font-size:.82rem"><option value="Submitted" ${a.status==='Submitted'?'selected':''}>Submitted</option><option value="Shortlisted" ${a.status==='Shortlisted'?'selected':''}>Shortlist</option><option value="Approved" ${a.status==='Approved'?'selected':''}>Approve</option><option value="Rejected" ${a.status==='Rejected'?'selected':''}>Reject</option></select></td></tr>`).join('')}</tbody></table></div>` : '<p style="color:#5b5f73">No academician applications received yet.</p>';
+    target.innerHTML = apps.length ? `<div class="table-wrap"><table><thead><tr><th>Academician</th><th>Email</th><th>AISHE</th><th>Opportunity</th><th>Status</th></tr></thead><tbody>${apps.map(a => `<tr><td><strong>${a.applicant_name}</strong></td><td>${a.applicant_email}</td><td>${a.applicant_aishe_code || '—'}</td><td>${a.title}</td><td><span class="badge badge-amber">${a.status}</span></td></tr>`).join('')}</tbody></table></div>` : '<p style="color:#5b5f73">No academician applications received yet.</p>';
   } catch { document.getElementById('collaborationApplications').textContent = 'Unable to load academician applications.'; }
-}
-
-async function updateCollabAppStatus(applicationId, status) {
-  try {
-    const res = await fetch('/api/collaborations/update-status', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ applicationId, status })
-    });
-    const data = await res.json();
-    if (!res.ok || !data.success) throw new Error(data.error || 'Update failed');
-    showToast(`Faculty application status updated to ${status}`, 'ok');
-    loadCollaborationApplications();
-  } catch (e) {
-    showToast(e.message || 'Failed to update status', 'warn');
-  }
 }
 
 function switchIndTab(tab, btn) {
   document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-  if (btn) btn.classList.add('active');
-  else {
-    const match = document.querySelector(`.tab-btn[data-tab="${tab}"]`);
-    if (match) match.classList.add('active');
-  }
+  btn.classList.add('active');
   document.getElementById('tabCandidates').style.display = (tab === 'candidates') ? 'block' : 'none';
   document.getElementById('tabPostings').style.display = (tab === 'postings') ? 'block' : 'none';
-  document.getElementById('tabFaculty').style.display = (tab === 'faculty') ? 'block' : 'none';
 }
 
 async function loadApplications() {
@@ -292,73 +247,42 @@ async function loadApplications() {
 
 async function updateAppStatus(appId, status) {
   try {
-    const res = await fetch('/api/applications/update-status', {
+    await fetch('/api/applications/update-status', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ applicationId: appId, status })
     });
-    const data = await res.json();
-    if (!res.ok || !data.success) throw new Error(data.error || 'Update failed');
     showToast(`Status updated to ${status}`, 'ok');
     loadApplications();
   } catch (e) {
-    showToast(e.message || 'Failed to update status', 'warn');
+    showToast('Failed to update status', 'warn');
   }
 }
 
 async function loadPostings() {
   try {
-    const uid = encodeURIComponent(session.uid || 'ind_demo');
-    const [postsRes, collabRes] = await Promise.all([
-      fetch(`/api/postings?industryUid=${uid}`),
-      fetch(`/api/collaborations?ownerUid=${uid}`)
-    ]);
-    const jobPosts = postsRes.ok ? await postsRes.json() : [];
-    const collabPosts = collabRes.ok ? await collabRes.json() : [];
-
-    const combined = [
-      ...jobPosts.map(p => ({
-        title: p.title,
-        type: p.type,
-        location: p.location,
-        comp: p.stipend_salary,
-        eligibility: p.eligibility,
-        badgeClass: p.type === 'internship' ? 'badge-saffron' : 'badge-green',
-        kind: 'Student Portal'
-      })),
-      ...collabPosts.map(c => ({
-        title: c.title,
-        type: c.type,
-        location: c.location,
-        comp: c.compensation,
-        eligibility: c.eligibility,
-        badgeClass: 'badge-navy',
-        kind: 'Faculty Portal'
-      }))
-    ];
-
-    document.getElementById('activePostingsCount').textContent = combined.length;
-    const postTabCount = document.getElementById('postTabCount');
-    if (postTabCount) postTabCount.textContent = combined.length;
+    const res = await fetch('/api/postings');
+    const posts = await res.json();
+    document.getElementById('activePostingsCount').textContent = posts.length;
 
     const list = document.getElementById('postingsList');
-    if (combined.length === 0) {
-      list.innerHTML = '<div class="empty-state"><p>No active postings created by your organization yet. Click "Create New Posting" above to publish one.</p></div>';
+    if (posts.length === 0) {
+      list.innerHTML = '<div class="empty-state"><p>No active postings created yet.</p></div>';
       return;
     }
 
-    list.innerHTML = combined.map(p => `
+    list.innerHTML = posts.map(p => `
       <div class="post-item">
         <div>
-          <div style="display:flex;align-items:center;gap:10px;margin-bottom:4px;flex-wrap:wrap">
-            <span class="badge ${p.badgeClass}">${escapeHtml(p.type.toUpperCase())}</span>
-            <strong style="font:700 1.1rem 'Baloo 2',sans-serif">${escapeHtml(p.title)}</strong>
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:4px">
+            <span class="badge ${p.type === 'internship' ? 'badge-saffron' : 'badge-green'}">${p.type.toUpperCase()}</span>
+            <strong style="font:700 1.1rem 'Baloo 2',sans-serif">${p.title}</strong>
           </div>
           <div style="font-size:.85rem;color:#5b5f73">
-            <i class="fa-solid fa-location-dot"></i> ${escapeHtml(p.location)} · <strong>${escapeHtml(p.comp)}</strong> · ${escapeHtml(p.eligibility)}
+            <i class="fa-solid fa-location-dot"></i> ${p.location} · <strong>${p.stipend_salary}</strong> · ${p.eligibility}
           </div>
         </div>
-        <span class="badge badge-navy">${escapeHtml(p.kind)}</span>
+        <span class="badge badge-navy">Active Listing</span>
       </div>
     `).join('');
   } catch (e) {

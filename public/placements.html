@@ -71,22 +71,15 @@ html,body{height:100%;font-family:'Mukta',sans-serif;color:#141430;background:#f
 
 <script>
 let currentJobs = [];
-let appliedJobIds = new Set();
 let session = null;
 
 async function loadJobs() {
-  session = requireRole(['Student']);
-  if (!session) return;
-  renderNav('navMount', 'Placements');
+  session = getSession();
+  if (session) renderNav('navMount', 'Placements');
 
   try {
-    const [jobRes, appRes] = await Promise.all([
-      fetch('/api/postings?type=job'),
-      fetch(`/api/applications/student/${encodeURIComponent(session.uid)}`)
-    ]);
-    currentJobs = jobRes.ok ? await jobRes.json() : [];
-    const apps = appRes.ok ? await appRes.json() : [];
-    appliedJobIds = new Set(apps.map(a => a.job_id));
+    const res = await fetch('/api/postings?type=job');
+    currentJobs = await res.json();
     renderJobsGrid(currentJobs);
   } catch (e) {
     console.error('Failed to fetch jobs:', e);
@@ -100,44 +93,43 @@ function renderJobsGrid(list) {
     return;
   }
 
-  grid.innerHTML = list.map(job => {
-    const isApplied = appliedJobIds.has(job.id);
-    return `
-      <div class="job-card">
-        <div>
-          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
-            <span class="badge badge-navy" style="font-size:.85rem;padding:4px 12px">${escapeHtml(job.stipend_salary)}</span>
-            <span class="badge ${isApplied ? 'badge-saffron' : 'badge-green'}">${isApplied ? 'Applied' : 'Verified Drive'}</span>
-          </div>
-          <h3 style="font:700 1.2rem 'Baloo 2',sans-serif;margin:12px 0 4px">${escapeHtml(job.title)}</h3>
-          <p style="color:#5b5f73;font-size:.9rem;margin-bottom:12px"><i class="fa-solid fa-building"></i> ${escapeHtml(job.company_name)} · <i class="fa-solid fa-location-dot"></i> ${escapeHtml(job.location)}</p>
-          <p style="font-size:.85rem;color:#141430;margin-bottom:12px">${escapeHtml(job.description || 'Full-time campus & corporate recruitment drive.')}</p>
-          <p style="font-size:.82rem;color:#06038D;font-weight:600;margin-bottom:10px"><i class="fa-solid fa-graduation-cap"></i> ${escapeHtml(job.eligibility)}</p>
-          <div class="chip-row">
-            ${(Array.isArray(job.skills) ? job.skills : []).map(s=>`<span class="chip">${escapeHtml(s)}</span>`).join('')}
-          </div>
+  grid.innerHTML = list.map(job => `
+    <div class="job-card">
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:flex-start">
+          <span class="badge badge-navy" style="font-size:.85rem;padding:4px 12px">${job.stipend_salary}</span>
+          <span class="badge badge-green">Verified Drive</span>
         </div>
-        <div style="margin-top:22px">
-          <button class="btn ${isApplied ? 'btn-ghost' : 'btn-navy'} btn-sm btn-block" ${isApplied ? 'disabled' : ''} onclick="openApplyModal('${escapeHtml(job.id)}')">
-            <i class="fa-solid ${isApplied ? 'fa-circle-check' : 'fa-paper-plane'}"></i> ${isApplied ? 'Already Applied' : 'Apply for Placement Drive'}
-          </button>
+        <h3 style="font:700 1.2rem 'Baloo 2',sans-serif;margin:12px 0 4px">${job.title}</h3>
+        <p style="color:#5b5f73;font-size:.9rem;margin-bottom:12px"><i class="fa-solid fa-building"></i> ${job.company_name} · <i class="fa-solid fa-location-dot"></i> ${job.location}</p>
+        <p style="font-size:.85rem;color:#141430;margin-bottom:12px">${job.description || 'Full-time campus & corporate recruitment drive.'}</p>
+        <p style="font-size:.82rem;color:#06038D;font-weight:600;margin-bottom:10px"><i class="fa-solid fa-graduation-cap"></i> ${job.eligibility}</p>
+        <div class="chip-row">
+          ${(Array.isArray(job.skills) ? job.skills : []).map(s=>`<span class="chip">${s}</span>`).join('')}
         </div>
       </div>
-    `;
-  }).join('');
+      <div style="margin-top:22px">
+        <button class="btn btn-navy btn-sm btn-block" onclick="openApplyModal('${job.id}', '${escapeQuotes(job.title)}', '${escapeQuotes(job.company_name)}', '${escapeQuotes(job.location)}', '${job.industry_uid}')">
+          <i class="fa-solid fa-paper-plane"></i> Apply for Placement Drive
+        </button>
+      </div>
+    </div>
+  `).join('');
 }
 
-function openApplyModal(id) {
+function escapeQuotes(str) {
+  return (str || '').replace(/'/g, "\\'");
+}
+
+function openApplyModal(id, title, company, loc, indUid) {
   if (!session) {
     showToast('Please login to apply', 'warn');
     return;
   }
-  const job = currentJobs.find(x => x.id === id);
-  if (!job) return;
-  document.getElementById('selectedJobId').value = job.id;
-  document.getElementById('selectedIndUid').value = job.industry_uid || 'ind_demo';
-  document.getElementById('mTitle').textContent = job.title;
-  document.getElementById('mCompany').textContent = `${job.company_name} · ${job.location}`;
+  document.getElementById('selectedJobId').value = id;
+  document.getElementById('selectedIndUid').value = indUid || 'ind_demo';
+  document.getElementById('mTitle').textContent = title;
+  document.getElementById('mCompany').textContent = `${company} · ${loc}`;
   document.getElementById('apName').value = session.name || '';
   document.getElementById('apEmail').value = session.email || '';
   openModal('applyModal');
@@ -187,8 +179,6 @@ async function handleApplySubmit(e) {
       throw new Error(applyData.error || 'Application was not accepted');
     }
     if (applyData.success) {
-      appliedJobIds.add(jobId);
-      renderJobsGrid(currentJobs);
       showToast('Placement application submitted to recruiter successfully!', 'ok');
       closeModal('applyModal');
       document.getElementById('applyForm').reset();
