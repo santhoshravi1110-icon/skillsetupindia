@@ -91,6 +91,38 @@ async function sbCurrentUser() {
   }
 }
 
+/**
+ * Request password reset demo OTP — calls POST /api/auth/forgot-password
+ */
+async function sbRequestPasswordReset(email) {
+  try {
+    const data = await _apiFetch('/api/auth/forgot-password', {
+      method: 'POST',
+      body: JSON.stringify({ email })
+    });
+    if (data.error) return { ok: false, error: data.error };
+    return data;
+  } catch (e) {
+    return { ok: false, error: e.message };
+  }
+}
+
+/**
+ * Reset password with OTP — calls POST /api/auth/reset-password
+ */
+async function sbResetPassword(email, otp, newPassword) {
+  try {
+    const data = await _apiFetch('/api/auth/reset-password', {
+      method: 'POST',
+      body: JSON.stringify({ email, otp, newPassword })
+    });
+    if (data.error) return { ok: false, error: data.error };
+    return data;
+  } catch (e) {
+    return { ok: false, error: e.message };
+  }
+}
+
 // ── Database Helpers ───────────────────────────────────────────
 
 /**
@@ -209,6 +241,8 @@ window.sbRegister = sbRegister;
 window.sbLogin = sbLogin;
 window.sbLogout = sbLogout;
 window.sbCurrentUser = sbCurrentUser;
+window.sbRequestPasswordReset = sbRequestPasswordReset;
+window.sbResetPassword = sbResetPassword;
 window.sbSaveUserWithRole = sbSaveUserWithRole;
 window.sbGetUserProfile = sbGetUserProfile;
 window.sbCheckAndRegisterAadhaar = sbCheckAndRegisterAadhaar;

@@ -119,7 +119,7 @@ export function generate1000Questions() {
   const javaCodingTemplates = [
     {
       q: "What will be printed by the following Java program?",
-      code: "public class Main {\n    public static void main(String[] args) {\n        String s1 = \"SkillSetu\";\n        String s2 = new String(\"SkillSetu\");\n        System.out.println((s1 == s2) + \" \" + s1.equals(s2));\n    }\n}",
+      code: "public class Main {\n    public static void main(String[] args) {\n        String s1 = \"SkillSetupIndia\";\n        String s2 = new String(\"SkillSetupIndia\");\n        System.out.println((s1 == s2) + \" \" + s1.equals(s2));\n    }\n}",
       opts: ["true true", "false true", "true false", "false false"],
       ans: 1,
       diff: "Medium"

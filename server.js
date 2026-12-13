@@ -211,6 +211,13 @@ CREATE TABLE IF NOT EXISTS user_profiles_extended (
   aspirations TEXT,
   updated_at TEXT DEFAULT (datetime('now'))
 );
+
+CREATE TABLE IF NOT EXISTS password_resets (
+  email TEXT PRIMARY KEY,
+  otp_code TEXT NOT NULL,
+  expires_at INTEGER NOT NULL,
+  created_at TEXT DEFAULT (datetime('now'))
+);
 `);
 
 // Dynamic column migrations if table already existed
@@ -449,6 +456,148 @@ app.get('/api/auth/session', verifyToken, (req, res) => {
   const row = db.prepare('SELECT id, email, role, name, mobile FROM profiles WHERE id = ?').get(req.user.id);
   if (!row) return res.json({ user: null });
   res.json({ user: { id: row.id, email: row.email, user_metadata: { name: row.name, role: row.role } } });
+});
+
+// Forgot Password — generate 6-digit demo OTP for registered email
+app.post('/api/auth/forgot-password', (req, res) => {
+  const cleanEmail = String(req.body?.email || '').trim().toLowerCase();
+  if (!cleanEmail) return res.status(400).json({ error: 'Please enter your registered email ID.' });
+
+  const row = db.prepare('SELECT id, email, role, name FROM profiles WHERE LOWER(TRIM(email)) = ?').get(cleanEmail);
+  if (!row) {
+    return res.status(404).json({ error: 'No registered account found with this email ID.' });
+  }
+
+  const otp = String(Math.floor(100000 + Math.random() * 900000));
+  const expiresAt = Date.now() + 10 * 60 * 1000;
+  db.prepare(`
+    INSERT INTO password_resets (email, otp_code, expires_at, created_at)
+    VALUES (?, ?, ?, datetime('now'))
+    ON CONFLICT(email) DO UPDATE SET otp_code = excluded.otp_code, expires_at = excluded.expires_at, created_at = datetime('now')
+  `).run(cleanEmail, otp, expiresAt);
+
+  res.json({ ok: true, email: row.email, role: row.role, name: row.name, demoOtp: otp });
+});
+
+// Reset Password — verify demo OTP and update bcrypt hash
+app.post('/api/auth/reset-password', async (req, res) => {
+  const cleanEmail = String(req.body?.email || '').trim().toLowerCase();
+  const otp = String(req.body?.otp || '').trim();
+  const newPassword = String(req.body?.newPassword || '');
+
+  if (!cleanEmail || !otp || !newPassword) {
+    return res.status(400).json({ error: 'Email, OTP, and new password are required.' });
+  }
+  if (newPassword.length < 8) {
+    return res.status(400).json({ error: 'New password must be at least 8 characters.' });
+  }
+
+  const resetRow = db.prepare('SELECT * FROM password_resets WHERE email = ?').get(cleanEmail);
+  if (!resetRow) {
+    return res.status(400).json({ error: 'No active OTP found for this email. Request a new OTP.' });
+  }
+  if (Date.now() > Number(resetRow.expires_at)) {
+    db.prepare('DELETE FROM password_resets WHERE email = ?').run(cleanEmail);
+    return res.status(400).json({ error: 'OTP has expired. Please generate a new OTP.' });
+  }
+  if (otp !== String(resetRow.otp_code)) {
+    return res.status(400).json({ error: 'Invalid OTP. Please check the demo OTP and try again.' });
+  }
+
+  const hash = await bcrypt.hash(newPassword, 10);
+  const upd = db.prepare(`UPDATE profiles SET password_hash = ?, updated_at = datetime('now') WHERE LOWER(TRIM(email)) = ?`).run(hash, cleanEmail);
+  if (upd.changes === 0) {
+    return res.status(404).json({ error: 'Account not found.' });
+  }
+  db.prepare('DELETE FROM password_resets WHERE email = ?').run(cleanEmail);
+
+  res.json({ ok: true, message: 'Password updated successfully. You can now sign in.' });
+});
+
+// Aadhaar Duplicate Check & Registry
+app.post('/api/aadhaar/check', (req, res) => {
+  const { aadhaarNumber = '', uid = '', role = 'Student' } = req.body || {};
+  const digits = String(aadhaarNumber).replace(/\D/g, '');
+  if (!digits) return res.json({ duplicate: false });
+  const hash = crypto.createHash('sha256').update(digits).digest('hex');
+  const existing = db.prepare('SELECT user_id FROM aadhaar_registry WHERE aadhaar_hash = ?').get(hash);
+  if (existing && existing.user_id !== uid) {
+    return res.json({ duplicate: true });
+  }
+  if (!existing && uid) {
+    db.prepare('INSERT OR IGNORE INTO aadhaar_registry (aadhaar_hash, user_id, role) VALUES (?, ?, ?)').run(hash, uid, role);
+  }
+  res.json({ duplicate: false });
+});
+
+// Save Role-Specific Profile Details (from Registration Wizard)
+app.post('/api/profiles/save', (req, res) => {
+  const p = req.body || {};
+  const uid = p.uid;
+  const role = p.role;
+  if (!uid || !role) return res.status(400).json({ error: 'uid and role required' });
+
+  const last4 = String(p.aadhaar || '').replace(/\D/g, '').slice(-4);
+  if (role === 'Student') {
+    db.prepare(`
+      UPDATE student_profiles
+      SET aadhaar_last4 = COALESCE(NULLIF(?, ''), aadhaar_last4),
+          aishe_code = COALESCE(NULLIF(?, ''), aishe_code),
+          institution_name = COALESCE(NULLIF(?, ''), institution_name),
+          updated_at = datetime('now')
+      WHERE id = ?
+    `).run(last4, (p.aisheCode || '').toUpperCase(), p.institutionName || '', uid);
+  } else if (role === 'Academician') {
+    db.prepare(`
+      UPDATE academician_profiles
+      SET aadhaar_last4 = COALESCE(NULLIF(?, ''), aadhaar_last4),
+          id_card_pdf_url = COALESCE(NULLIF(?, ''), id_card_pdf_url),
+          aishe_code = COALESCE(NULLIF(?, ''), aishe_code),
+          institution_name = COALESCE(NULLIF(?, ''), institution_name),
+          updated_at = datetime('now')
+      WHERE id = ?
+    `).run(last4, p.idCardPdfUrl || '', (p.aisheCode || '').toUpperCase(), p.institutionName || '', uid);
+  } else if (role === 'Industry') {
+    db.prepare(`
+      UPDATE industry_profiles
+      SET company_name = COALESCE(NULLIF(?, ''), company_name),
+          cin_pan_tin = COALESCE(NULLIF(?, ''), cin_pan_tin),
+          website = COALESCE(NULLIF(?, ''), website),
+          updated_at = datetime('now')
+      WHERE id = ?
+    `).run(p.companyName || '', p.cinPanTin || '', p.website || '', uid);
+  } else if (role === 'Institution Admin') {
+    const code = (p.aisheCode || '').toUpperCase();
+    db.prepare(`
+      UPDATE institution_profiles
+      SET institution_name = COALESCE(NULLIF(?, ''), institution_name),
+          aishe_code = COALESCE(NULLIF(?, ''), aishe_code),
+          updated_at = datetime('now')
+      WHERE id = ?
+    `).run(p.institutionName || '', code, uid);
+    if (code) {
+      db.prepare(`
+        INSERT OR IGNORE INTO institutions (aishe_code, name, official_email)
+        VALUES (?, ?, ?)
+      `).run(code, p.institutionName || code, p.email || '');
+    }
+  }
+  res.json({ success: true });
+});
+
+// Get Role-Specific Profile Details
+app.get('/api/profiles/:uid', (req, res) => {
+  const uid = req.params.uid;
+  const role = req.query.role || '';
+  const base = db.prepare('SELECT id, email, role, name, mobile FROM profiles WHERE id = ?').get(uid);
+  if (!base) return res.status(404).json(null);
+  const actualRole = role || base.role;
+  let extra = {};
+  if (actualRole === 'Student') extra = db.prepare('SELECT * FROM student_profiles WHERE id = ?').get(uid) || {};
+  else if (actualRole === 'Academician') extra = db.prepare('SELECT * FROM academician_profiles WHERE id = ?').get(uid) || {};
+  else if (actualRole === 'Industry') extra = db.prepare('SELECT * FROM industry_profiles WHERE id = ?').get(uid) || {};
+  else if (actualRole === 'Institution Admin') extra = db.prepare('SELECT * FROM institution_profiles WHERE id = ?').get(uid) || {};
+  res.json({ ...base, ...extra });
 });
 
 /* ────────────── Assessment Engine (1000 Question Bank & 50-Randomized Selector) ────────────── */
@@ -871,6 +1020,13 @@ app.get('/api/institutions/search', (req, res) => {
     LIMIT 20
   `).all(pattern, pattern, pattern, pattern);
   res.json(rows);
+});
+
+app.get('/api/institutions/:code', (req, res) => {
+  const code = String(req.params.code || '').trim().toUpperCase();
+  if (!code) return res.json(null);
+  const row = db.prepare('SELECT * FROM institutions WHERE UPPER(aishe_code) = ?').get(code);
+  res.json(row || null);
 });
 
 app.get('/api/companies', (req, res) => {

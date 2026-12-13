@@ -730,7 +730,7 @@ footer{background:var(--navy-deep);color:rgba(255,255,255,.62)}
   <div class="nav-inner">
     <a class="logo" href="#home">
       <span id="logoChakra"></span>
-      <span>Skill<em>Setu</em><small>Academia · Industry</small></span>
+      <span>Skill<em>SetupIndia</em><small>Academia · Industry</small></span>
     </a>
     <nav class="nav-links">
       <a class="nav-link" href="#why">Why</a>
@@ -983,7 +983,7 @@ footer{background:var(--navy-deep);color:rgba(255,255,255,.62)}
   <div class="container">
     <div class="foot-grid">
       <div class="foot-brand">
-        <div style="display:flex;align-items:center;gap:10px;font:800 1.3rem var(--fd);color:#fff">Skill<span style="color:var(--saffron)">Setu</span></div>
+        <div style="display:flex;align-items:center;gap:10px;font:800 1.3rem var(--fd);color:#fff">Skill<span style="color:var(--saffron)">SetupIndia</span></div>
         <p>Role-based employability bridge for verified learning, industry demand and outcome visibility. सीख से रोज़गर तक.</p>
         <div class="socials">
           <button aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></button>
@@ -1022,7 +1022,13 @@ footer{background:var(--navy-deep);color:rgba(255,255,255,.62)}
     <div id="loginWrap">
       <form id="loginForm">
         <div class="field"><label>Email ID</label><input id="liUser" type="email" placeholder="e.g. name@domain.edu" autocomplete="email"></div>
-        <div class="field"><label>Password</label><div class="pw-wrap"><input id="liPass" type="password" placeholder="Enter your password" autocomplete="current-password"><button type="button" class="eye"><i class="fa-solid fa-eye"></i></button></div></div>
+        <div class="field">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
+            <label style="margin-bottom:0">Password</label>
+            <button type="button" id="forgotPassLink" style="background:none;border:none;color:var(--saffron-700);font:600 .84rem var(--fb);cursor:pointer;padding:0;text-decoration:underline">Forgot password?</button>
+          </div>
+          <div class="pw-wrap"><input id="liPass" type="password" placeholder="Enter your password" autocomplete="current-password"><button type="button" class="eye"><i class="fa-solid fa-eye"></i></button></div>
+        </div>
         <div class="field"><label>Signing in as</label><select id="liRole"><option>Student</option><option>Academician</option><option>Industry</option><option>Institution Admin</option></select></div>
         <button class="btn btn-primary btn-block" type="submit"><i class="fa-solid fa-shield-halved"></i>Login · MFA secured</button>
         <p class="auth-note">Role-based dashboards · session timeout · audit logged</p>
@@ -1032,6 +1038,30 @@ footer{background:var(--navy-deep);color:rgba(255,255,255,.62)}
         <div id="liOtp"></div>
         <button class="btn btn-green btn-block" id="mfaVerify">Verify &amp; continue</button>
         <button class="btn btn-ghost btn-block" id="mfaBack" style="margin-top:10px" type="button">Back</button>
+      </div>
+      <div id="forgotPane" hidden>
+        <p class="pane-title" style="margin-bottom:6px">Reset Password via Email OTP</p>
+        <p style="font-size:.86rem;color:var(--muted);margin-bottom:14px">Enter your registered email ID to generate a 6-digit demo verification OTP and set a new password.</p>
+        <div class="field">
+          <label>Registered Email ID</label>
+          <div style="display:flex;gap:8px;align-items:center">
+            <input id="fpEmail" type="email" placeholder="e.g. name@domain.edu" autocomplete="email" style="flex:1">
+            <button type="button" class="btn btn-primary btn-sm" id="fpSendOtp" style="white-space:nowrap">Send Demo OTP</button>
+          </div>
+        </div>
+        <div id="fpOtpStep" hidden>
+          <div class="otp-section" style="margin-bottom:14px">
+            <div class="otp-section-title">
+              <span><i class="fa-solid fa-envelope" style="color:var(--saffron);margin-right:6px"></i> Email Reset OTP</span>
+              <span class="badge badge-saffron" id="fpOtpTarget">Sent</span>
+            </div>
+            <div id="fpOtp"></div>
+          </div>
+          <div class="field"><label>New Password</label><div class="pw-wrap"><input id="fpNewPass" type="password" placeholder="Minimum 8 characters" autocomplete="new-password"><button type="button" class="eye"><i class="fa-solid fa-eye"></i></button></div></div>
+          <div class="field"><label>Confirm New Password</label><div class="pw-wrap"><input id="fpConfirmPass" type="password" placeholder="Repeat new password" autocomplete="new-password"><button type="button" class="eye"><i class="fa-solid fa-eye"></i></button></div></div>
+          <button class="btn btn-green btn-block" id="fpResetBtn" type="button"><i class="fa-solid fa-key"></i> Verify OTP &amp; Reset Password</button>
+        </div>
+        <button class="btn btn-ghost btn-block" id="fpBack" style="margin-top:10px" type="button">Back to Login</button>
       </div>
     </div>
 
@@ -1394,9 +1424,7 @@ footer{background:var(--navy-deep);color:rgba(255,255,255,.62)}
 const $=(s,c=document)=>c.querySelector(s);
 const $$=(s,c=document)=>[...c.querySelectorAll(s)];
 
-const API_BASE_URL = window.location.origin.includes('localhost') 
-  ? 'http://localhost:8787' 
-  : 'https://skillsetu-backend-api.workers.dev';
+const API_BASE_URL = window.location.origin;
 
 /* ---------- 1. MOCK DATA (→ Firestore / Cloudflare collections) ---------- */
 const INTERNSHIPS=[
@@ -1923,7 +1951,7 @@ function buildOTP(container, prefix) {
     if (code) {
       inp.value = code;
       inp.focus();
-      toast('Auto-filled ' + (prefix === 'em' ? 'Email' : 'Aadhaar') + ' OTP: ' + code, 'ok');
+      toast('Auto-filled ' + (prefix === 'em' ? 'Email' : (prefix === 'fp' ? 'Reset' : 'Aadhaar')) + ' OTP: ' + code, 'ok');
     }
   });
 
@@ -2409,7 +2437,7 @@ $('#loginForm').addEventListener('submit', async function(e) {
 
   if (error) {
     toast(error, 'warn');
-    if (loginBtn) { loginBtn.disabled = false; loginBtn.innerHTML = 'Login <i class="fa-solid fa-arrow-right"></i>'; }
+    if (loginBtn) { loginBtn.disabled = false; loginBtn.innerHTML = '<i class="fa-solid fa-shield-halved"></i>Login · MFA secured'; }
     return;
   }
 
@@ -2444,7 +2472,94 @@ function switchTab(t) {
   $('#regWrap').hidden = (t !== 'register');
   $('#loginForm').hidden = false;
   $('#mfaPane').hidden = true;
+  if ($('#forgotPane')) $('#forgotPane').hidden = true;
   showRegStep(1);
+}
+
+/* Forgot Password via Email Demo OTP */
+let fpOtpInstance = null;
+if ($('#forgotPassLink')) {
+  $('#forgotPassLink').onclick = () => {
+    $('#loginForm').hidden = true;
+    $('#mfaPane').hidden = true;
+    $('#forgotPane').hidden = false;
+    $('#fpOtpStep').hidden = true;
+    const prefill = $('#liUser').value.trim();
+    if (prefill) $('#fpEmail').value = prefill;
+    $('#fpNewPass').value = '';
+    $('#fpConfirmPass').value = '';
+    $('#fpEmail').focus();
+  };
+}
+if ($('#fpBack')) {
+  $('#fpBack').onclick = () => {
+    $('#forgotPane').hidden = true;
+    $('#loginForm').hidden = false;
+  };
+}
+if ($('#fpSendOtp')) {
+  $('#fpSendOtp').onclick = async () => {
+    const email = $('#fpEmail').value.trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      toast('Please enter a valid registered email ID.', 'warn');
+      return;
+    }
+    const btn = $('#fpSendOtp');
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Sending…';
+    const res = await sbRequestPasswordReset(email);
+    btn.disabled = false;
+    btn.textContent = 'Resend Demo OTP';
+    if (!res.ok) {
+      toast(res.error || 'Could not generate reset OTP.', 'warn');
+      return;
+    }
+    $('#fpOtpStep').hidden = false;
+    $('#fpOtpTarget').textContent = email;
+    fpOtpInstance = buildOTP($('#fpOtp'), 'fp');
+    fpOtpInstance.set(res.demoOtp);
+    toast('Demo OTP generated for ' + email + ' — click the code to auto-fill.', 'ok');
+  };
+}
+if ($('#fpResetBtn')) {
+  $('#fpResetBtn').onclick = async () => {
+    const email = $('#fpEmail').value.trim().toLowerCase();
+    const otp = fpOtpInstance ? fpOtpInstance.val() : '';
+    const newPass = $('#fpNewPass').value;
+    const confirmPass = $('#fpConfirmPass').value;
+
+    if (otp.length !== 6) {
+      toast('Please enter or click the 6-digit Demo OTP.', 'warn');
+      return;
+    }
+    if (newPass.length < 8) {
+      toast('New password must be at least 8 characters.', 'warn');
+      return;
+    }
+    if (newPass !== confirmPass) {
+      toast('Passwords do not match.', 'warn');
+      return;
+    }
+
+    const btn = $('#fpResetBtn');
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Resetting…';
+    const res = await sbResetPassword(email, otp, newPass);
+    btn.disabled = false;
+    btn.innerHTML = '<i class="fa-solid fa-key"></i> Verify OTP &amp; Reset Password';
+
+    if (!res.ok) {
+      toast(res.error || 'Password reset failed.', 'warn');
+      return;
+    }
+
+    toast('Password updated! Sign in with your new password.', 'ok');
+    $('#forgotPane').hidden = true;
+    $('#loginForm').hidden = false;
+    $('#liUser').value = email;
+    $('#liPass').value = '';
+    $('#liPass').focus();
+  };
 }
 
 $$('.auth-tab').forEach(t => t.onclick = () => switchTab(t.dataset.tab));
